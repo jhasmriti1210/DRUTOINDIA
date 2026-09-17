@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 45 },
@@ -36,7 +37,7 @@ const About = () => {
   return (
     <main className="bg-[#F5F0E6] text-[#1F2937] font-['Inter'] overflow-hidden">
       {/* FOUNDER STORY */}
-      <section className="pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-16 lg:pb-2 bg-[#F5F0E6]">
+      <section className="pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 bg-[#F5F0E6]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
             <motion.div
@@ -68,7 +69,7 @@ const About = () => {
                   </p>
 
                   <h3 className="font-['Playfair_Display'] text-lg sm:text-xl font-black text-[#0F172A] mt-2">
-                    Simplifying Export Growth
+                    Radical Transparency in Global Sourcing
                   </h3>
                 </motion.div>
               </div>
@@ -111,49 +112,66 @@ const About = () => {
                 variants={fadeUp}
                 className="relative font-['Playfair_Display'] text-xl sm:text-2xl leading-8 sm:leading-9 text-[#0F172A] italic pl-6 sm:pl-7 border-l-2 border-[#0F766E]/50 mb-7 text-left"
               >
-                Global trade should not be limited by trust gaps or complex
-                documentation. I founded Druto India to provide confidence for
-                international buyers and a reliable roadmap for Indian MSMEs.
+                Global buyers deserve more than just a list of suppliers. They
+                deserve a reliable execution partner backed by real-time
+                technology.
               </motion.p>
 
               <motion.p
                 variants={fadeUp}
-                className="text-base sm:text-lg leading-7 sm:leading-8 text-[#4B5563]"
+                className="text-base sm:text-lg leading-7 sm:leading-8 text-[#4B5563] mb-9"
               >
-                Our goal is to simplify international trade by providing a
-                structured approach that helps businesses navigate export
-                operations while helping overseas buyers source products from
-                India through a trusted execution partner.
+                We designed the Druto system to eliminate the trust gap in
+                international trade. Whether you are executing a standard
+                sourcing order or developing a custom product line, our team
+                manages the factory audits, production, and export freight.
+                Through the Druto AI Console, we provide you with verifiable QC
+                data and seamless logistics tracking, creating total
+                transparency from the Indian factory door to your destination
+                port.
               </motion.p>
 
-              {/* Signature-style sign-off + contact, separated from the body by a thin rule */}
-              <motion.div
-                variants={fadeUp}
-                className="mt-9 pt-6 border-t border-[#0F172A]/10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 justify-center lg:justify-start"
-              >
-                <span className="font-['Playfair_Display'] italic text-lg text-[#0F172A]">
-                  — Abhishek
-                </span>
-
-                <a
-                  href="mailto:abhishek@drutoindia.com"
-                  className="inline-flex items-center gap-2 text-[#0F766E] font-semibold text-sm sm:text-base hover:text-[#0F172A] transition-colors"
+              {/* Contact card — links to the dedicated "Contact Abhishek" page
+                  (ContactAbhishek.jsx) instead of firing mailto: directly.
+                  Swap Link/to for your router if you're not on react-router-dom. */}
+              <motion.div variants={fadeUp}>
+                <Link
+                  to="/contact-abhishek"
+                  className="group block bg-white rounded-[1.75rem] border border-[#E7DFD2] shadow-[0_18px_50px_rgba(15,23,42,0.08)] px-7 py-6 sm:px-8 sm:py-7 text-left max-w-md mx-auto lg:mx-0 transition-transform hover:-translate-y-0.5"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-4 h-4 shrink-0"
-                  >
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="m22 6-10 7L2 6" />
-                  </svg>
-                  abhishek@drutoindia.com
-                </a>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="uppercase tracking-[3px] text-[#0F766E] text-[11px] sm:text-xs font-bold mb-3">
+                        Founder
+                      </p>
+
+                      <h3 className="font-['Playfair_Display'] text-2xl sm:text-[28px] font-black text-[#0F172A] leading-tight">
+                        Contact Abhishek
+                      </h3>
+
+                      <p className="text-[#4B5563] text-sm sm:text-base leading-6 sm:leading-7 mt-3">
+                        Partnerships, sourcing enquiries, and executive
+                        escalations.
+                      </p>
+                    </div>
+
+                    <span className="shrink-0 mt-1 w-9 h-9 rounded-full border border-[#0F172A]/15 flex items-center justify-center text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white group-hover:border-[#0F172A] transition-colors">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                      >
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
+                </Link>
               </motion.div>
             </motion.div>
           </div>

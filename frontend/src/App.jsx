@@ -3,6 +3,7 @@ import Navbar from "./components/app-layout/navbar";
 import Footer from "./components/app-layout/footer";
 import Home from "./components/userPages/home";
 import About from "./components/userPages/about";
+import ContactAbhishek from "./components/userPages/contactfounder";
 import FloatingWhatsApp from "./components/userPages/home/FloatingWhatsApp";
 import PrivacyPolicy from "./components/userPages/privacyPolicy";
 import MSMEBuyers from "./components/userPages/msme_buyer";
@@ -38,6 +39,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/contact-abhishek" element={<ContactAbhishek />} />
 
         <Route path="/msme-buyers" element={<MSMEBuyers />} />
         <Route path="/overseas-buyers" element={<OverseasBuyers />} />

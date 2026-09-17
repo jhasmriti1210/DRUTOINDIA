@@ -35,8 +35,8 @@ const tabs = [
   },
   {
     id: "buyer",
-    title: "Procurement source manufactured product from India",
-    shortTitle: "Buyers",
+    title: "Source manufactured products from India",
+    shortTitle: "Procurement",
     icon: <FaHandshake />,
     intro: "Source manufactured products from India.",
   },

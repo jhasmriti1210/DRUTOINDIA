@@ -27,19 +27,18 @@ const stagger = {
 const tabs = [
   {
     id: "msme",
-    title: "Indian MSME / Manufacturer Contact Form",
-    shortTitle: "Indian MSME",
+    title: "Manufacturer for global buyer through Druto",
+    shortTitle: "SUPPLIERS",
     icon: <FaIndustry />,
     intro:
-      "For Indian MSMEs, manufacturers, exporters, and product brands who want to start or grow their export journey.",
+      "Tell us about your product and our Manufacturer team will reach you.",
   },
   {
     id: "buyer",
-    title: "Overseas Buyer Contact Form",
-    shortTitle: "Overseas Buyer",
+    title: "Procurement source manufactured product from India",
+    shortTitle: "Buyers",
     icon: <FaHandshake />,
-    intro:
-      "For overseas buyers, importers, distributors, retailers, and sourcing teams looking to source products from India.",
+    intro: "Source manufactured products from India.",
   },
   {
     id: "employee",
@@ -71,115 +70,239 @@ const countries = [
   "Other",
 ];
 
+// Full list of country calling codes (ITU-assigned), sorted by country name
+const countryCodes = [
+  { code: "+93", country: "Afghanistan" },
+  { code: "+355", country: "Albania" },
+  { code: "+213", country: "Algeria" },
+  { code: "+1684", country: "American Samoa" },
+  { code: "+376", country: "Andorra" },
+  { code: "+244", country: "Angola" },
+  { code: "+1264", country: "Anguilla" },
+  { code: "+1268", country: "Antigua and Barbuda" },
+  { code: "+54", country: "Argentina" },
+  { code: "+374", country: "Armenia" },
+  { code: "+297", country: "Aruba" },
+  { code: "+61", country: "Australia" },
+  { code: "+43", country: "Austria" },
+  { code: "+994", country: "Azerbaijan" },
+  { code: "+1242", country: "Bahamas" },
+  { code: "+973", country: "Bahrain" },
+  { code: "+880", country: "Bangladesh" },
+  { code: "+1246", country: "Barbados" },
+  { code: "+375", country: "Belarus" },
+  { code: "+32", country: "Belgium" },
+  { code: "+501", country: "Belize" },
+  { code: "+229", country: "Benin" },
+  { code: "+1441", country: "Bermuda" },
+  { code: "+975", country: "Bhutan" },
+  { code: "+591", country: "Bolivia" },
+  { code: "+387", country: "Bosnia and Herzegovina" },
+  { code: "+267", country: "Botswana" },
+  { code: "+55", country: "Brazil" },
+  { code: "+673", country: "Brunei" },
+  { code: "+359", country: "Bulgaria" },
+  { code: "+226", country: "Burkina Faso" },
+  { code: "+257", country: "Burundi" },
+  { code: "+855", country: "Cambodia" },
+  { code: "+237", country: "Cameroon" },
+  { code: "+1", country: "Canada" },
+  { code: "+238", country: "Cape Verde" },
+  { code: "+1345", country: "Cayman Islands" },
+  { code: "+236", country: "Central African Republic" },
+  { code: "+235", country: "Chad" },
+  { code: "+56", country: "Chile" },
+  { code: "+86", country: "China" },
+  { code: "+57", country: "Colombia" },
+  { code: "+269", country: "Comoros" },
+  { code: "+243", country: "Congo (DRC)" },
+  { code: "+242", country: "Congo (Republic)" },
+  { code: "+682", country: "Cook Islands" },
+  { code: "+506", country: "Costa Rica" },
+  { code: "+385", country: "Croatia" },
+  { code: "+53", country: "Cuba" },
+  { code: "+357", country: "Cyprus" },
+  { code: "+420", country: "Czech Republic" },
+  { code: "+45", country: "Denmark" },
+  { code: "+253", country: "Djibouti" },
+  { code: "+1767", country: "Dominica" },
+  { code: "+1809", country: "Dominican Republic" },
+  { code: "+593", country: "Ecuador" },
+  { code: "+20", country: "Egypt" },
+  { code: "+503", country: "El Salvador" },
+  { code: "+240", country: "Equatorial Guinea" },
+  { code: "+291", country: "Eritrea" },
+  { code: "+372", country: "Estonia" },
+  { code: "+251", country: "Ethiopia" },
+  { code: "+679", country: "Fiji" },
+  { code: "+358", country: "Finland" },
+  { code: "+33", country: "France" },
+  { code: "+241", country: "Gabon" },
+  { code: "+220", country: "Gambia" },
+  { code: "+995", country: "Georgia" },
+  { code: "+49", country: "Germany" },
+  { code: "+233", country: "Ghana" },
+  { code: "+350", country: "Gibraltar" },
+  { code: "+30", country: "Greece" },
+  { code: "+1473", country: "Grenada" },
+  { code: "+1671", country: "Guam" },
+  { code: "+502", country: "Guatemala" },
+  { code: "+224", country: "Guinea" },
+  { code: "+245", country: "Guinea-Bissau" },
+  { code: "+592", country: "Guyana" },
+  { code: "+509", country: "Haiti" },
+  { code: "+504", country: "Honduras" },
+  { code: "+852", country: "Hong Kong" },
+  { code: "+36", country: "Hungary" },
+  { code: "+354", country: "Iceland" },
+  { code: "+91", country: "India" },
+  { code: "+62", country: "Indonesia" },
+  { code: "+98", country: "Iran" },
+  { code: "+964", country: "Iraq" },
+  { code: "+353", country: "Ireland" },
+  { code: "+972", country: "Israel" },
+  { code: "+39", country: "Italy" },
+  { code: "+1876", country: "Jamaica" },
+  { code: "+81", country: "Japan" },
+  { code: "+962", country: "Jordan" },
+  { code: "+7", country: "Kazakhstan" },
+  { code: "+254", country: "Kenya" },
+  { code: "+686", country: "Kiribati" },
+  { code: "+965", country: "Kuwait" },
+  { code: "+996", country: "Kyrgyzstan" },
+  { code: "+856", country: "Laos" },
+  { code: "+371", country: "Latvia" },
+  { code: "+961", country: "Lebanon" },
+  { code: "+266", country: "Lesotho" },
+  { code: "+231", country: "Liberia" },
+  { code: "+218", country: "Libya" },
+  { code: "+423", country: "Liechtenstein" },
+  { code: "+370", country: "Lithuania" },
+  { code: "+352", country: "Luxembourg" },
+  { code: "+853", country: "Macau" },
+  { code: "+389", country: "Macedonia" },
+  { code: "+261", country: "Madagascar" },
+  { code: "+265", country: "Malawi" },
+  { code: "+60", country: "Malaysia" },
+  { code: "+960", country: "Maldives" },
+  { code: "+223", country: "Mali" },
+  { code: "+356", country: "Malta" },
+  { code: "+692", country: "Marshall Islands" },
+  { code: "+222", country: "Mauritania" },
+  { code: "+230", country: "Mauritius" },
+  { code: "+52", country: "Mexico" },
+  { code: "+691", country: "Micronesia" },
+  { code: "+373", country: "Moldova" },
+  { code: "+377", country: "Monaco" },
+  { code: "+976", country: "Mongolia" },
+  { code: "+382", country: "Montenegro" },
+  { code: "+212", country: "Morocco" },
+  { code: "+258", country: "Mozambique" },
+  { code: "+95", country: "Myanmar" },
+  { code: "+264", country: "Namibia" },
+  { code: "+674", country: "Nauru" },
+  { code: "+977", country: "Nepal" },
+  { code: "+31", country: "Netherlands" },
+  { code: "+64", country: "New Zealand" },
+  { code: "+505", country: "Nicaragua" },
+  { code: "+227", country: "Niger" },
+  { code: "+234", country: "Nigeria" },
+  { code: "+850", country: "North Korea" },
+  { code: "+47", country: "Norway" },
+  { code: "+968", country: "Oman" },
+  { code: "+92", country: "Pakistan" },
+  { code: "+680", country: "Palau" },
+  { code: "+507", country: "Panama" },
+  { code: "+675", country: "Papua New Guinea" },
+  { code: "+595", country: "Paraguay" },
+  { code: "+51", country: "Peru" },
+  { code: "+63", country: "Philippines" },
+  { code: "+48", country: "Poland" },
+  { code: "+351", country: "Portugal" },
+  { code: "+1787", country: "Puerto Rico" },
+  { code: "+974", country: "Qatar" },
+  { code: "+40", country: "Romania" },
+  { code: "+7", country: "Russia" },
+  { code: "+250", country: "Rwanda" },
+  { code: "+1869", country: "Saint Kitts and Nevis" },
+  { code: "+1758", country: "Saint Lucia" },
+  { code: "+1784", country: "Saint Vincent and the Grenadines" },
+  { code: "+685", country: "Samoa" },
+  { code: "+378", country: "San Marino" },
+  { code: "+239", country: "Sao Tome and Principe" },
+  { code: "+966", country: "Saudi Arabia" },
+  { code: "+221", country: "Senegal" },
+  { code: "+381", country: "Serbia" },
+  { code: "+248", country: "Seychelles" },
+  { code: "+232", country: "Sierra Leone" },
+  { code: "+65", country: "Singapore" },
+  { code: "+421", country: "Slovakia" },
+  { code: "+386", country: "Slovenia" },
+  { code: "+677", country: "Solomon Islands" },
+  { code: "+252", country: "Somalia" },
+  { code: "+27", country: "South Africa" },
+  { code: "+82", country: "South Korea" },
+  { code: "+211", country: "South Sudan" },
+  { code: "+34", country: "Spain" },
+  { code: "+94", country: "Sri Lanka" },
+  { code: "+249", country: "Sudan" },
+  { code: "+597", country: "Suriname" },
+  { code: "+268", country: "Swaziland" },
+  { code: "+46", country: "Sweden" },
+  { code: "+41", country: "Switzerland" },
+  { code: "+963", country: "Syria" },
+  { code: "+886", country: "Taiwan" },
+  { code: "+992", country: "Tajikistan" },
+  { code: "+255", country: "Tanzania" },
+  { code: "+66", country: "Thailand" },
+  { code: "+670", country: "Timor-Leste" },
+  { code: "+228", country: "Togo" },
+  { code: "+676", country: "Tonga" },
+  { code: "+1868", country: "Trinidad and Tobago" },
+  { code: "+216", country: "Tunisia" },
+  { code: "+90", country: "Turkey" },
+  { code: "+993", country: "Turkmenistan" },
+  { code: "+688", country: "Tuvalu" },
+  { code: "+256", country: "Uganda" },
+  { code: "+380", country: "Ukraine" },
+  { code: "+971", country: "United Arab Emirates" },
+  { code: "+44", country: "United Kingdom" },
+  { code: "+1", country: "United States" },
+  { code: "+598", country: "Uruguay" },
+  { code: "+998", country: "Uzbekistan" },
+  { code: "+678", country: "Vanuatu" },
+  { code: "+379", country: "Vatican City" },
+  { code: "+58", country: "Venezuela" },
+  { code: "+84", country: "Vietnam" },
+  { code: "+967", country: "Yemen" },
+  { code: "+260", country: "Zambia" },
+  { code: "+263", country: "Zimbabwe" },
+];
+
 const formFields = {
   msme: [
+    { label: "Name", type: "text", required: true },
     { label: "Company Name", type: "text", required: true },
+
+    { label: "Designation", type: "text", required: true },
+    { label: "Contact No. / WhatsApp", type: "tel", required: true },
     { label: "Email", type: "email", required: true },
-    { label: "First Name", type: "text", required: true },
-    { label: "Last Name", type: "text", required: true },
-    { label: "Title / Designation", type: "text" },
-
-    { label: "Work Phone", type: "tel", required: true },
-    { label: "Mobile / WhatsApp", type: "tel" },
-
-    { label: "Address", type: "text" },
-    { label: "Address 2", type: "text" },
-    { label: "City", type: "text", required: true },
-    { label: "State", type: "text", required: true },
-    { label: "Zip / Post Code", type: "text" },
-
-    { label: "Website", type: "text" },
-
-    { label: "GST Number", type: "text" },
-    { label: "IEC Number", type: "text" },
-
-    {
-      label: "Export Experience",
-      type: "select",
-      required: true,
-      options: ["New Exporter", "Existing Exporter", "Occasional Exporter"],
-    },
-
-    {
-      label: "Territories / Countries Interested in Exporting To",
-      type: "text",
-      required: true,
-    },
-
-    {
-      label: "Packaging Capability",
-      type: "select",
-      options: ["Yes", "No"],
-    },
+    { label: "Website", type: "text", required: true },
   ],
 
   buyer: [
+    { label: "Name", type: "text", required: true },
     { label: "Company Name", type: "text", required: true },
+    { label: "Contact No. / WhatsApp", type: "tel", required: true },
     { label: "Email", type: "email", required: true },
-    { label: "First Name", type: "text", required: true },
-    { label: "Last Name", type: "text", required: true },
-    { label: "Title / Designation", type: "text" },
 
-    { label: "Work Phone", type: "tel", required: true },
-    { label: "Mobile / WhatsApp", type: "tel" },
-    { label: "Address", type: "text" },
-    { label: "Address 2", type: "text" },
-    { label: "City", type: "text", required: true },
-    { label: "State / Province", type: "text" },
-    { label: "Postal / Zip Code", type: "text" },
     { label: "Country", type: "select", required: true, options: countries },
-    { label: "Website", type: "text" },
-    { label: "Social Media / LinkedIn", type: "text" },
-
-    {
-      label: "We are a",
-      type: "select",
-      required: true,
-      options: [
-        "Importer",
-        "Distributor",
-        "Retail Buyer",
-        "Wholesaler",
-        "Sourcing Company",
-        "Trading Company",
-        "Other",
-      ],
-    },
-
-    {
-      label: "Information Required",
-      type: "select",
-      required: true,
-      options: [
-        "Receive a Quote",
-        "Product Catalogue",
-        "Supplier Information",
-        "Sourcing Support",
-        "Shipment Support",
-        "Export Management Execution",
-        "Other",
-      ],
-    },
-    { label: "Manufacturer or Brand Names of Interest", type: "text" },
-    {
-      label: "Product Category / Products Required",
-      type: "text",
-      required: true,
-    },
-    { label: "Expected Quantity", type: "text" },
-    {
-      label: "Purchase Frequency",
-      type: "select",
-      options: ["One-time", "Monthly", "Quarterly", "Yearly", "As Needed"],
-    },
-    { label: "Target Delivery Country", type: "text" },
-    { label: "Target Delivery City / Warehouse", type: "text" },
   ],
 
   employee: [
     { label: "First Name", type: "text", required: true },
     { label: "Last Name", type: "text", required: true },
-    { label: "Title / Designation", type: "text" },
+    { label: "Title / Designation", type: "text", required: true },
     { label: "Email", type: "email", required: true },
     { label: "Phone", type: "tel" },
     {
@@ -191,7 +314,13 @@ const formFields = {
 };
 
 const textAreas = {
-  msme: [],
+  msme: [
+    {
+      label: "What do you Manufacture?",
+      placeholder: "Describe your products...",
+      required: true,
+    },
+  ],
   buyer: [
     {
       label: "Request for Quotation Details / Special Request",
@@ -199,13 +328,7 @@ const textAreas = {
         "Mention product name, brand preference, quantity, destination, packaging requirements, target price, and delivery expectations...",
       required: true,
     },
-    {
-      label: "Products / Brands Your Company Currently Represents",
-      placeholder:
-        "Share current product lines, represented brands, importing categories, or supplier network...",
-    },
   ],
-  employee: [],
 };
 
 const supportPoints = [
@@ -259,7 +382,7 @@ const Contact = () => {
       }
     }
 
-    const requiredTextAreas = textAreas[activeTab].filter(
+    const requiredTextAreas = (textAreas[activeTab] || []).filter(
       (field) => field.required,
     );
 
@@ -296,6 +419,16 @@ const Contact = () => {
         timestamp: new Date().toISOString(),
         ...formData,
       };
+
+      // Merge the selected country code into any phone/WhatsApp fields
+      // before sending, then drop the helper "*CountryCode" keys.
+      formFields[activeTab].forEach((field) => {
+        if (field.type === "tel" && formData[field.label]) {
+          const dialCode = formData[`${field.label}CountryCode`] || "+91";
+          payload[field.label] = `${dialCode} ${formData[field.label]}`;
+        }
+        delete payload[`${field.label}CountryCode`];
+      });
 
       await fetch(SCRIPT_URL, {
         method: "POST",
@@ -498,6 +631,39 @@ const Contact = () => {
                             onChange={(e) => handleFileChange(e, field.label)}
                           />
                         </label>
+                      ) : field.type === "tel" ? (
+                        <div className="flex gap-2">
+                          <select
+                            value={
+                              formData[`${field.label}CountryCode`] || "+91"
+                            }
+                            onChange={(e) =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                [`${field.label}CountryCode`]: e.target.value,
+                              }))
+                            }
+                            className="w-32 shrink-0 p-4 rounded-xl border border-[#E7DFD2] bg-[#FAF7F2] outline-none focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 transition"
+                          >
+                            {countryCodes.map((c) => (
+                              <option
+                                key={`${c.code}-${c.country}`}
+                                value={c.code}
+                              >
+                                {c.code} ({c.country})
+                              </option>
+                            ))}
+                          </select>
+
+                          <input
+                            type="tel"
+                            name={field.label}
+                            value={formData[field.label] || ""}
+                            onChange={handleChange}
+                            placeholder="Phone number"
+                            className="flex-1 p-4 rounded-xl border border-[#E7DFD2] bg-[#FAF7F2] outline-none focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 transition"
+                          />
+                        </div>
                       ) : (
                         <input
                           type={field.type}
@@ -511,7 +677,7 @@ const Contact = () => {
                     </div>
                   ))}
 
-                  {textAreas[activeTab].map((area, index) => (
+                  {(textAreas[activeTab] || []).map((area, index) => (
                     <div key={index} className="md:col-span-2">
                       <label className="block text-sm font-semibold text-[#0F172A] mb-2">
                         {area.label}

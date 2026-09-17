@@ -36,7 +36,7 @@ const About = () => {
   return (
     <main className="bg-[#F5F0E6] text-[#1F2937] font-['Inter'] overflow-hidden">
       {/* FOUNDER STORY */}
-      <section className="pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 bg-[#F5F0E6]">
+      <section className="pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-16 lg:pb-2 bg-[#F5F0E6]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
             <motion.div
@@ -81,23 +81,35 @@ const About = () => {
               viewport={{ once: true, amount: 0.25 }}
               className="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left"
             >
-              <motion.p
+              {/* Eyebrow + name block, tied together with a rule instead of a loud label */}
+              <motion.div
                 variants={fadeUp}
-                className="font-['Playfair_Display'] uppercase tracking-[3px] sm:tracking-[5px] text-[#0F766E] font-bold mb-4 text-sm sm:text-base"
+                className="flex items-center gap-4 justify-center lg:justify-start mb-6"
               >
-                A Message From Our Founder
-              </motion.p>
+                <span className="h-px w-10 bg-[#0F766E]/40 hidden lg:block" />
+                <p className="text-[#0F766E] font-semibold text-sm sm:text-base tracking-wide">
+                  A message from our founder
+                </p>
+              </motion.div>
 
               <motion.h2
                 variants={fadeUp}
-                className="font-['Playfair_Display'] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-[#0F172A] mb-6"
+                className="font-['Playfair_Display'] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-[#0F172A] leading-[1.05]"
               >
-                ABHISHEK ANAND
+                Abhishek Anand
               </motion.h2>
 
               <motion.p
                 variants={fadeUp}
-                className="text-base sm:text-lg leading-7 sm:leading-8 text-[#4B5563] mb-6"
+                className="text-[#0F766E] font-medium text-sm sm:text-base mt-2 mb-8"
+              >
+                Founder & Managing Director, Druto India
+              </motion.p>
+
+              {/* Pull-quote treatment for the opening line — it reads as his own words */}
+              <motion.p
+                variants={fadeUp}
+                className="relative font-['Playfair_Display'] text-xl sm:text-2xl leading-8 sm:leading-9 text-[#0F172A] italic pl-6 sm:pl-7 border-l-2 border-[#0F766E]/50 mb-7 text-left"
               >
                 Global trade should not be limited by trust gaps or complex
                 documentation. I founded Druto India to provide confidence for
@@ -113,13 +125,43 @@ const About = () => {
                 operations while helping overseas buyers source products from
                 India through a trusted execution partner.
               </motion.p>
+
+              {/* Signature-style sign-off + contact, separated from the body by a thin rule */}
+              <motion.div
+                variants={fadeUp}
+                className="mt-9 pt-6 border-t border-[#0F172A]/10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 justify-center lg:justify-start"
+              >
+                <span className="font-['Playfair_Display'] italic text-lg text-[#0F172A]">
+                  — Abhishek
+                </span>
+
+                <a
+                  href="mailto:abhishek@drutoindia.com"
+                  className="inline-flex items-center gap-2 text-[#0F766E] font-semibold text-sm sm:text-base hover:text-[#0F172A] transition-colors"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-4 h-4 shrink-0"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 6-10 7L2 6" />
+                  </svg>
+                  abhishek@drutoindia.com
+                </a>
+              </motion.div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* STORY IMAGES */}
-      <section className="bg-[#F5F0E6] py-10 sm:py-12 lg:py-16 space-y-10 sm:space-y-12 lg:space-y-16">
+      <section className="bg-[#F5F0E6] py-6 sm:py-12 lg:py-16 space-y-10 sm:space-y-12 lg:space-y-16">
         {storyImages.map((item) => (
           <div key={item.src} className="w-full px-3 sm:px-6 lg:px-8">
             <motion.img

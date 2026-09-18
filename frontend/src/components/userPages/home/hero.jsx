@@ -76,25 +76,25 @@ const howItWorksSteps = [
   {
     number: "02",
     title: "Factory Matching",
-    image: "factorymatching.png",
+    image: "/factorymatching.png",
     hint: "Secure Production capacity with verified indian manufacturer & get quotation.",
   },
   {
     number: "03",
     title: "Atlas Tracking",
-    image: "/icons/atlas-tracking-3d.png",
+    image: "/atlastracking.png",
     hint: "Monitor your live production milestones through dashboard.",
   },
   {
     number: "04",
     title: "Quality Inspection",
-    image: "qualityinspection.png",
+    image: "/qualityinspection.png",
     hint: "Review pre shipment inspection logs before container sealed.",
   },
   {
     number: "05",
     title: "Global Delivery",
-    image: "globaldelivery.png",
+    image: "/globaldelivery.png",
     hint: "We handle ocean freight export customer and final port clearance.",
   },
 ];
@@ -136,25 +136,15 @@ const sourcingTypes = {
         title: "Factory Auditing & Matching",
         images: ["/sourcing/custom/auditing.jpg"],
       },
+
       {
-        title: "IP Protection & NDAs",
-        images: ["/sourcing/custom/ip-nda.jpg"],
-      },
-      {
-        title: "Prototype & Mold Protection",
+        title: "IP & Mold Protection",
         images: ["/sourcing/custom/prototype.jpg"],
       },
       {
         title: "First Article Inspection",
         images: ["/sourcing/custom/inspection.jpg"],
       },
-      {
-        title: "Final QC & Packaging",
-        images: ["/sourcing/custom/final-qc.jpg"],
-      },
-      { title: "CNC Machining", images: ["/sourcing/custom/cnc.jpg"] },
-      { title: "Sheet Metal", images: ["/sourcing/custom/sheet-metal.jpg"] },
-      { title: "Assemblies", images: ["/sourcing/custom/assemblies.jpg"] },
     ],
   },
 };
@@ -666,7 +656,7 @@ const Home = () => {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="relative py-12 bg-[#F8FAFC] overflow-hidden">
+      <section className="relative py-12 bg-[#0F172A] overflow-hidden">
         {/* Subtle grid pattern */}
         <div
           className="absolute inset-0 opacity-40 pointer-events-none"
@@ -702,60 +692,59 @@ const Home = () => {
           >
             <motion.h2
               variants={fadeUp}
-              className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-[#0F172A]"
+              className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-white"
             >
               How It Works
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="font-['Inter'] text-lg text-[#1F2937]/60 mt-4"
+              className="font-['Inter'] text-lg text-white mt-4"
             >
               A single point of contact from your first drawing to final
-              delivery
+              delivery steps.
             </motion.p>
           </motion.div>
 
-          {/* Steps */}
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="relative grid grid-cols-2 md:grid-cols-5 gap-y-16 gap-x-6"
+            className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-20 gap-x-6"
           >
             {/* Connector line */}
-            <div className="hidden md:block absolute top-[52px] left-[10%] right-[10%] h-[1px] border-t border-dashed border-[#0F172A]/20"></div>
+            <div className="hidden lg:block absolute top-[88px] left-[8%] right-[8%] h-[1px] border-t border-dashed border-[#0F172A]/20"></div>
 
             {howItWorksSteps.map((step, i) => (
               <motion.div
                 key={step.number}
                 variants={fadeUp}
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -8 }}
                 className="group relative flex flex-col items-center text-center"
               >
                 {/* 3D Icon */}
-                <div className="relative z-10 w-24 h-24 flex items-center justify-center mb-6">
-                  <div className="absolute bottom-0 w-16 h-3 bg-[#0F172A]/10 rounded-full blur-sm"></div>
+                <div className="relative z-10 w-48 h-42 flex items-center justify-center mb-3">
+                  <div className="absolute bottom-2 w-20 h-5 bg-[#0F172A]/15 rounded-full blur-md"></div>
                   <img
                     src={step.image}
                     alt={step.title}
-                    className="relative w-20 h-20 object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-lg"
+                    className="relative w-36 h-36 object-contain transition-transform duration-300 group-hover:scale-110"
                   />
                 </div>
 
                 {/* Number */}
-                <p className="font-['Inter'] text-xs tracking-[3px] text-[#1F2937]/40 font-semibold mb-2">
+                <p className="font-['Inter'] text-xs tracking-[3px] text-white/80 font-semibold mb-2">
                   {step.number}
                 </p>
 
                 {/* Label */}
-                <h3 className="font-['Inter'] text-lg font-bold text-[#0F172A]">
+                <h3 className="font-['Inter'] text-lg font-bold text-white">
                   {step.title}
                 </h3>
 
                 {/* Hover reveal line */}
-                <div className="overflow-hidden max-h-0 group-hover:max-h-12 transition-all duration-300 ease-out">
-                  <p className="font-['Inter'] text-xs text-[#1F2937]/60 mt-3 leading-relaxed max-w-[160px]">
+                <div className="overflow-hidden max-h-0 group-hover:max-h-24 transition-all duration-300 ease-out">
+                  <p className="font-['Inter'] text-xs text-white/80 mt-3 leading-relaxed max-w-[180px] mx-auto">
                     {step.hint}
                   </p>
                 </div>

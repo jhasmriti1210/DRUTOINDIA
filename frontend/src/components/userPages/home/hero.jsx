@@ -390,7 +390,7 @@ const Home = () => {
               >
                 A Single sourcing Partner
                 <br />
-                from India,
+                from Indian,
                 <br />
                 <span className="text-white/80">
                   Factory Floor to your Global destination.

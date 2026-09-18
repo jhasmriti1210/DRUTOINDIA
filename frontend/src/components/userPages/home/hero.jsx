@@ -16,6 +16,8 @@ import {
   FaTruck,
   FaShieldAlt,
   FaWarehouse,
+  FaFileAlt,
+  FaCog,
 } from "react-icons/fa";
 
 const fadeUp = {
@@ -56,11 +58,7 @@ const heroStats = [
     text: "Exporter Support",
     link: "/msme-buyers",
   },
-  {
-    icon: <FaShip />,
-    value: "End-to-End",
-    text: "Shipment Execution",
-  },
+
   {
     icon: <FaBoxOpen />,
     value: "India",
@@ -68,6 +66,46 @@ const heroStats = [
     link: "/overseas-buyers",
   },
 ];
+
+const howItWorksSteps = [
+  {
+    number: "01",
+    title: "Sourcing Enquiry",
+    icon: <FaFileAlt />,
+    bg: "bg-white border border-[#E2E8F0]",
+    color: "text-[#0F766E]",
+    hint: "Share your drawings, specs, or sample requirements with us.",
+  },
+  {
+    number: "02",
+    title: "Factory Matching",
+    icon: <FaFileInvoice />,
+    bg: "bg-white border border-[#E2E8F0]",
+    color: "text-[#DC2626]",
+  },
+  {
+    number: "03",
+    title: "Atlas Tracking",
+    icon: <FaCog />,
+    bg: "bg-white border border-[#E2E8F0]",
+    color: "text-[#64748B]",
+  },
+  {
+    number: "04",
+    title: "Quality Inspection",
+    icon: <FaClipboardCheck />,
+    bg: "bg-[#0F172A]",
+    color: "text-[#5EEAD4]",
+  },
+  {
+    number: "05",
+    title: "Global Delivery",
+    icon: <FaBoxOpen />,
+    bg: "bg-white border border-[#E2E8F0]",
+    color: "text-[#B45309]",
+  },
+];
+
 const services = [
   {
     icon: <FaUsers />,
@@ -229,8 +267,8 @@ const Home = () => {
   return (
     <main className="bg-[#FAF7F2] text-[#1F2937] overflow-hidden font-['Inter']">
       {/* HERO */}
-      <section className="relative min-h-screen flex items-center overflow-hidden pb-20">
-        {/* Background Carousel */}
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* Background Carousel (unchanged) */}
         <div className="absolute inset-0">
           {heroImages.map((img, index) => (
             <motion.div
@@ -242,106 +280,378 @@ const Home = () => {
               }}
               transition={{ duration: 1.2, ease: "easeInOut" }}
               className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage: `url(${img})`,
-              }}
+              style={{ backgroundImage: `url(${img})` }}
             />
           ))}
         </div>
 
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-[#0F172A]/70"></div>
-        {/* <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/90 via-[#0F172A]/70 to-[#0F172A]/85"></div> */}
+        {/* Dark Navy Overlay */}
+        <div className="absolute inset-0 bg-[#0F172A]/85"></div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-32 lg:py-36 ">
+        {/* Subtle Grid Pattern */}
+        <div
+          className="absolute inset-0 opacity-20 pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        ></div>
+
+        {/* Decorative corner plus marks */}
+        <span className="absolute top-10 left-10 text-white/30 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute top-10 right-10 text-white/30 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute bottom-10 left-10 text-white/30 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute bottom-10 right-10 text-white/30 text-xl font-thin select-none">
+          +
+        </span>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-44">
+          <div className="grid lg:grid-cols-2 gap-14 items-center">
+            {/* LEFT: Headline */}
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              animate="show"
+              className="text-left"
+            >
+              <motion.h1
+                variants={fadeUp}
+                transition={{ duration: 0.9 }}
+                className="font-['Inter'] text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] text-white"
+              >
+                A Single Partner
+                <br />
+                from India,
+                <br />
+                <span className="text-white/40">
+                  Factory Floor to your Global destination.
+                </span>
+              </motion.h1>
+
+              <motion.p
+                variants={fadeUp}
+                className="font-['Inter'] text-lg text-white/70 mt-8 max-w-md leading-8"
+              >
+                Your end-to-end partner for Indian Manufacturing, based
+                on-ground for quality control and global logistics through one
+                trusted execution partner.
+              </motion.p>
+
+              <motion.div
+                variants={fadeUp}
+                className="mt-10 flex flex-wrap items-center gap-4"
+              >
+                <NavLink
+                  to="/contact"
+                  className="font-['Inter'] group bg-white hover:bg-[#0F766E] hover:text-white text-[#0F172A] px-7 py-3.5 rounded-lg font-semibold transition"
+                >
+                  Request a quote
+                </NavLink>
+                <NavLink
+                  to="/how-it-works"
+                  className="font-['Inter'] group border border-white/30 hover:border-white text-white px-7 py-3.5 rounded-lg font-semibold transition flex items-center gap-2"
+                >
+                  See how it works
+                </NavLink>
+              </motion.div>
+            </motion.div>
+
+            {/* RIGHT: Shipment Tracking Card */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9, delay: 0.2 }}
+              className="bg-[#111C33]/90 backdrop-blur-xl border border-white/10 rounded-2xl p-7 shadow-2xl max-w-md w-full ml-auto"
+            >
+              <div className="flex items-center justify-between mb-5">
+                <p className="text-xs tracking-[2px] text-white/50 font-semibold">
+                  PO-31562 · LOT 07
+                </p>
+                <span className="text-xs tracking-[2px] text-[#5EEAD4] font-bold">
+                  IN TRANSIT
+                </span>
+              </div>
+
+              <h3 className="text-white text-2xl font-black flex items-center gap-3">
+                Surat <FaArrowRight className="text-white/40 text-lg" /> Hamburg
+              </h3>
+              <p className="text-white/50 text-sm mt-1">
+                1,200 pcs · Textile rolls, cotton blend
+              </p>
+
+              {/* Progress line */}
+              <div className="relative flex items-center justify-between mt-8 mb-2">
+                <div className="absolute left-0 right-0 h-[2px] bg-white/15 top-1/2 -translate-y-1/2 z-0"></div>
+                <div className="absolute left-0 w-[70%] h-[2px] bg-[#5EEAD4] top-1/2 -translate-y-1/2 z-0"></div>
+
+                {["MADE", "QC", "SEA", "CUSTOMS", "DOCK"].map((step, i) => (
+                  <div
+                    key={step}
+                    className="relative z-10 flex flex-col items-center"
+                  >
+                    <div
+                      className={`w-3.5 h-3.5 rounded-full border-2 ${
+                        i < 3
+                          ? "bg-[#5EEAD4] border-[#5EEAD4]"
+                          : i === 3
+                            ? "bg-[#5EEAD4] border-[#5EEAD4] ring-4 ring-[#5EEAD4]/25"
+                            : "bg-[#0F172A] border-white/30"
+                      }`}
+                    ></div>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center justify-between text-[10px] tracking-[1px] text-white/50 font-semibold mb-6">
+                <span>MADE</span>
+                <span>QC</span>
+                <span>SEA</span>
+                <span>CUSTOMS</span>
+                <span>DOCK</span>
+              </div>
+
+              {/* ETA panel */}
+              <div className="grid grid-cols-2 gap-4 bg-[#0B1425] rounded-xl p-5 mb-6">
+                <div>
+                  <p className="text-[10px] tracking-[1px] text-white/40 font-semibold mb-1">
+                    ETA
+                  </p>
+                  <p className="text-white text-xl font-black">Sept 17</p>
+                </div>
+                <div>
+                  <p className="text-[10px] tracking-[1px] text-white/40 font-semibold mb-1">
+                    VS PROMISED
+                  </p>
+                  <p className="text-[#5EEAD4] text-xl font-black">-1 day</p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                <p className="text-xs text-white/50">4 of 6 lots delivered</p>
+                <NavLink
+                  to="/track"
+                  className="text-xs font-semibold text-[#5EEAD4] flex items-center gap-1 hover:gap-2 transition-all"
+                >
+                  Track order <FaArrowRight className="text-[10px]" />
+                </NavLink>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Hero stat cards */}
+          <motion.div
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 max-w-5xl mx-auto -mb-24"
+          >
+            {heroStats.map((item, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                whileHover={{ y: -8, scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <NavLink
+                  to={item.link}
+                  className="group block bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-xl hover:bg-white/15 hover:border-[#5EEAD4]/40 transition-all duration-300"
+                >
+                  <div className="text-[#5EEAD4] text-3xl mb-4 flex justify-center transition-transform duration-300 group-hover:scale-110">
+                    {item.icon}
+                  </div>
+
+                  <h3 className="text-2xl font-black text-white text-center">
+                    {item.value}
+                  </h3>
+
+                  <p className="text-white/75 mt-2 text-center">{item.text}</p>
+
+                  <div className="mt-5 flex items-center justify-center gap-2 text-[#5EEAD4] font-semibold text-sm group-hover:gap-3 transition-all duration-300">
+                    Learn More
+                    <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
+                  </div>
+                </NavLink>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Carousel Dots */}
+          <div className="absolute -bottom-8 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+            {heroImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveHero(index)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  activeHero === index
+                    ? "w-8 bg-[#5EEAD4]"
+                    : "w-2 bg-white/60 hover:bg-white"
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE PARTNER FOR */}
+      <section className="bg-white overflow-hidden">
+        <div className="grid lg:grid-cols-2 min-h-[780px]">
+          {/* LEFT: Text */}
+          <motion.div
+            variants={fadeLeft}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.8 }}
+            className="flex items-center px-8 md:px-16 py-20"
+          >
+            <p className="font-['Inter'] text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.35] text-[#0F172A]">
+              We partner with global enterprises to{" "}
+              <span className="font-bold">Source/Procure </span>
+              manufactured product from India.
+            </p>
+          </motion.div>
+
+          {/* RIGHT: Split Images */}
+          <motion.div
+            variants={fadeRight}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8 }}
+            className="relative grid grid-rows-2 h-full min-h-[500px] lg:min-h-0"
+          >
+            {/* Top image */}
+            <div className="relative overflow-hidden">
+              <img
+                src="/img-ai-console.jpg"
+                alt="AI-powered console"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[#0F172A]/10"></div>
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
+                <span className="inline-block bg-[#0F172A]/80 backdrop-blur-md text-white font-['Inter'] font-bold text-lg px-6 py-3 rounded-lg whitespace-nowrap">
+                  AI-powered Dashboard
+                </span>
+              </div>
+            </div>
+
+            {/* Bottom image */}
+            <div className="relative overflow-hidden">
+              <img
+                src="/img-on-ground-ops.jpg"
+                alt="On-ground operations"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[#0F172A]/10"></div>
+            </div>
+
+            {/* Center "+" divider button + label stacked below it */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-xl">
+                <span className="text-2xl text-[#0F172A] font-light">+</span>
+              </div>
+              <span className="inline-block bg-[#0F172A]/80 backdrop-blur-md text-white font-['Inter'] font-bold text-lg px-6 py-3 rounded-lg whitespace-nowrap">
+                Boots On-ground Operations
+              </span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="relative py-24 bg-[#F8FAFC] overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div
+          className="absolute inset-0 opacity-40 pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(15,23,42,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.04) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        ></div>
+
+        {/* Decorative corner plus marks */}
+        <span className="absolute top-10 left-10 text-[#0F172A]/20 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute top-10 right-10 text-[#0F172A]/20 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute bottom-10 left-10 text-[#0F172A]/20 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute bottom-10 right-10 text-[#0F172A]/20 text-xl font-thin select-none">
+          +
+        </span>
+
+        <div className="relative max-w-7xl mx-auto px-6">
+          {/* Heading */}
           <motion.div
             variants={stagger}
             initial="hidden"
-            animate="show"
-            className="max-w-4xl mx-auto text-center"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.4 }}
+            className="text-center mb-24"
           >
-            <motion.h1
+            <motion.h2
               variants={fadeUp}
-              transition={{ duration: 0.9 }}
-              className="font-['Playfair_Display'] text-2xl md:text-4xl lg:text-[3.6rem] font-black leading-[1.05] text-white mt-6"
+              className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-[#0F172A]"
             >
-              Exporting Indian Manufacturing
-              <br />
-              with Deep Local Market Expertise
-            </motion.h1>
-
+              How It Works
+            </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="font-['Inter'] text-lg md:text-xl text-white/85 mt-8 max-w-2xl mx-auto leading-8"
+              className="font-['Inter'] text-lg text-[#1F2937]/60 mt-4"
             >
-              We help Indian MSMEs export globally and enable overseas buyers to
-              source from India through one trusted execution partner.
+              A single point of contact from your first drawing to final
+              delivery
             </motion.p>
+          </motion.div>
 
-            <motion.div
-              variants={fadeUp}
-              className="mt-12 flex flex-wrap items-center justify-center gap-5"
-            >
-              <NavLink
-                to="/contact"
-                className="font-['Inter'] group bg-[#0F766E] hover:bg-white hover:text-[#0F172A] text-white px-8 py-4 rounded-full font-semibold transition flex items-center gap-3"
+          {/* Steps */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            className="relative grid grid-cols-2 md:grid-cols-5 gap-y-16 gap-x-6"
+          >
+            {/* Connector line */}
+            <div className="hidden md:block absolute top-[52px] left-[10%] right-[10%] h-[1px] border-t border-dashed border-[#0F172A]/20"></div>
+
+            {howItWorksSteps.map((step, i) => (
+              <motion.div
+                key={step.number}
+                variants={fadeUp}
+                whileHover={{ y: -6 }}
+                className="relative flex flex-col items-center text-center"
               >
-                Partner With Us
-                <FaArrowRight className="group-hover:translate-x-1 transition" />
-              </NavLink>
-            </motion.div>
-
-            <motion.div
-              variants={stagger}
-              className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 max-w-5xl mx-auto -mb-24"
-            >
-              {heroStats.map((item, i) => (
-                <motion.div
-                  key={i}
-                  variants={fadeUp}
-                  whileHover={{ y: -8, scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <NavLink
-                    to={item.link}
-                    className="group block bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-xl hover:bg-white/15 hover:border-[#5EEAD4]/40 transition-all duration-300"
+                {/* Icon */}
+                <div className="relative z-10 w-24 h-24 flex items-center justify-center mb-6">
+                  <div className="absolute bottom-0 w-16 h-3 bg-[#0F172A]/10 rounded-full blur-sm"></div>
+                  <div
+                    className={`relative w-16 h-16 rounded-xl flex items-center justify-center text-3xl shadow-md ${step.bg}`}
                   >
-                    <div className="text-[#5EEAD4] text-3xl mb-4 flex justify-center transition-transform duration-300 group-hover:scale-110">
-                      {item.icon}
-                    </div>
+                    <span className={step.color}>{step.icon}</span>
+                  </div>
+                </div>
 
-                    <h3 className="text-2xl font-black text-white text-center">
-                      {item.value}
-                    </h3>
+                {/* Number */}
+                <p className="font-['Inter'] text-xs tracking-[3px] text-[#1F2937]/40 font-semibold mb-2">
+                  {step.number}
+                </p>
 
-                    <p className="text-white/75 mt-2 text-center">
-                      {item.text}
-                    </p>
-
-                    <div className="mt-5 flex items-center justify-center gap-2 text-[#5EEAD4] font-semibold text-sm group-hover:gap-3 transition-all duration-300">
-                      Learn More
-                      <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
-                    </div>
-                  </NavLink>
-                </motion.div>
-              ))}
-            </motion.div>
-
-            {/* Carousel Dots */}
-            <div className="absolute -bottom-8 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
-              {heroImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveHero(index)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    activeHero === index
-                      ? "w-8 bg-[#5EEAD4]"
-                      : "w-2 bg-white/60 hover:bg-white"
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
+                {/* Label */}
+                <h3 className="font-['Inter'] text-lg font-bold text-[#0F172A]">
+                  {step.title}
+                </h3>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>

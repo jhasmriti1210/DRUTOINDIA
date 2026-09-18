@@ -401,9 +401,9 @@ const Home = () => {
                 variants={fadeUp}
                 className="font-serif text-lg text-white/70 mt-8 max-w-md leading-8"
               >
-                Your end-to-end partner for Indian Manufacturing, based
-                on-ground for quality control and global logistics through one
-                trusted execution partner.
+                Your end-to-end partner for Indian Manufacturing,
+                boost-on-ground for quality control and global logistics through
+                one trusted execution partner.
               </motion.p>
             </motion.div>
 
@@ -859,7 +859,7 @@ const Home = () => {
                       <h4 className="font-['Inter'] text-base font-bold text-[#0F172A] mb-4">
                         {branch.title}
                       </h4>
-                      <div className="w-32 md:w-56 mx-auto aspect-square rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm">
+                      <div className="w-32 md:w-74 mx-auto aspect-square rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm">
                         <img
                           src={branch.images[0]}
                           alt={branch.title}

@@ -503,9 +503,9 @@ const Home = () => {
               >
                 <NavLink
                   to={item.link}
-                  className="group block bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-6 shadow-xl hover:bg-white/15 hover:border-[#5EEAD4]/40 transition-all duration-300"
+                  className="group block bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 shadow-xl hover:bg-white/15 hover:border-[#5EEAD4]/40 transition-all duration-300"
                 >
-                  <div className="text-[#5EEAD4] text-3xl mb-4 flex justify-center transition-transform duration-300 group-hover:scale-110">
+                  <div className="text-[#5EEAD4] text-2xl mb-2 flex justify-center transition-transform duration-300 group-hover:scale-110">
                     {item.icon}
                   </div>
 
@@ -543,11 +543,11 @@ const Home = () => {
       </section>
 
       {/* WHAT WE PARTNER FOR */}
-      <section className="bg-[#FAF7F2] font-['Inter'] overflow-hidden relative py-20 lg:py-0 mb-4">
+      <section className="bg-[#FAF7F2] font-['Inter'] overflow-hidden relative py-10 lg:py-16 mb-4">
         {/* Decorative blur accent */}
         <div className="absolute top-1/4 left-0 w-72 h-72 bg-[#0F766E]/10 rounded-full blur-[100px] pointer-events-none"></div>
 
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center px-6 lg:px-8 lg:min-h-[720px]">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-20 items-center px-6 lg:px-8 ">
           {/* LEFT: Text */}
           <motion.div
             variants={stagger}
@@ -570,7 +570,7 @@ const Home = () => {
               transition={{ duration: 0.8 }}
               className="relative pl-6 border-l-2 border-[#0F766E]/30"
             >
-              <p className="font-['Playfair_Display'] text-3xl md:text-4xl lg:text-[2.6rem] font-black leading-[1.3] text-[#0F172A]">
+              <p className="font-['Playfair_Display'] text-2xl md:text-3xl lg:text-[2.2rem] font-black leading-[1.3] text-[#0F172A]">
                 We partner with global enterprises to{" "}
                 <span className="text-[#0F766E]">source and procure</span>{" "}
                 manufactured products from India.
@@ -583,7 +583,7 @@ const Home = () => {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="relative pl-6 border-l-2 border-[#E7DFD2]"
             >
-              <p className="font-['Inter'] text-lg md:text-xl leading-relaxed text-[#1F2937]/70">
+              <p className="font-['Inter'] text-base md:text-lg leading-relaxed text-[#1F2937]/70">
                 Druto India acts as your dedicated{" "}
                 <span className="font-bold text-[#0F172A]">
                   boots-on-the-ground sourcing office
@@ -601,13 +601,13 @@ const Home = () => {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
-            className="relative flex flex-col gap-6 max-w-lg mx-auto lg:mx-0 lg:ml-auto w-full mt-4"
+            className="relative flex flex-col gap-5 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full mt-4"
           >
             {/* Top image */}
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
-              className="relative overflow-hidden rounded-3xl shadow-[0_25px_60px_rgba(15,23,42,0.18)] aspect-[4/3]"
+              className="relative overflow-hidden rounded-3xl shadow-[0_25px_60px_rgba(15,23,42,0.18)] aspect-[16/11]"
             >
               <img
                 src="/AIDASHBOARD.png"
@@ -615,7 +615,7 @@ const Home = () => {
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent"></div>
-              <div className="absolute bottom-5 left-5">
+              <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap">
                 <span className="inline-block bg-white/95 backdrop-blur-md text-[#0F172A] font-['Inter'] font-bold text-sm px-5 py-2.5 rounded-full shadow-lg">
                   AI-powered Dashboard
                 </span>
@@ -623,8 +623,8 @@ const Home = () => {
             </motion.div>
 
             {/* Center "+" divider button */}
-            <div className="relative flex items-center justify-center -my-9 z-10">
-              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-xl border border-[#E7DFD2]">
+            <div className="relative flex items-center justify-center -my-7 z-10">
+              <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-xl border border-[#E7DFD2]">
                 <span className="text-xl text-[#0F766E] font-light">+</span>
               </div>
             </div>
@@ -640,8 +640,8 @@ const Home = () => {
                 alt="On-ground operations"
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent"></div>
-              <div className="absolute bottom-5 left-5">
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/60 via-transparent to-transparent"></div>
+              <div className="absolute top-5 left-1/2 -translate-x-1/2 whitespace-nowrap">
                 <span className="inline-block bg-white/95 backdrop-blur-md text-[#0F172A] font-['Inter'] font-bold text-sm px-5 py-2.5 rounded-full shadow-lg">
                   Boots On-ground Operations
                 </span>
@@ -701,6 +701,7 @@ const Home = () => {
             </motion.p>
           </motion.div>
 
+          {/* Steps */}
           <motion.div
             variants={stagger}
             initial="hidden"
@@ -709,7 +710,7 @@ const Home = () => {
             className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-20 gap-x-6"
           >
             {/* Connector line */}
-            <div className="hidden lg:block absolute top-[88px] left-[8%] right-[8%] h-[1px] border-t border-dashed border-[#0F172A]/20"></div>
+            <div className="hidden md:block absolute top-[75px] left-[8%] right-[8%] h-[1px] border-t border-dashed border-white/20"></div>
 
             {howItWorksSteps.map((step, i) => (
               <motion.div
@@ -759,7 +760,7 @@ const Home = () => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.4 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
             <motion.h2
               variants={fadeUp}
@@ -810,7 +811,7 @@ const Home = () => {
           </div>
 
           {/* Pointer diamond */}
-          <div className="relative h-4 mb-12">
+          <div className="relative h-4 mb-6">
             <motion.div
               animate={{
                 left: activeSourcing === "direct" ? "25%" : "75%",
@@ -914,7 +915,7 @@ const Home = () => {
             transition={{ duration: 0.6 }}
             className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-[#0F172A] text-center mb-16"
           >
-            Industries we serve
+            Who we serve
           </motion.h2>
 
           {/* Industry cards */}

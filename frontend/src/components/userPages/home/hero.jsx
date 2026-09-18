@@ -995,7 +995,6 @@ const Home = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            
             <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-black text-[#0F172A] leading-tight max-w-3xl mx-auto">
               Sourcing from India, without the friction of going it alone.
             </h2>
@@ -1072,7 +1071,8 @@ const Home = () => {
           </motion.p>
         </div>
       </section>
-      {/* TESTIMONIAL + TRUST */}
+
+      {/* TESTIMONIAL */}
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
           {/* Quote */}

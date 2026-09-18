@@ -12,7 +12,6 @@ import {
   FaChartLine,
   FaProjectDiagram,
   FaRupeeSign,
-  FaCheck,
 } from "react-icons/fa";
 
 const fadeUp = {
@@ -195,95 +194,22 @@ const drutoDifference = [
   },
 ];
 
-// status: "full" | "partial" | "none"
-const comparisonRows = [
-  {
-    capability: "Single point of contact & accountability",
-    druto: "full",
-    agents: "partial",
-    marketplaces: "none",
-    direct: "none",
-    platforms: "full",
-  },
-  {
-    capability: "Pre-vetted, qualified suppliers",
-    druto: "full",
-    agents: "partial",
-    marketplaces: "partial",
-    direct: "none",
-    platforms: "full",
-  },
-  {
-    capability: "On-the-ground quality control in India",
-    druto: "full",
-    agents: "partial",
-    marketplaces: "partial",
-    direct: "none",
-    platforms: "partial",
-  },
-  {
-    capability: "One clear landed price, no hidden costs",
-    druto: "full",
-    agents: "none",
-    marketplaces: "none",
-    direct: "none",
-    platforms: "partial",
-  },
-  {
-    capability: "Off-the-shelf catalog and custom builds",
-    druto: "full",
-    agents: "partial",
-    marketplaces: "partial",
-    direct: "partial",
-    platforms: "none",
-  },
-  {
-    capability: "Custom, built-to-spec manufacturing",
-    druto: "full",
-    agents: "partial",
-    marketplaces: "partial",
-    direct: "full",
-    platforms: "full",
-  },
-  {
-    capability: "Instant self-serve online quote",
-    druto: "partial",
-    agents: "none",
-    marketplaces: "partial",
-    direct: "none",
-    platforms: "full",
-  },
-  {
-    capability: "Export, customs & compliance handled",
-    druto: "full",
-    agents: "partial",
-    marketplaces: "partial",
-    direct: "none",
-    platforms: "partial",
-  },
-  {
-    capability: "Owns the order and the risk (acts as principal)",
-    druto: "full",
-    agents: "none",
-    marketplaces: "partial",
-    direct: "none",
-    platforms: "full",
-  },
-  {
-    capability: "Breadth of supplier / catalog selection",
-    druto: "partial",
-    agents: "partial",
-    marketplaces: "full",
-    direct: "partial",
-    platforms: "partial",
-  },
+const painPoints = [
+  "Juggling multiple agents, brokers, and factories with no single point of contact",
+  "Chasing suppliers for updates with zero visibility into production",
+  "Surprise costs at customs, freight, and compliance stages",
+  "No one to inspect quality before the shipment leaves the factory",
+  "Sharing your designs with strangers, with no IP protection in writing",
+  "Owning every risk yourself if something goes wrong mid-shipment",
 ];
 
-const comparisonColumns = [
-  { key: "agents", label: "Sourcing Agents" },
-  { key: "marketplaces", label: "Marketplaces (IndiaMART, Alibaba)" },
-  { key: "direct", label: "Contacting Suppliers Directly" },
-  { key: "platforms", label: "Digital Manufacturing Platforms" },
+const drutoSolutions = [
+  "One team, one point of contact, from enquiry to delivery",
+  "Live tracking through every stage — made, QC, sea, customs, dock",
+  "One clear landed price agreed upfront, no hidden costs later",
+  "On-ground quality inspection before every shipment is sealed",
+  "NDA-protected IP and process, end to end",
+  "Druto owns the order and the risk — you just receive the goods",
 ];
 
 const clientLogos = [
@@ -298,7 +224,6 @@ const clientLogos = [
 const Home = () => {
   const [activeHero, setActiveHero] = useState(0);
   const [activeSourcing, setActiveSourcing] = useState("direct");
-  const active = sourcingTypes[activeSourcing];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -307,24 +232,6 @@ const Home = () => {
 
     return () => clearInterval(interval);
   }, []);
-
-  const StatusIcon = ({ status }) => {
-    if (status === "full") {
-      return (
-        <div className="w-6 h-6 rounded-full bg-[#0F766E] flex items-center justify-center mx-auto">
-          <FaCheck className="text-white text-xs" />
-        </div>
-      );
-    }
-    if (status === "partial") {
-      return (
-        <div className="w-6 h-6 rounded-full border-2 border-[#CBD5E1] flex items-center justify-center mx-auto">
-          <span className="w-2.5 h-px bg-[#CBD5E1]"></span>
-        </div>
-      );
-    }
-    return <span className="text-[#CBD5E1] text-sm">—</span>;
-  };
 
   return (
     <main className="bg-[#FAF7F2] text-[#1F2937] overflow-hidden font-['Inter']">
@@ -601,7 +508,7 @@ const Home = () => {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
-            className="relative flex flex-col gap-5 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full mt-4"
+            className="relative flex flex-col gap-5 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full"
           >
             {/* Top image */}
             <motion.div
@@ -1073,106 +980,98 @@ const Home = () => {
         </div>
       </section>
 
-      {/* DRUTO VS EVERY OTHER WAY */}
-      <section className="py-24 bg-[#F8FAFC]">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* WHY DRUTO INDIA */}
+      <section className="relative py-24 bg-[#FAF7F2] overflow-hidden">
+        {/* Decorative blur accents */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#0F766E]/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-72 bg-[#0F172A]/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div className="relative max-w-6xl mx-auto px-6">
           {/* Heading */}
-          <motion.h2
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6 }}
-            className="font-['Playfair_Display'] text-3xl md:text-4xl font-black text-[#0F172A] leading-tight mb-4"
+            className="text-center mb-16"
           >
-            Druto India against every other way
-            <br />
-            to source from India.
-          </motion.h2>
-
-          {/* Legend */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-wrap items-center gap-6 mb-8"
-          >
-            <div className="flex items-center gap-2">
-              <StatusIcon status="full" />
-              <span className="font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/50 font-semibold">
-                FULLY HANDLED
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <StatusIcon status="partial" />
-              <span className="font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/50 font-semibold">
-                PARTIAL OR VARIES
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <StatusIcon status="none" />
-              <span className="font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/50 font-semibold">
-                ON YOU
-              </span>
-            </div>
+            
+            <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-black text-[#0F172A] leading-tight max-w-3xl mx-auto">
+              Sourcing from India, without the friction of going it alone.
+            </h2>
+            <p className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold text-sm mb-4">
+              Before vs. After
+            </p>
           </motion.div>
 
-          {/* Table */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+          {/* Split panel */}
+          <div className="grid md:grid-cols-2 gap-6 md:gap-0 rounded-[32px] overflow-hidden shadow-[0_30px_80px_rgba(15,23,42,0.1)]">
+            {/* LEFT: Going it alone */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6 }}
+              className="bg-white p-9 md:p-12"
+            >
+              <p className="font-['Inter'] uppercase tracking-[3px] text-[#1F2937]/40 font-bold text-xs mb-6">
+                Sourcing On Your Own
+              </p>
+              <div className="space-y-5">
+                {painPoints.map((point, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <span className="text-[#DC2626] font-bold text-lg leading-none mt-0.5">
+                      ✕
+                    </span>
+                    <p className="font-['Inter'] text-sm text-[#1F2937]/70 leading-relaxed">
+                      {point}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* RIGHT: With Druto India */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="bg-[#0F172A] p-9 md:p-12 relative"
+            >
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#0F766E]/20 rounded-full blur-[100px] pointer-events-none"></div>
+              <p className="font-['Inter'] uppercase tracking-[3px] text-[#5EEAD4] font-bold text-xs mb-6 relative">
+                With Druto India
+              </p>
+              <div className="space-y-5 relative">
+                {drutoSolutions.map((point, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <span className="text-[#5EEAD4] font-bold text-base leading-none mt-0.5">
+                      ✓
+                    </span>
+                    <p className="font-['Inter'] text-sm text-white/80 leading-relaxed">
+                      {point}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* CTA line */}
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.6 }}
-            className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm"
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="font-['Inter'] text-center text-[#1F2937]/60 mt-10 max-w-2xl mx-auto"
           >
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] border-collapse">
-                <thead>
-                  <tr className="border-b border-[#E2E8F0]">
-                    <th className="text-left py-4 px-6 font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/40 font-semibold">
-                      CAPABILITY
-                    </th>
-                    <th className="py-4 px-4 bg-[#0F172A]">
-                      <span className="font-['Inter'] text-xs tracking-[1px] text-white font-bold">
-                        DRUTO INDIA
-                      </span>
-                    </th>
-                    {comparisonColumns.map((col) => (
-                      <th
-                        key={col.key}
-                        className="py-4 px-4 font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/40 font-semibold text-center"
-                      >
-                        {col.label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonRows.map((row, i) => (
-                    <tr
-                      key={i}
-                      className="border-b border-[#E2E8F0] last:border-b-0 hover:bg-[#FAFBFC] transition-colors"
-                    >
-                      <td className="py-5 px-6 font-['Inter'] text-sm text-[#0F172A]">
-                        {row.capability}
-                      </td>
-                      <td className="py-5 px-4 bg-[#0F172A]/[0.03] text-center">
-                        <StatusIcon status={row.druto} />
-                      </td>
-                      {comparisonColumns.map((col) => (
-                        <td key={col.key} className="py-5 px-4 text-center">
-                          <StatusIcon status={row[col.key]} />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
+            Whether you're an Indian manufacturer exporting for the first time,
+            or an overseas buyer sourcing from India — Druto is the single team
+            that owns the outcome.
+          </motion.p>
         </div>
       </section>
-
       {/* TESTIMONIAL + TRUST */}
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">

@@ -5,19 +5,18 @@ import { NavLink } from "react-router-dom";
 import {
   FaArrowRight,
   FaGlobe,
-  FaShip,
   FaBoxOpen,
   FaFileInvoice,
-  FaHandshake,
-  FaIndustry,
-  FaUsers,
-  FaCheckCircle,
   FaClipboardCheck,
-  FaTruck,
-  FaShieldAlt,
-  FaWarehouse,
   FaFileAlt,
   FaCog,
+  FaShieldAlt,
+  FaSearch,
+  FaMedal,
+  FaChartLine,
+  FaProjectDiagram,
+  FaRupeeSign,
+  FaCheck,
 } from "react-icons/fa";
 
 const fadeUp = {
@@ -110,155 +109,206 @@ const howItWorksSteps = [
   },
 ];
 
-const services = [
-  {
-    icon: <FaUsers />,
-    title: "Export Management",
-    desc: "We work as an export management company for Indian businesses, manufacturers, and individual traders.",
-  },
-  {
-    icon: <FaFileInvoice />,
-    title: "Documentation Support",
-    desc: "We support export documentation, compliance files, invoices, packing lists, shipping bills, and certificates.",
-  },
-  {
-    icon: <FaShip />,
-    title: "India Sourcing",
-    desc: "Druto India acts as a dedicated boots-on-the-ground sourcing office for overseas buyers.",
-  },
-  {
-    icon: <FaTruck />,
-    title: "Shipment Execution",
-    desc: "We coordinate logistics, freight, shipment movement, and delivery through a clear operating process.",
-  },
-];
-
-const helpCards = [
-  {
-    id: "msme",
-    icon: <FaIndustry />,
-    title: "For Indian MSMEs",
-    subtitle: "Start selling internationally",
-    desc: "We guide Indian manufacturers, MSMEs, individual traders, and product brands with export documentation, logistics coordination, and shipment execution.",
-    button: "View MSME Process",
-    link: "/msme-buyers",
-    points: [
-      "Manufacturers",
-      "Individual traders",
-      "Small businesses",
-      "Indian product brands",
-    ],
-  },
-  {
-    id: "buyer",
-    icon: <FaHandshake />,
-    title: "For Overseas Buyers",
-    subtitle: "Source from India with one partner",
-    desc: "We help overseas buyers source products from India through a dedicated local sourcing office handling supplier coordination, documentation, and shipment updates.",
-    button: "View Buyer Process",
-    link: "/overseas-buyers",
-    points: ["Importers", "Distributors", "Retail buyers", "Sourcing teams"],
-  },
-];
-
-const processFlows = {
-  msme: {
-    title: "Process for Indian MSMEs",
-    desc: "A clear export support workflow for Indian manufacturers, MSMEs, and individual traders.",
-    steps: [
+const sourcingTypes = {
+  direct: {
+    title: "Direct Sourcing",
+    desc: "Fast deployment from our established manufacturing network.",
+    branches: [
       {
-        icon: <FaIndustry />,
-        title: "Business Assessment",
-        desc: "We understand your product, capacity, packaging, readiness, and target export goals.",
+        title: "Instant Capacity Allocation",
+        images: ["/sourcing/direct/capacity-1.jpg"],
       },
       {
-        icon: <FaClipboardCheck />,
-        title: "Export Readiness",
-        desc: "We guide you through documentation, compliance needs, and export preparation.",
+        title: "Accelerated Compliance",
+        images: [
+          "/sourcing/direct/compliance-1.jpg",
+          "/sourcing/direct/compliance-2.jpg",
+        ],
       },
       {
-        icon: <FaFileInvoice />,
-        title: "Documentation",
-        desc: "We coordinate invoices, packing lists, certificates, shipping bills, and required files.",
-      },
-      {
-        icon: <FaShip />,
-        title: "Logistics Coordination",
-        desc: "We support freight planning, port coordination, customs assistance, and shipment movement.",
-      },
-      {
-        icon: <FaWarehouse />,
-        title: "Buyer Delivery",
-        desc: "We coordinate updates until the shipment reaches the buyer or destination warehouse.",
+        title: "Speed To Market",
+        images: ["/sourcing/direct/speed-1.jpg"],
       },
     ],
   },
-
-  buyer: {
-    title: "Process for Overseas Buyers",
-    desc: "A dedicated India sourcing workflow for overseas buyers, importers, distributors, and sourcing teams.",
-    steps: [
+  custom: {
+    title: "Custom Sourcing",
+    desc: "Bespoke manufacturing with total IP protection.",
+    branches: [
       {
-        icon: <FaUsers />,
-        title: "Requirement Collection",
-        desc: "We understand your product category, quantity, quality expectations, and delivery needs.",
+        title: "Factory Auditing & Matching",
+        images: ["/sourcing/custom/auditing-1.jpg"],
       },
       {
-        icon: <FaIndustry />,
-        title: "Supplier Coordination",
-        desc: "We work locally with Indian manufacturers, suppliers, traders, and product brands.",
+        title: "IP Protection & NDAs",
+        images: ["/sourcing/custom/ip-nda-1.jpg"],
       },
       {
-        icon: <FaBoxOpen />,
-        title: "Product & Packaging Check",
-        desc: "We support product details, packaging requirements, specifications, and buyer-side expectations.",
+        title: "Prototype, IP & Mold Protection",
+        images: ["/sourcing/custom/prototype-1.jpg"],
       },
       {
-        icon: <FaFileInvoice />,
-        title: "Documentation Support",
-        desc: "We coordinate export documents, supplier paperwork, compliance details, and shipment files.",
-      },
-      {
-        icon: <FaShip />,
-        title: "Shipment Updates",
-        desc: "We act as your India-side sourcing office and coordinate shipment execution updates.",
+        title: "First Article Inspection",
+        images: ["/sourcing/custom/inspection-1.jpg"],
       },
     ],
   },
 };
 
-const whyChoose = [
-  "Single execution partner for Indian exporters and overseas buyers",
-  "Support for first-time exporters and MSMEs",
-  "Export documentation and compliance coordination",
-  "Factory-to-warehouse shipment operating model",
-  "Real logistics, packaging, and supply-chain execution",
-  "Clear communication through email, phone, and WhatsApp",
+const industries = [
+  { title: "Aerospace", image: "/industries/aerospace.jpg" },
+  { title: "Defence", image: "/industries/defence.jpg" },
+  { title: "Energy", image: "/industries/energy.jpg" },
 ];
 
-const trustSignals = [
+const certifications = [
+  "ISO 9001",
+  "CE Marking",
+  "AS9100",
+  "REACH",
+  "RoHS",
+  "ISO 14001",
+];
+
+const drutoDifference = [
   {
-    title: "Clear Company Overview",
-    desc: "Show who the company is, what it exports, and where it operates.",
+    icon: <FaShieldAlt />,
+    title: "NDA Protected IP & Process",
+    desc: "Your drawings and specs stay confidential, end to end.",
   },
   {
-    title: "Product Catalogue Ready",
-    desc: "Product photos, specifications, packaging details, and compliance information.",
+    icon: <FaSearch />,
+    title: "Traceable End to End",
+    desc: "Every order tracked from quote to delivery.",
+    highlighted: true,
   },
   {
-    title: "Export Market Support",
-    desc: "Help businesses understand target countries, buyer expectations, and shipment routes.",
+    icon: <FaMedal />,
+    title: "Consistent Quality Across Batches",
+    desc: "Same spec, same result, every production run.",
   },
   {
-    title: "Buyer Inquiry System",
-    desc: "Inquiry form, email, phone, and WhatsApp support for faster communication.",
+    icon: <FaChartLine />,
+    title: "Built for Scale",
+    desc: "From pilot runs to high volume.",
+    stat: "100 → 10,00,000",
   },
+  {
+    icon: <FaProjectDiagram />,
+    title: "Fully Managed End to End",
+    desc: "One team owns sourcing, QC, and logistics.",
+  },
+  {
+    icon: <FaRupeeSign />,
+    title: "India Economical Advantage",
+    desc: "Lower landed cost without cutting corners.",
+  },
+];
+
+// status: "full" | "partial" | "none"
+const comparisonRows = [
+  {
+    capability: "Single point of contact & accountability",
+    druto: "full",
+    agents: "partial",
+    marketplaces: "none",
+    direct: "none",
+    platforms: "full",
+  },
+  {
+    capability: "Pre-vetted, qualified suppliers",
+    druto: "full",
+    agents: "partial",
+    marketplaces: "partial",
+    direct: "none",
+    platforms: "full",
+  },
+  {
+    capability: "On-the-ground quality control in India",
+    druto: "full",
+    agents: "partial",
+    marketplaces: "partial",
+    direct: "none",
+    platforms: "partial",
+  },
+  {
+    capability: "One clear landed price, no hidden costs",
+    druto: "full",
+    agents: "none",
+    marketplaces: "none",
+    direct: "none",
+    platforms: "partial",
+  },
+  {
+    capability: "Off-the-shelf catalog and custom builds",
+    druto: "full",
+    agents: "partial",
+    marketplaces: "partial",
+    direct: "partial",
+    platforms: "none",
+  },
+  {
+    capability: "Custom, built-to-spec manufacturing",
+    druto: "full",
+    agents: "partial",
+    marketplaces: "partial",
+    direct: "full",
+    platforms: "full",
+  },
+  {
+    capability: "Instant self-serve online quote",
+    druto: "partial",
+    agents: "none",
+    marketplaces: "partial",
+    direct: "none",
+    platforms: "full",
+  },
+  {
+    capability: "Export, customs & compliance handled",
+    druto: "full",
+    agents: "partial",
+    marketplaces: "partial",
+    direct: "none",
+    platforms: "partial",
+  },
+  {
+    capability: "Owns the order and the risk (acts as principal)",
+    druto: "full",
+    agents: "none",
+    marketplaces: "partial",
+    direct: "none",
+    platforms: "full",
+  },
+  {
+    capability: "Breadth of supplier / catalog selection",
+    druto: "partial",
+    agents: "partial",
+    marketplaces: "full",
+    direct: "partial",
+    platforms: "partial",
+  },
+];
+
+const comparisonColumns = [
+  { key: "agents", label: "Sourcing Agents" },
+  { key: "marketplaces", label: "Marketplaces (IndiaMART, Alibaba)" },
+  { key: "direct", label: "Contacting Suppliers Directly" },
+  { key: "platforms", label: "Digital Manufacturing Platforms" },
+];
+
+const clientLogos = [
+  { name: "Government of India", src: "/logos/gov-india.png" },
+  { name: "Bharat Electronics", src: "/logos/bharat-electronics.png" },
+  { name: "Sanvijay", src: "/logos/sanvijay.png" },
+  { name: "SRM", src: "/logos/srm.png" },
+  { name: "Svivel", src: "/logos/svivel.png" },
+  { name: "TiHAN IIT Hyderabad", src: "/logos/tihan.png" },
 ];
 
 const Home = () => {
-  const [activeProcess, setActiveProcess] = useState("msme");
-
   const [activeHero, setActiveHero] = useState(0);
+  const [activeSourcing, setActiveSourcing] = useState("direct");
+  const active = sourcingTypes[activeSourcing];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -267,6 +317,24 @@ const Home = () => {
 
     return () => clearInterval(interval);
   }, []);
+
+  const StatusIcon = ({ status }) => {
+    if (status === "full") {
+      return (
+        <div className="w-6 h-6 rounded-full bg-[#0F766E] flex items-center justify-center mx-auto">
+          <FaCheck className="text-white text-xs" />
+        </div>
+      );
+    }
+    if (status === "partial") {
+      return (
+        <div className="w-6 h-6 rounded-full border-2 border-[#CBD5E1] flex items-center justify-center mx-auto">
+          <span className="w-2.5 h-px bg-[#CBD5E1]"></span>
+        </div>
+      );
+    }
+    return <span className="text-[#CBD5E1] text-sm">—</span>;
+  };
 
   return (
     <main className="bg-[#FAF7F2] text-[#1F2937] overflow-hidden font-['Inter']">
@@ -334,7 +402,7 @@ const Home = () => {
                 <br />
                 from India,
                 <br />
-                <span className="text-white/40">
+                <span className="text-white/80">
                   Factory Floor to your Global destination.
                 </span>
               </motion.h1>
@@ -384,7 +452,8 @@ const Home = () => {
               </div>
 
               <h3 className="text-white text-2xl font-black flex items-center gap-3">
-                Surat <FaArrowRight className="text-white/40 text-lg" /> Hamburg
+                Tiruppur <FaArrowRight className="text-white/40 text-lg" /> New
+                York
               </h3>
               <p className="text-white/50 text-sm mt-1">
                 1,200 pcs · Textile rolls, cotton blend
@@ -667,272 +736,528 @@ const Home = () => {
         </div>
       </section>
 
-      {/* WHAT WE DO */}
-      <section className="py-10 bg-[#FAF7F2] relative">
-        <div className="absolute left-0 top-20 w-72 h-72 bg-[#0F766E]/10 rounded-full blur-3xl"></div>
-
-        <div className="max-w-7xl mx-auto px-6 relative">
+      {/* How we help */}
+      <section className="relative py-24 bg-[#F8FAFC] overflow-hidden">
+        <div className="relative max-w-7xl mx-auto px-6">
+          {/* Heading */}
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.25 }}
-            className="max-w-4xl mx-auto text-center mb-14"
+            viewport={{ once: true, amount: 0.4 }}
+            className="text-center mb-16"
           >
-            <motion.p
-              variants={fadeUp}
-              className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold mb-4"
-            >
-              What We Do
-            </motion.p>
-
             <motion.h2
               variants={fadeUp}
-              className="font-['Playfair_Display'] text-3xl md:text-5xl font-black text-[#0F172A] leading-tight"
+              className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-[#0F172A]"
             >
-              Export management for Indian businesses and India sourcing for
-              overseas buyers.
+              How we help
             </motion.h2>
-
             <motion.p
               variants={fadeUp}
-              className="font-['Inter'] text-[#1F2937]/75 text-lg mt-6 leading-8"
+              className="font-['Inter'] text-lg text-[#1F2937]/60 mt-4 max-w-2xl mx-auto"
             >
-              We support manufacturers and individual traders with
-              documentation, logistics coordination, and shipment execution
-              through a clear operating process. Druto India acts as your
-              dedicated boots-on-the-ground sourcing office for foreign buyers.
+              Whether you need ready to source products or custom manufacturing,
+              every order run through one managed pipeline.
             </motion.p>
           </motion.div>
 
+          {/* Toggle Boxes */}
+          <div className="grid md:grid-cols-2 gap-6 mb-4">
+            {Object.entries(sourcingTypes).map(([key, type]) => {
+              const isActive = activeSourcing === key;
+              return (
+                <button
+                  key={key}
+                  onClick={() => setActiveSourcing(key)}
+                  className={`text-left rounded-2xl p-8 transition-all duration-300 border ${
+                    isActive
+                      ? "bg-gradient-to-br from-[#0F172A] to-[#1E3A5F] border-transparent shadow-xl"
+                      : "bg-white border-[#E2E8F0] hover:border-[#0F766E]/30"
+                  }`}
+                >
+                  <h3
+                    className={`font-['Inter'] text-2xl font-black mb-3 ${
+                      isActive ? "text-white" : "text-[#0F172A]"
+                    }`}
+                  >
+                    {type.title}
+                  </h3>
+                  <p
+                    className={`font-['Inter'] text-sm leading-relaxed ${
+                      isActive ? "text-white/70" : "text-[#1F2937]/60"
+                    }`}
+                  >
+                    {type.desc}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Pointer diamond */}
+          <div className="relative h-4 mb-12">
+            <motion.div
+              animate={{
+                left: activeSourcing === "direct" ? "25%" : "75%",
+              }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="absolute top-0 -translate-x-1/2 w-3 h-3 bg-[#0F172A] rotate-45"
+            ></motion.div>
+          </div>
+
+          {/* Content Area — shared tree layout for both */}
+          <motion.div
+            key={activeSourcing}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {(() => {
+              const branches = sourcingTypes[activeSourcing].branches;
+              const count = branches.length;
+              const gapPct = 100 / (count * 2);
+
+              return (
+                <div>
+                  {/* Tree connector */}
+                  <div className="hidden md:block relative h-16">
+                    <div className="absolute left-1/2 top-0 -translate-x-1/2 w-px h-6 bg-[#0F172A]/25"></div>
+                    <div
+                      className="absolute top-6 h-px bg-[#0F172A]/25"
+                      style={{ left: `${gapPct}%`, right: `${gapPct}%` }}
+                    ></div>
+                    {branches.map((_, i) => (
+                      <div
+                        key={i}
+                        className="absolute top-6 w-px h-10 bg-[#0F172A]/25"
+                        style={{ left: `${gapPct + i * (2 * gapPct)}%` }}
+                      ></div>
+                    ))}
+                  </div>
+
+                  {/* Branches */}
+                  <div
+                    className={`grid gap-8 ${
+                      count === 3
+                        ? "md:grid-cols-3"
+                        : count === 4
+                          ? "md:grid-cols-4"
+                          : "md:grid-cols-2"
+                    }`}
+                  >
+                    {branches.map((branch, bi) => (
+                      <motion.div
+                        key={branch.title}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, delay: bi * 0.1 }}
+                        className="flex flex-col items-center text-center"
+                      >
+                        <h4 className="font-['Inter'] text-sm md:text-base font-bold text-[#0F172A] mb-4">
+                          {branch.title}
+                        </h4>
+                        <div className="flex flex-col gap-4 w-full max-w-[220px]">
+                          {branch.images.map((img, ii) => (
+                            <div
+                              key={ii}
+                              className="w-full aspect-square rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm"
+                            >
+                              <img
+                                src={img}
+                                alt={branch.title}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* INDUSTRIES WE SERVE */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          {/* Heading */}
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6 }}
+            className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-[#0F172A] text-center mb-16"
+          >
+            Industries we serve
+          </motion.h2>
+
+          {/* Industry cards */}
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid md:grid-cols-3 gap-8 mb-16"
           >
-            {services.map((item, index) => (
-              <motion.div
-                key={index}
-                variants={fadeUp}
-                whileHover={{
-                  y: -10,
-                  boxShadow: "0 30px 80px rgba(15, 23, 42, 0.12)",
-                }}
-                className="group bg-[#F5F0E6] border border-[#E7DFD2] rounded-3xl p-7 shadow-sm"
-              >
+            {industries.map((item, i) => (
+              <motion.div key={item.title} variants={fadeUp}>
+                <h3 className="font-['Inter'] text-lg font-bold text-[#0F172A] text-center mb-4">
+                  {item.title}
+                </h3>
                 <motion.div
-                  whileHover={{ rotate: 8, scale: 1.08 }}
-                  className="w-16 h-16 rounded-2xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center text-3xl mb-6"
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.3 }}
+                  className="aspect-[4/3] rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm"
                 >
-                  {item.icon}
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                  />
                 </motion.div>
+              </motion.div>
+            ))}
+          </motion.div>
 
-                <h3 className="font-['Playfair_Display'] text-2xl font-black text-[#0F172A] mb-4">
+          {/* Subtext */}
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5 }}
+            className="font-['Inter'] text-lg text-[#1F2937]/60 text-center max-w-2xl mx-auto mb-10"
+          >
+            We only source parts manufactured to the standards your industry
+            runs on.
+          </motion.p>
+
+          {/* Certifications row */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.4 }}
+            className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4"
+          >
+            {certifications.map((cert) => (
+              <motion.span
+                key={cert}
+                variants={fadeUp}
+                className="font-['Inter'] text-xl font-semibold text-[#64748B]"
+              >
+                {cert}
+              </motion.span>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* THE DRUTO DIFFERENCE */}
+      <section className="relative py-24 bg-[#0F172A] overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div
+          className="absolute inset-0 opacity-20 pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        ></div>
+
+        {/* Radial glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#0F766E]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        {/* Decorative corner plus marks */}
+        <span className="absolute top-10 left-10 text-white/30 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute top-10 right-10 text-white/30 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute bottom-10 left-10 text-white/30 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute bottom-10 right-10 text-white/30 text-xl font-thin select-none">
+          +
+        </span>
+
+        <div className="relative max-w-7xl mx-auto px-6">
+          {/* Heading */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.4 }}
+            className="mb-16"
+          >
+            <motion.h2
+              variants={fadeUp}
+              className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-white"
+            >
+              The Druto Difference
+            </motion.h2>
+            <motion.p
+              variants={fadeUp}
+              className="font-['Inter'] text-lg text-white/60 mt-4"
+            >
+              Why OEMs trust Druto India to run sourcing end to end.
+            </motion.p>
+          </motion.div>
+
+          {/* Cards Grid */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid md:grid-cols-3 gap-4"
+          >
+            {drutoDifference.map((item, i) => (
+              <motion.div
+                key={item.title}
+                variants={fadeUp}
+                whileHover={{ y: -4 }}
+                className={`rounded-2xl p-7 transition-all duration-300 ${
+                  item.highlighted
+                    ? "bg-white/10 border border-white/30 shadow-xl"
+                    : "bg-white/[0.03] border border-white/10 hover:bg-white/[0.06]"
+                }`}
+              >
+                <div className="w-12 h-12 rounded-lg border border-white/20 flex items-center justify-center text-white text-xl mb-6">
+                  {item.icon}
+                </div>
+
+                <h3 className="font-['Inter'] text-lg font-bold text-white mb-2">
                   {item.title}
                 </h3>
 
-                <p className="font-['Inter'] text-[#1F2937]/75 leading-7">
+                <p className="font-['Inter'] text-sm text-white/50 leading-relaxed">
                   {item.desc}
                 </p>
+
+                {item.stat && (
+                  <p className="font-['Inter'] text-sm text-white/50 mt-1">
+                    {item.stat}
+                  </p>
+                )}
               </motion.div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* WHO WE HELP */}
-      <section className="py-10 bg-[#F5F0E6]">
+      {/* DRUTO VS EVERY OTHER WAY */}
+      <section className="py-24 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="max-w-4xl mx-auto text-center mb-14"
+          {/* Heading */}
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6 }}
+            className="font-['Playfair_Display'] text-3xl md:text-4xl font-black text-[#0F172A] leading-tight mb-4"
           >
-            <motion.p
-              variants={fadeUp}
-              className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold mb-4"
-            >
-              Who We Help
-            </motion.p>
+            Druto India against every other way
+            <br />
+            to source from India.
+          </motion.h2>
 
-            <motion.h2
-              variants={fadeUp}
-              className="font-['Playfair_Display'] text-4xl md:text-6xl font-black text-[#0F172A] leading-tight"
-            >
-              Built for Indian MSMEs and overseas buyers.
-            </motion.h2>
+          {/* Legend */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex flex-wrap items-center gap-6 mb-8"
+          >
+            <div className="flex items-center gap-2">
+              <StatusIcon status="full" />
+              <span className="font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/50 font-semibold">
+                FULLY HANDLED
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <StatusIcon status="partial" />
+              <span className="font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/50 font-semibold">
+                PARTIAL OR VARIES
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <StatusIcon status="none" />
+              <span className="font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/50 font-semibold">
+                ON YOU
+              </span>
+            </div>
           </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            {helpCards.map((card, index) => (
-              <motion.div
-                key={card.id}
-                initial="hidden"
-                whileInView="show"
-                variants={index === 0 ? fadeLeft : fadeRight}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true, amount: 0.25 }}
-                whileHover={{ y: -10 }}
-                className="bg-[#FAF7F2] border border-[#E7DFD2] rounded-3xl p-8 shadow-sm"
-              >
-                <div className="w-20 h-20 rounded-3xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center text-4xl mb-7">
-                  {card.icon}
-                </div>
-
-                <p className="font-['Inter'] uppercase tracking-[4px] text-[#0F766E] font-bold mb-3">
-                  {card.subtitle}
-                </p>
-
-                <h3 className="font-['Playfair_Display'] text-3xl md:text-4xl font-black text-[#0F172A] mb-5">
-                  {card.title}
-                </h3>
-
-                <p className="font-['Inter'] text-[#1F2937]/75 leading-8 mb-7">
-                  {card.desc}
-                </p>
-
-                <div className="grid sm:grid-cols-2 gap-3 mb-8">
-                  {card.points.map((point, i) => (
-                    <motion.div
+          {/* Table */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6 }}
+            className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm"
+          >
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[900px] border-collapse">
+                <thead>
+                  <tr className="border-b border-[#E2E8F0]">
+                    <th className="text-left py-4 px-6 font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/40 font-semibold">
+                      CAPABILITY
+                    </th>
+                    <th className="py-4 px-4 bg-[#0F172A]">
+                      <span className="font-['Inter'] text-xs tracking-[1px] text-white font-bold">
+                        DRUTO INDIA
+                      </span>
+                    </th>
+                    {comparisonColumns.map((col) => (
+                      <th
+                        key={col.key}
+                        className="py-4 px-4 font-['Inter'] text-xs tracking-[1px] text-[#1F2937]/40 font-semibold text-center"
+                      >
+                        {col.label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row, i) => (
+                    <tr
                       key={i}
-                      whileHover={{ x: 5 }}
-                      className="flex items-center gap-3 text-[#1F2937] font-semibold"
+                      className="border-b border-[#E2E8F0] last:border-b-0 hover:bg-[#FAFBFC] transition-colors"
                     >
-                      <FaCheckCircle className="text-[#0F766E]" />
-                      {point}
-                    </motion.div>
+                      <td className="py-5 px-6 font-['Inter'] text-sm text-[#0F172A]">
+                        {row.capability}
+                      </td>
+                      <td className="py-5 px-4 bg-[#0F172A]/[0.03] text-center">
+                        <StatusIcon status={row.druto} />
+                      </td>
+                      {comparisonColumns.map((col) => (
+                        <td key={col.key} className="py-5 px-4 text-center">
+                          <StatusIcon status={row[col.key]} />
+                        </td>
+                      ))}
+                    </tr>
                   ))}
-                </div>
-
-                <NavLink
-                  to={card.link}
-                  className="group inline-flex items-center gap-3 px-6 py-3 rounded-full font-semibold bg-[#0F172A] text-white hover:bg-[#0F766E] transition"
-                >
-                  {card.button}
-                  <FaArrowRight className="group-hover:translate-x-1 transition" />
-                </NavLink>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHY CHOOSE US */}
-      <section className="py-10 bg-[#0F172A] text-white relative">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-[#0F766E]/20 rounded-full blur-3xl"></div>
-
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-center relative">
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
-            <motion.p
-              variants={fadeUp}
-              className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#5EEAD4] font-bold mb-4"
-            >
-              Why Choose Us
-            </motion.p>
-
-            <motion.h2
-              variants={fadeUp}
-              className="font-['Playfair_Display'] text-4xl md:text-6xl font-black leading-tight"
-            >
-              One execution partner for export growth.
-            </motion.h2>
-
-            <motion.p
-              variants={fadeUp}
-              className="font-['Inter'] text-white/75 text-lg mt-6 leading-8"
-            >
-              Our model reduces confusion for first-time exporters and gives
-              overseas buyers a dependable India sourcing and shipment execution
-              partner.
-            </motion.p>
-          </motion.div>
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="grid sm:grid-cols-2 gap-4"
-          >
-            {whyChoose.map((item, index) => (
-              <motion.div
-                key={index}
-                variants={fadeUp}
-                whileHover={{ x: 8, backgroundColor: "rgba(255,255,255,0.14)" }}
-                className="bg-white/10 border border-white/10 rounded-2xl p-5 flex gap-3 backdrop-blur-md"
-              >
-                <FaCheckCircle className="text-[#5EEAD4] mt-1 shrink-0" />
-                <p className="text-white/85 font-medium">{item}</p>
-              </motion.div>
-            ))}
+                </tbody>
+              </table>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* TRUST SIGNALS */}
-      <section className="py-10 bg-[#FAF7F2]">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="max-w-4xl mx-auto text-center mb-14"
+      {/* TESTIMONIAL + TRUST */}
+      <section className="py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          {/* Quote */}
+          <motion.blockquote
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6 }}
+            className="font-['Inter'] text-2xl md:text-3xl font-bold text-[#0F172A] leading-snug mb-8"
           >
-            <motion.p
-              variants={fadeUp}
-              className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold mb-4"
-            >
-              Trust Signals
-            </motion.p>
+            "Druto India quoted a landed price in days, managed the build, and
+            inspected every batch. We got India's cost base without learning the
+            market, and the friction was simply not there."
+          </motion.blockquote>
 
-            <motion.h2
-              variants={fadeUp}
-              className="font-['Playfair_Display'] text-4xl md:text-6xl font-black text-[#0F172A] leading-tight"
-            >
-              Build credibility with clear export information.
-            </motion.h2>
+          {/* Reviewer */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex items-center justify-center gap-3 mb-12"
+          >
+            <img
+              src="/testimonials/johan-w-swarte.jpg"
+              alt="Johan W Swarte"
+              className="w-11 h-11 rounded-full object-cover"
+            />
+            <div className="text-left">
+              <p className="font-['Inter'] text-sm font-bold text-[#0F172A]">
+                Johan W Swarte
+              </p>
+              <p className="font-['Inter'] text-xs text-[#1F2937]/50">
+                Non Destructive Testing Engineer · Bilfinger SE
+              </p>
+            </div>
           </motion.div>
 
+          {/* Review badges */}
           <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="flex flex-wrap items-center justify-center gap-4 mb-16"
           >
-            {trustSignals.map((item, index) => (
-              <motion.div
-                key={index}
-                variants={fadeUp}
-                whileHover={{
-                  y: -10,
-                  boxShadow: "0 30px 80px rgba(15, 23, 42, 0.12)",
-                }}
-                className="bg-[#F5F0E6] border border-[#E7DFD2] rounded-3xl p-7 shadow-sm"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center mb-6">
-                  <FaShieldAlt />
-                </div>
-
-                <h3 className="font-['Playfair_Display'] text-xl font-black text-[#0F172A] mb-3">
-                  {item.title}
-                </h3>
-
-                <p className="font-['Inter'] text-[#1F2937]/70 leading-7">
-                  {item.desc}
+            {/* Google Reviews */}
+            <div className="flex items-center gap-3 border border-[#E2E8F0] rounded-xl px-5 py-3">
+              <div className="w-8 h-8 rounded-full border border-[#E2E8F0] flex items-center justify-center font-bold text-sm text-[#4285F4]">
+                G
+              </div>
+              <div className="text-left">
+                <p className="font-['Inter'] text-[10px] tracking-[1px] text-[#1F2937]/50 font-semibold">
+                  GOOGLE REVIEWS
                 </p>
-              </motion.div>
-            ))}
+                <div className="flex items-center gap-1">
+                  <span className="text-[#F59E0B] text-xs">★★★★★</span>
+                </div>
+              </div>
+              <span className="font-['Inter'] text-xl font-black text-[#0F172A]">
+                4.9
+              </span>
+            </div>
+
+            {/* Trustpilot */}
+            <div className="flex items-center gap-3 border border-[#E2E8F0] rounded-xl px-5 py-3">
+              <div className="w-8 h-8 rounded-full border border-[#E2E8F0] flex items-center justify-center text-[#0F766E]">
+                ★
+              </div>
+              <div className="text-left">
+                <p className="font-['Inter'] text-[10px] tracking-[1px] text-[#1F2937]/50 font-semibold">
+                  TRUSTPILOT
+                </p>
+                <div className="flex items-center gap-1">
+                  <span className="text-[#0F766E] text-xs">★★★★★</span>
+                </div>
+              </div>
+              <span className="font-['Inter'] text-xl font-black text-[#0F172A]">
+                4.8
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Client logo strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="border border-[#E2E8F0] rounded-xl overflow-hidden"
+          >
+            <div className="grid grid-cols-3 md:grid-cols-6">
+              {clientLogos.map((logo, i) => (
+                <div
+                  key={logo.name}
+                  className={`flex items-center justify-center py-6 px-4 ${
+                    i !== clientLogos.length - 1 ? "md:border-r" : ""
+                  } border-b md:border-b-0 border-[#E2E8F0]`}
+                >
+                  <img
+                    src={logo.src}
+                    alt={logo.name}
+                    className="h-8 md:h-9 w-auto object-contain grayscale opacity-70 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+                  />
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>

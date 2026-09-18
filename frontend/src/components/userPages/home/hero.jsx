@@ -6,10 +6,6 @@ import {
   FaArrowRight,
   FaGlobe,
   FaBoxOpen,
-  FaFileInvoice,
-  FaClipboardCheck,
-  FaFileAlt,
-  FaCog,
   FaShieldAlt,
   FaSearch,
   FaMedal,
@@ -134,16 +130,16 @@ const sourcingTypes = {
     branches: [
       {
         title: "Factory Auditing & Matching",
-        images: ["/sourcing/custom/auditing.jpg"],
+        images: ["/audit.png"],
       },
 
       {
         title: "IP & Mold Protection",
-        images: ["/sourcing/custom/prototype.jpg"],
+        images: ["/ip.png"],
       },
       {
         title: "First Article Inspection",
-        images: ["/sourcing/custom/inspection.jpg"],
+        images: ["/article.png"],
       },
     ],
   },
@@ -862,7 +858,7 @@ const Home = () => {
                       <h4 className="font-['Inter'] text-base font-bold text-[#0F172A] mb-4">
                         {branch.title}
                       </h4>
-                      <div className="w-32 md:w-36 mx-auto aspect-square rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm">
+                      <div className="w-32 md:w-56 mx-auto aspect-square rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm">
                         <img
                           src={branch.images[0]}
                           alt={branch.title}

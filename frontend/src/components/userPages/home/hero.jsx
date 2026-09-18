@@ -74,7 +74,7 @@ const howItWorksSteps = [
     icon: <FaFileAlt />,
     bg: "bg-white border border-[#E2E8F0]",
     color: "text-[#0F766E]",
-    hint: "Share your drawings, specs, or sample requirements with us.",
+    hint: "Submit your product specification , target volume and compliance need.",
   },
   {
     number: "02",
@@ -82,6 +82,7 @@ const howItWorksSteps = [
     icon: <FaFileInvoice />,
     bg: "bg-white border border-[#E2E8F0]",
     color: "text-[#DC2626]",
+    hint: "Secure Production capacity with verified indian manufacturer & get quotation.",
   },
   {
     number: "03",
@@ -89,6 +90,7 @@ const howItWorksSteps = [
     icon: <FaCog />,
     bg: "bg-white border border-[#E2E8F0]",
     color: "text-[#64748B]",
+    hint: "Monitor your live production milestones through dashboard.",
   },
   {
     number: "04",
@@ -96,6 +98,7 @@ const howItWorksSteps = [
     icon: <FaClipboardCheck />,
     bg: "bg-[#0F172A]",
     color: "text-[#5EEAD4]",
+    hint: "Review pre shipment inspection logs before container sealed.",
   },
   {
     number: "05",
@@ -103,6 +106,7 @@ const howItWorksSteps = [
     icon: <FaBoxOpen />,
     bg: "bg-white border border-[#E2E8F0]",
     color: "text-[#B45309]",
+    hint: "We handle ocean freight export customer and final port clearance.",
   },
 ];
 
@@ -629,13 +633,13 @@ const Home = () => {
                 key={step.number}
                 variants={fadeUp}
                 whileHover={{ y: -6 }}
-                className="relative flex flex-col items-center text-center"
+                className="group relative flex flex-col items-center text-center"
               >
                 {/* Icon */}
                 <div className="relative z-10 w-24 h-24 flex items-center justify-center mb-6">
                   <div className="absolute bottom-0 w-16 h-3 bg-[#0F172A]/10 rounded-full blur-sm"></div>
                   <div
-                    className={`relative w-16 h-16 rounded-xl flex items-center justify-center text-3xl shadow-md ${step.bg}`}
+                    className={`relative w-16 h-16 rounded-xl flex items-center justify-center text-3xl shadow-md transition-transform duration-300 group-hover:scale-110 ${step.bg}`}
                   >
                     <span className={step.color}>{step.icon}</span>
                   </div>
@@ -650,6 +654,13 @@ const Home = () => {
                 <h3 className="font-['Inter'] text-lg font-bold text-[#0F172A]">
                   {step.title}
                 </h3>
+
+                {/* Hover reveal line */}
+                <div className="overflow-hidden max-h-0 group-hover:max-h-12 transition-all duration-300 ease-out">
+                  <p className="font-['Inter'] text-xs text-[#1F2937]/60 mt-3 leading-relaxed max-w-[160px]">
+                    {step.hint}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </motion.div>

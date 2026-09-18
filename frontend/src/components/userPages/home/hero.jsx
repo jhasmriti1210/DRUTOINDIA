@@ -103,22 +103,29 @@ const sourcingTypes = {
   direct: {
     title: "Direct Sourcing",
     desc: "Fast deployment from our established manufacturing network.",
+    labels: [
+      "Instant Capacity Allocation",
+      "Accelerated Compliance",
+      "Speed To Market",
+    ],
     branches: [
       {
-        title: "Instant Capacity Allocation",
-        images: ["/sourcing/direct/capacity-1.jpg"],
+        title: "Textiles & Apparel",
+        images: ["/how ithelp/1img.png"],
       },
       {
-        title: "Accelerated Compliance",
-        images: [
-          "/sourcing/direct/compliance-1.jpg",
-          "/sourcing/direct/compliance-2.jpg",
-        ],
+        title: "Handicraft & Decor",
+        images: ["/how ithelp/2img.png"],
       },
+      { title: "Engineering & Auto", images: ["/how ithelp/3img.png"] },
       {
-        title: "Speed To Market",
-        images: ["/sourcing/direct/speed-1.jpg"],
+        title: "Eco Packaging",
+        images: ["/how ithelp/4img.png"],
       },
+      { title: "Spices & Superfoods", images: ["/how ithelp/5img.png"] },
+      { title: "Leather & Engineering", images: ["/how ithelp/7img.png"] },
+      { title: "Jewellery", images: ["/how ithelp/6img.png"] },
+      { title: "Beauty & Wellness", images: ["/how ithelp/8img.png"] },
     ],
   },
   custom: {
@@ -127,20 +134,27 @@ const sourcingTypes = {
     branches: [
       {
         title: "Factory Auditing & Matching",
-        images: ["/sourcing/custom/auditing-1.jpg"],
+        images: ["/sourcing/custom/auditing.jpg"],
       },
       {
         title: "IP Protection & NDAs",
-        images: ["/sourcing/custom/ip-nda-1.jpg"],
+        images: ["/sourcing/custom/ip-nda.jpg"],
       },
       {
-        title: "Prototype, IP & Mold Protection",
-        images: ["/sourcing/custom/prototype-1.jpg"],
+        title: "Prototype & Mold Protection",
+        images: ["/sourcing/custom/prototype.jpg"],
       },
       {
         title: "First Article Inspection",
-        images: ["/sourcing/custom/inspection-1.jpg"],
+        images: ["/sourcing/custom/inspection.jpg"],
       },
+      {
+        title: "Final QC & Packaging",
+        images: ["/sourcing/custom/final-qc.jpg"],
+      },
+      { title: "CNC Machining", images: ["/sourcing/custom/cnc.jpg"] },
+      { title: "Sheet Metal", images: ["/sourcing/custom/sheet-metal.jpg"] },
+      { title: "Assemblies", images: ["/sourcing/custom/assemblies.jpg"] },
     ],
   },
 };
@@ -329,7 +343,7 @@ const Home = () => {
   return (
     <main className="bg-[#FAF7F2] text-[#1F2937] overflow-hidden font-['Inter']">
       {/* HERO */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
+      <section className="relative min-h-screen font-['Inter'] flex items-center overflow-hidden">
         {/* Background Carousel (unchanged) */}
         <div className="absolute inset-0">
           {heroImages.map((img, index) => (
@@ -543,7 +557,7 @@ const Home = () => {
       </section>
 
       {/* WHAT WE PARTNER FOR */}
-      <section className="bg-[#FAF7F2] font-['Inter'] overflow-hidden relative py-20 lg:py-0">
+      <section className="bg-[#FAF7F2] font-['Inter'] overflow-hidden relative py-20 lg:py-0 mb-4">
         {/* Decorative blur accent */}
         <div className="absolute top-1/4 left-0 w-72 h-72 bg-[#0F766E]/10 rounded-full blur-[100px] pointer-events-none"></div>
 
@@ -652,7 +666,7 @@ const Home = () => {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="relative py-24 bg-[#F8FAFC] overflow-hidden">
+      <section className="relative py-12 bg-[#F8FAFC] overflow-hidden">
         {/* Subtle grid pattern */}
         <div
           className="absolute inset-0 opacity-40 pointer-events-none"
@@ -750,8 +764,9 @@ const Home = () => {
           </motion.div>
         </div>
       </section>
+
       {/* How we help */}
-      <section className="relative py-24 bg-[#F8FAFC] overflow-hidden">
+      <section className="relative py-10 bg-[#FAF7F2] overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-6">
           {/* Heading */}
           <motion.div
@@ -820,7 +835,7 @@ const Home = () => {
             ></motion.div>
           </div>
 
-          {/* Content Area — shared tree layout for both */}
+          {/* Content Area — label row + 4 / 4 image grid */}
           <motion.div
             key={activeSourcing}
             initial={{ opacity: 0, y: 20 }}
@@ -828,66 +843,74 @@ const Home = () => {
             transition={{ duration: 0.5 }}
           >
             {(() => {
-              const branches = sourcingTypes[activeSourcing].branches;
-              const count = branches.length;
-              const gapPct = 100 / (count * 2);
+              const { labels, branches } = sourcingTypes[activeSourcing];
+              const row1 = branches.slice(0, 4);
+              const row2 = branches.slice(4, 8);
+
+              const renderRow = (items, rowIndex) => (
+                <div
+                  className={`grid gap-8 ${
+                    items.length === 4
+                      ? "grid-cols-2 md:grid-cols-4"
+                      : items.length === 3
+                        ? "md:grid-cols-3"
+                        : items.length === 2
+                          ? "grid-cols-1 md:grid-cols-2 max-w-2xl mx-auto"
+                          : "md:grid-cols-1"
+                  }`}
+                >
+                  {items.map((branch, bi) => (
+                    <motion.div
+                      key={branch.title}
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: (rowIndex * 4 + bi) * 0.08,
+                      }}
+                      className="flex flex-col items-center text-center"
+                    >
+                      <h4 className="font-['Inter'] text-base font-bold text-[#0F172A] mb-4">
+                        {branch.title}
+                      </h4>
+                      <div className="w-32 md:w-36 mx-auto aspect-square rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm">
+                        <img
+                          src={branch.images[0]}
+                          alt={branch.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              );
 
               return (
-                <div>
-                  {/* Tree connector */}
-                  <div className="hidden md:block relative h-16">
-                    <div className="absolute left-1/2 top-0 -translate-x-1/2 w-px h-6 bg-[#0F172A]/25"></div>
-                    <div
-                      className="absolute top-6 h-px bg-[#0F172A]/25"
-                      style={{ left: `${gapPct}%`, right: `${gapPct}%` }}
-                    ></div>
-                    {branches.map((_, i) => (
-                      <div
-                        key={i}
-                        className="absolute top-6 w-px h-10 bg-[#0F172A]/25"
-                        style={{ left: `${gapPct + i * (2 * gapPct)}%` }}
-                      ></div>
-                    ))}
-                  </div>
+                <div className="flex flex-col gap-14">
+                  {/* Standalone 3-label row with vertical dividers */}
+                  {labels && labels.length === 3 && (
+                    <div className="relative grid md:grid-cols-3 gap-8 pb-8 border-b border-[#0F172A]/10">
+                      <div className="hidden md:block absolute top-0 bottom-8 left-1/3 w-px bg-[#0F172A]/15"></div>
+                      <div className="hidden md:block absolute top-0 bottom-8 left-2/3 w-px bg-[#0F172A]/15"></div>
 
-                  {/* Branches */}
-                  <div
-                    className={`grid gap-8 ${
-                      count === 3
-                        ? "md:grid-cols-3"
-                        : count === 4
-                          ? "md:grid-cols-4"
-                          : "md:grid-cols-2"
-                    }`}
-                  >
-                    {branches.map((branch, bi) => (
-                      <motion.div
-                        key={branch.title}
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: bi * 0.1 }}
-                        className="flex flex-col items-center text-center"
-                      >
-                        <h4 className="font-['Inter'] text-sm md:text-base font-bold text-[#0F172A] mb-4">
-                          {branch.title}
-                        </h4>
-                        <div className="flex flex-col gap-4 w-full max-w-[220px]">
-                          {branch.images.map((img, ii) => (
-                            <div
-                              key={ii}
-                              className="w-full aspect-square rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm"
-                            >
-                              <img
-                                src={img}
-                                alt={branch.title}
-                                className="w-full h-full object-cover"
-                              />
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
+                      {labels.map((label, bi) => (
+                        <motion.div
+                          key={`label-${label}`}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.4, delay: bi * 0.08 }}
+                          className="text-center"
+                        >
+                          <h4 className="font-['Inter'] text-lg font-bold text-[#0F172A]">
+                            {label}
+                          </h4>
+                        </motion.div>
+                      ))}
+                    </div>
+                  )}
+
+                  {row1.length > 0 && renderRow(row1, 0)}
+                  {row2.length > 0 && renderRow(row2, 1)}
                 </div>
               );
             })()}

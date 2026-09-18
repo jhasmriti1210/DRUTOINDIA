@@ -297,7 +297,7 @@ const Home = () => {
               >
                 A Single sourcing Partner
                 <br />
-                from Indian,
+                from India,
                 <br />
                 <span className="text-white/80">
                   Factory Floor to your Global destination.
@@ -309,7 +309,7 @@ const Home = () => {
                 className="font-serif text-lg text-white/70 mt-8 max-w-md leading-8"
               >
                 Your end-to-end partner for Indian Manufacturing,
-                boost-on-ground for quality control and global logistics through
+                boots-on-ground for quality control and global logistics through
                 one trusted execution partner.
               </motion.p>
             </motion.div>

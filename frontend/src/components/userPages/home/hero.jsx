@@ -343,7 +343,7 @@ const Home = () => {
   return (
     <main className="bg-[#FAF7F2] text-[#1F2937] overflow-hidden font-['Inter']">
       {/* HERO */}
-      <section className="relative min-h-screen font-['Inter'] flex items-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center overflow-hidden">
         {/* Background Carousel (unchanged) */}
         <div className="absolute inset-0">
           {heroImages.map((img, index) => (
@@ -400,7 +400,7 @@ const Home = () => {
               <motion.h1
                 variants={fadeUp}
                 transition={{ duration: 0.9 }}
-                className="font-['Inter'] text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] text-white"
+                className="font-['Inter']  text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] text-white"
               >
                 A Single sourcing Partner
                 <br />
@@ -413,7 +413,7 @@ const Home = () => {
 
               <motion.p
                 variants={fadeUp}
-                className="font-['Inter'] text-lg text-white/70 mt-8 max-w-md leading-8"
+                className="font-serif text-lg text-white/70 mt-8 max-w-md leading-8"
               >
                 Your end-to-end partner for Indian Manufacturing, based
                 on-ground for quality control and global logistics through one

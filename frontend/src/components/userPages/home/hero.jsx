@@ -388,7 +388,7 @@ const Home = () => {
           +
         </span>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-44">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-32">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
             {/* LEFT: Headline */}
             <motion.div

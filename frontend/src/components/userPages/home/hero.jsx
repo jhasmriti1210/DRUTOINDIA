@@ -53,7 +53,7 @@ const heroImages = [
 const heroStats = [
   {
     icon: <FaGlobe />,
-    value: "MSME",
+    value: "Manufacturer",
     text: "Exporter Support",
     link: "/msme-buyers",
   },
@@ -70,41 +70,31 @@ const howItWorksSteps = [
   {
     number: "01",
     title: "Sourcing Enquiry",
-    icon: <FaFileAlt />,
-    bg: "bg-white border border-[#E2E8F0]",
-    color: "text-[#0F766E]",
-    hint: "Submit your product specification , target volume and compliance need.",
+    image: "/enquiry.png",
+    hint: "Submit your product specification, target volume and compliance need.",
   },
   {
     number: "02",
     title: "Factory Matching",
-    icon: <FaFileInvoice />,
-    bg: "bg-white border border-[#E2E8F0]",
-    color: "text-[#DC2626]",
+    image: "factorymatching.png",
     hint: "Secure Production capacity with verified indian manufacturer & get quotation.",
   },
   {
     number: "03",
     title: "Atlas Tracking",
-    icon: <FaCog />,
-    bg: "bg-white border border-[#E2E8F0]",
-    color: "text-[#64748B]",
+    image: "/icons/atlas-tracking-3d.png",
     hint: "Monitor your live production milestones through dashboard.",
   },
   {
     number: "04",
     title: "Quality Inspection",
-    icon: <FaClipboardCheck />,
-    bg: "bg-[#0F172A]",
-    color: "text-[#5EEAD4]",
+    image: "qualityinspection.png",
     hint: "Review pre shipment inspection logs before container sealed.",
   },
   {
     number: "05",
     title: "Global Delivery",
-    icon: <FaBoxOpen />,
-    bg: "bg-white border border-[#E2E8F0]",
-    color: "text-[#B45309]",
+    image: "globaldelivery.png",
     hint: "We handle ocean freight export customer and final port clearance.",
   },
 ];
@@ -398,7 +388,7 @@ const Home = () => {
                 transition={{ duration: 0.9 }}
                 className="font-['Inter'] text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] text-white"
               >
-                A Single Partner
+                A Single sourcing Partner
                 <br />
                 from India,
                 <br />
@@ -415,24 +405,6 @@ const Home = () => {
                 on-ground for quality control and global logistics through one
                 trusted execution partner.
               </motion.p>
-
-              <motion.div
-                variants={fadeUp}
-                className="mt-10 flex flex-wrap items-center gap-4"
-              >
-                <NavLink
-                  to="/contact"
-                  className="font-['Inter'] group bg-white hover:bg-[#0F766E] hover:text-white text-[#0F172A] px-7 py-3.5 rounded-lg font-semibold transition"
-                >
-                  Request a quote
-                </NavLink>
-                <NavLink
-                  to="/how-it-works"
-                  className="font-['Inter'] group border border-white/30 hover:border-white text-white px-7 py-3.5 rounded-lg font-semibold transition flex items-center gap-2"
-                >
-                  See how it works
-                </NavLink>
-              </motion.div>
             </motion.div>
 
             {/* RIGHT: Shipment Tracking Card */}
@@ -571,22 +543,55 @@ const Home = () => {
       </section>
 
       {/* WHAT WE PARTNER FOR */}
-      <section className="bg-white overflow-hidden">
-        <div className="grid lg:grid-cols-2 min-h-[780px]">
+      <section className="bg-[#FAF7F2] font-['Inter'] overflow-hidden relative py-20 lg:py-0">
+        {/* Decorative blur accent */}
+        <div className="absolute top-1/4 left-0 w-72 h-72 bg-[#0F766E]/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center px-6 lg:px-8 lg:min-h-[720px]">
           {/* LEFT: Text */}
           <motion.div
-            variants={fadeLeft}
+            variants={stagger}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.8 }}
-            className="flex items-center px-8 md:px-16 py-20"
+            className="relative flex flex-col justify-center gap-14"
           >
-            <p className="font-['Inter'] text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.35] text-[#0F172A]">
-              We partner with global enterprises to{" "}
-              <span className="font-bold">Source/Procure </span>
-              manufactured product from India.
-            </p>
+            {/* Eyebrow */}
+            <motion.p
+              variants={fadeLeft}
+              className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold text-sm"
+            >
+              What We Partner For
+            </motion.p>
+
+            {/* Paragraph 1 — pairs with top image */}
+            <motion.div
+              variants={fadeLeft}
+              transition={{ duration: 0.8 }}
+              className="relative pl-6 border-l-2 border-[#0F766E]/30"
+            >
+              <p className="font-['Playfair_Display'] text-3xl md:text-4xl lg:text-[2.6rem] font-black leading-[1.3] text-[#0F172A]">
+                We partner with global enterprises to{" "}
+                <span className="text-[#0F766E]">source and procure</span>{" "}
+                manufactured products from India.
+              </p>
+            </motion.div>
+
+            {/* Paragraph 2 — pairs with bottom image */}
+            <motion.div
+              variants={fadeLeft}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="relative pl-6 border-l-2 border-[#E7DFD2]"
+            >
+              <p className="font-['Inter'] text-lg md:text-xl leading-relaxed text-[#1F2937]/70">
+                Druto India acts as your dedicated{" "}
+                <span className="font-bold text-[#0F172A]">
+                  boots-on-the-ground sourcing office
+                </span>
+                , running end-to-end export management for Indian manufacturers
+                on your behalf.
+              </p>
+            </motion.div>
           </motion.div>
 
           {/* RIGHT: Split Images */}
@@ -596,42 +601,52 @@ const Home = () => {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
-            className="relative grid grid-rows-2 h-full min-h-[500px] lg:min-h-0"
+            className="relative flex flex-col gap-6 max-w-lg mx-auto lg:mx-0 lg:ml-auto w-full mt-4"
           >
             {/* Top image */}
-            <div className="relative overflow-hidden">
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.3 }}
+              className="relative overflow-hidden rounded-3xl shadow-[0_25px_60px_rgba(15,23,42,0.18)] aspect-[4/3]"
+            >
               <img
-                src="/img-ai-console.jpg"
+                src="/AIDASHBOARD.png"
                 alt="AI-powered console"
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-[#0F172A]/10"></div>
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
-                <span className="inline-block bg-[#0F172A]/80 backdrop-blur-md text-white font-['Inter'] font-bold text-lg px-6 py-3 rounded-lg whitespace-nowrap">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent"></div>
+              <div className="absolute bottom-5 left-5">
+                <span className="inline-block bg-white/95 backdrop-blur-md text-[#0F172A] font-['Inter'] font-bold text-sm px-5 py-2.5 rounded-full shadow-lg">
                   AI-powered Dashboard
                 </span>
+              </div>
+            </motion.div>
+
+            {/* Center "+" divider button */}
+            <div className="relative flex items-center justify-center -my-9 z-10">
+              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-xl border border-[#E7DFD2]">
+                <span className="text-xl text-[#0F766E] font-light">+</span>
               </div>
             </div>
 
             {/* Bottom image */}
-            <div className="relative overflow-hidden">
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.3 }}
+              className="relative overflow-hidden rounded-3xl shadow-[0_25px_60px_rgba(15,23,42,0.18)] aspect-[4/3]"
+            >
               <img
-                src="/img-on-ground-ops.jpg"
+                src="/ontheground.png"
                 alt="On-ground operations"
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-[#0F172A]/10"></div>
-            </div>
-
-            {/* Center "+" divider button + label stacked below it */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-xl">
-                <span className="text-2xl text-[#0F172A] font-light">+</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent"></div>
+              <div className="absolute bottom-5 left-5">
+                <span className="inline-block bg-white/95 backdrop-blur-md text-[#0F172A] font-['Inter'] font-bold text-sm px-5 py-2.5 rounded-full shadow-lg">
+                  Boots On-ground Operations
+                </span>
               </div>
-              <span className="inline-block bg-[#0F172A]/80 backdrop-blur-md text-white font-['Inter'] font-bold text-lg px-6 py-3 rounded-lg whitespace-nowrap">
-                Boots On-ground Operations
-              </span>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -704,14 +719,14 @@ const Home = () => {
                 whileHover={{ y: -6 }}
                 className="group relative flex flex-col items-center text-center"
               >
-                {/* Icon */}
+                {/* 3D Icon */}
                 <div className="relative z-10 w-24 h-24 flex items-center justify-center mb-6">
                   <div className="absolute bottom-0 w-16 h-3 bg-[#0F172A]/10 rounded-full blur-sm"></div>
-                  <div
-                    className={`relative w-16 h-16 rounded-xl flex items-center justify-center text-3xl shadow-md transition-transform duration-300 group-hover:scale-110 ${step.bg}`}
-                  >
-                    <span className={step.color}>{step.icon}</span>
-                  </div>
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    className="relative w-20 h-20 object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-lg"
+                  />
                 </div>
 
                 {/* Number */}
@@ -735,7 +750,6 @@ const Home = () => {
           </motion.div>
         </div>
       </section>
-
       {/* How we help */}
       <section className="relative py-24 bg-[#F8FAFC] overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-6">

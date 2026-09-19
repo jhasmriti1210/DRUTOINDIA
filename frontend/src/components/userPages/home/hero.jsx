@@ -330,7 +330,7 @@ const Home = () => {
           {/* Hero stat cards */}
           <motion.div
             variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-20 max-w-4xl mx-auto "
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-20 max-w-7xl mx-auto "
           >
             {heroStats.map((item, i) => (
               <motion.div

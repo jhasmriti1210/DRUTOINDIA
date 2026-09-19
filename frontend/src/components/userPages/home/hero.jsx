@@ -46,7 +46,6 @@ const heroImages = [
   "/img6.png",
 ];
 const heroStats = [
-
   {
     icon: <FaGlobe />,
     value: "For Global Enterprises",
@@ -59,8 +58,6 @@ const heroStats = [
     text: "Export Management Solution",
     link: "/msme-buyers",
   },
-
-  
 ];
 
 const howItWorksSteps = [
@@ -730,81 +727,6 @@ const Home = () => {
                 </div>
               );
             })()}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* INDUSTRIES WE SERVE */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          {/* Heading */}
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6 }}
-            className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-[#0F172A] text-center mb-16"
-          >
-            Who we serve
-          </motion.h2>
-
-          {/* Industry cards */}
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid md:grid-cols-3 gap-8 mb-16"
-          >
-            {industries.map((item, i) => (
-              <motion.div key={item.title} variants={fadeUp}>
-                <h3 className="font-['Inter'] text-lg font-bold text-[#0F172A] text-center mb-4">
-                  {item.title}
-                </h3>
-                <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  transition={{ duration: 0.3 }}
-                  className="aspect-[4/3] rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm"
-                >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
-                </motion.div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Subtext */}
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.5 }}
-            className="font-['Inter'] text-lg text-[#1F2937]/60 text-center max-w-2xl mx-auto mb-10"
-          >
-            We only source parts manufactured to the standards your industry
-            runs on.
-          </motion.p>
-
-          {/* Certifications row */}
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.4 }}
-            className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4"
-          >
-            {certifications.map((cert) => (
-              <motion.span
-                key={cert}
-                variants={fadeUp}
-                className="font-['Inter'] text-xl font-semibold text-[#64748B]"
-              >
-                {cert}
-              </motion.span>
-            ))}
           </motion.div>
         </div>
       </section>

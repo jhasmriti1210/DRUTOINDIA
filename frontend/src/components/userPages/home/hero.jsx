@@ -525,7 +525,7 @@ const Home = () => {
               variants={fadeUp}
               className="font-['Inter'] text-lg text-white mt-4"
             >
-              A single point of contact from your india procurement.
+              A single point of contact for your india procurement.
             </motion.p>
           </motion.div>
 

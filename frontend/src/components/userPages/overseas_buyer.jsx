@@ -157,13 +157,6 @@ const OverseasBuyers = () => {
                 Start Sourcing
                 <FaArrowRight className="group-hover:translate-x-1 transition" />
               </NavLink>
-
-              <a
-                href="#sourcing-process"
-                className="border border-white/30 hover:bg-white hover:text-[#0F172A] text-white px-8 py-4 rounded-full font-semibold transition"
-              >
-                View Process
-              </a>
             </motion.div>
           </motion.div>
 
@@ -336,7 +329,7 @@ const OverseasBuyers = () => {
               >
                 {[
                   "Dedicated Local Office",
-                  "Verified MSME Network",
+                  "Verified factory network",
                   "Global Quality Standards",
                   "Competitive Pricing",
                 ].map((item, index) => (
@@ -390,14 +383,13 @@ const OverseasBuyers = () => {
               variants={fadeUp}
               className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-white"
             >
-              What we do
+              How It Works
             </motion.h2>
             <motion.p
               variants={fadeUp}
               className="font-['Inter'] text-lg text-white/70 mt-4"
             >
-              A single point of contact from your first inquiry to final
-              delivery.
+              A single point of contact for your india procurement.
             </motion.p>
           </motion.div>
 
@@ -463,7 +455,7 @@ const OverseasBuyers = () => {
               to="/contact"
               className="mt-10 inline-flex items-center gap-3 bg-[#0F766E] hover:bg-white hover:text-[#0F172A] text-white px-8 py-4 rounded-full font-semibold transition-all duration-300"
             >
-              Send Buyer Inquiry
+              Start Sourcing
               <FaArrowRight />
             </NavLink>
           </div>

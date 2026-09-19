@@ -383,18 +383,15 @@ const Home = () => {
       </section>
 
       {/* WHAT WE PARTNER FOR */}
-      <section className="bg-[#FAF7F2] font-['Inter'] overflow-hidden relative py-10 lg:py-16 mb-4">
-        {/* Decorative blur accent */}
-        <div className="absolute top-1/4 left-0 w-72 h-72 bg-[#0F766E]/10 rounded-full blur-[100px] pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-20 items-center px-6 lg:px-8">
+      <section className="bg-[#FAF7F2] font-['Inter'] overflow-hidden relative">
+        <div className="grid lg:grid-cols-2 min-h-[700px]">
           {/* LEFT: Text */}
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.4 }}
-            className="relative flex flex-col justify-center gap-14 w-full"
+            className="relative flex flex-col justify-center gap-14 px-6 lg:px-16 py-16"
           >
             {/* Eyebrow */}
             <motion.p
@@ -434,59 +431,51 @@ const Home = () => {
             </motion.div>
           </motion.div>
 
-          {/* RIGHT: Split Images */}
+          {/* RIGHT: Full-bleed Split Images */}
           <motion.div
             variants={fadeRight}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
-            className="relative flex flex-col gap-5 w-full"
+            className="relative flex flex-col"
           >
             {/* Top image */}
-            <motion.div
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.3 }}
-              className="relative overflow-hidden rounded-3xl shadow-[0_25px_60px_rgba(15,23,42,0.18)] aspect-[16/11]"
-            >
+            <div className="relative flex-1 overflow-hidden">
               <img
                 src="/AIDASHBOARD.png"
                 alt="AI-powered console"
-                className="absolute inset-0 w-full h-full object-cover"
+                className="relative inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-transparent"></div>
-              <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                <span className="inline-block bg-white/95 backdrop-blur-md text-[#0F172A] font-['Inter'] font-bold text-sm px-5 py-2.5 rounded-full shadow-lg">
+              <div className="absolute inset-0 bg-[#0F172A]/10"></div>
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
+                <span className="inline-flex items-center gap-2 bg-[#0F172A]/85 backdrop-blur-md text-white font-['Inter'] font-bold text-base px-5 py-2.5 rounded-lg whitespace-nowrap">
                   AI-powered Dashboard
                 </span>
-              </div>
-            </motion.div>
-
-            {/* Center "+" divider button */}
-            <div className="relative flex items-center justify-center -my-7 z-10">
-              <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-xl border border-[#E7DFD2]">
-                <span className="text-xl text-[#0F766E] font-light">+</span>
               </div>
             </div>
 
             {/* Bottom image */}
-            <motion.div
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.3 }}
-              className="relative overflow-hidden rounded-3xl shadow-[0_25px_60px_rgba(15,23,42,0.18)] aspect-[4/3]"
-            >
+            <div className="relative flex-1 overflow-hidden">
               <img
                 src="/ontheground.png"
                 alt="On-ground operations"
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/60 via-transparent to-transparent"></div>
-              <div className="absolute top-5 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                <span className="inline-block bg-white/95 backdrop-blur-md text-[#0F172A] font-['Inter'] font-bold text-sm px-5 py-2.5 rounded-full shadow-lg">
+              <div className="absolute inset-0 bg-[#0F172A]/10"></div>
+              <div className="absolute top-6 left-1/2 -translate-x-1/2">
+                <span className="inline-flex items-center gap-2 bg-[#0F172A]/85 backdrop-blur-md text-white font-['Inter'] font-bold text-base px-5 py-2.5 rounded-lg whitespace-nowrap">
                   Boots On-ground Operations
                 </span>
               </div>
-            </motion.div>
+            </div>
+
+            {/* Center "+" divider button — sits at the seam, centered */}
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-xl">
+                <span className="text-2xl text-[#0F172A] font-light">+</span>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>

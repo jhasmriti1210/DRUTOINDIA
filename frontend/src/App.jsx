@@ -89,7 +89,7 @@ function App() {
         </Route>
         <Route path="/unsubscribe/:token" element={<Unsubscribe />} />
       </Routes>
-      <FloatingWhatsApp />
+      {/* <FloatingWhatsApp /> */}
 
       <Footer />
 

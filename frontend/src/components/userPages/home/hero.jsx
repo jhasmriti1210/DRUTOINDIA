@@ -309,7 +309,7 @@ const Home = () => {
                 className="font-serif text-lg text-white/70 mt-8 max-w-md leading-8"
               >
                 Your end-to-end partner for Indian Manufacturing,
-                boot-on-the-ground for quality control and global logistics
+                boots-on-the-ground for quality control and global logistics
                 through one trusted execution partner.
               </motion.p>
             </motion.div>
@@ -465,7 +465,7 @@ const Home = () => {
               <div className="absolute inset-0 bg-[#0F172A]/10"></div>
               <div className="absolute top-6 left-1/2 -translate-x-1/2">
                 <span className="inline-flex items-center gap-2 bg-[#0F172A]/85 backdrop-blur-md text-white font-['Inter'] font-bold text-base px-5 py-2.5 rounded-lg whitespace-nowrap">
-                  Boots On-ground Operations
+                  Boots-On-ground Operations
                 </span>
               </div>
             </div>

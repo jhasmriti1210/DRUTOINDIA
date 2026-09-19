@@ -47,16 +47,16 @@ const heroImages = [
 ];
 const heroStats = [
   {
-    icon: <FaGlobe />,
-    value: "Manufacturer",
-    text: "Exporter Support",
+    icon: <FaBoxOpen />,
+    value: "For Indian Manufacturer",
+    text: "Export Management Solution",
     link: "/msme-buyers",
   },
 
   {
-    icon: <FaBoxOpen />,
-    value: "India",
-    text: "Sourcing Partner",
+    icon: <FaGlobe />,
+    value: "For Global Enterprises",
+    text: "Managed India Sourcing",
     link: "/overseas-buyers",
   },
 ];
@@ -118,7 +118,7 @@ const sourcingTypes = {
         images: ["/how ithelp/4img.png"],
       },
       { title: "Spices & Superfoods", images: ["/how ithelp/5img.png"] },
-      { title: "Leather & Engineering", images: ["/how ithelp/7img.png"] },
+      { title: "Premium Leather", images: ["/how ithelp/7img.png"] },
       { title: "Jewellery", images: ["/how ithelp/6img.png"] },
       { title: "Beauty & Wellness", images: ["/how ithelp/8img.png"] },
     ],
@@ -293,11 +293,11 @@ const Home = () => {
               <motion.h1
                 variants={fadeUp}
                 transition={{ duration: 0.9 }}
-                className="font-['Inter']  text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] text-white"
+                className="font-['Inter'] text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] text-white"
               >
-                A Single sourcing Partner
+                A Single Sourcing Partner
                 <br />
-                from India,
+                from Indian
                 <br />
                 <span className="text-white/80">
                   Factory Floor to your Global destination.
@@ -309,97 +309,28 @@ const Home = () => {
                 className="font-serif text-lg text-white/70 mt-8 max-w-md leading-8"
               >
                 Your end-to-end partner for Indian Manufacturing,
-                boots-on-ground for quality control and global logistics through
-                one trusted execution partner.
+                boot-on-the-ground for quality control and global logistics
+                through one trusted execution partner.
               </motion.p>
             </motion.div>
 
-            {/* RIGHT: Shipment Tracking Card */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.9, delay: 0.2 }}
-              className="bg-[#111C33]/90 backdrop-blur-xl border border-white/10 rounded-2xl p-7 shadow-2xl max-w-md w-full ml-auto"
+              className="max-w-2xl w-full ml-auto rounded-2xl overflow-hidden shadow-2xl"
             >
-              <div className="flex items-center justify-between mb-5">
-                <p className="text-xs tracking-[2px] text-white/50 font-semibold">
-                  PO-31562 · LOT 07
-                </p>
-                <span className="text-xs tracking-[2px] text-[#5EEAD4] font-bold">
-                  IN TRANSIT
-                </span>
-              </div>
-
-              <h3 className="text-white text-2xl font-black flex items-center gap-3">
-                Tiruppur <FaArrowRight className="text-white/40 text-lg" /> New
-                York
-              </h3>
-              <p className="text-white/50 text-sm mt-1">
-                1,200 pcs · Textile rolls, cotton blend
-              </p>
-
-              {/* Progress line */}
-              <div className="relative flex items-center justify-between mt-8 mb-2">
-                <div className="absolute left-0 right-0 h-[2px] bg-white/15 top-1/2 -translate-y-1/2 z-0"></div>
-                <div className="absolute left-0 w-[70%] h-[2px] bg-[#5EEAD4] top-1/2 -translate-y-1/2 z-0"></div>
-
-                {["MADE", "QC", "SEA", "CUSTOMS", "DOCK"].map((step, i) => (
-                  <div
-                    key={step}
-                    className="relative z-10 flex flex-col items-center"
-                  >
-                    <div
-                      className={`w-3.5 h-3.5 rounded-full border-2 ${
-                        i < 3
-                          ? "bg-[#5EEAD4] border-[#5EEAD4]"
-                          : i === 3
-                            ? "bg-[#5EEAD4] border-[#5EEAD4] ring-4 ring-[#5EEAD4]/25"
-                            : "bg-[#0F172A] border-white/30"
-                      }`}
-                    ></div>
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-center justify-between text-[10px] tracking-[1px] text-white/50 font-semibold mb-6">
-                <span>MADE</span>
-                <span>QC</span>
-                <span>SEA</span>
-                <span>CUSTOMS</span>
-                <span>DOCK</span>
-              </div>
-
-              {/* ETA panel */}
-              <div className="grid grid-cols-2 gap-4 bg-[#0B1425] rounded-xl p-5 mb-6">
-                <div>
-                  <p className="text-[10px] tracking-[1px] text-white/40 font-semibold mb-1">
-                    ETA
-                  </p>
-                  <p className="text-white text-xl font-black">Sept 17</p>
-                </div>
-                <div>
-                  <p className="text-[10px] tracking-[1px] text-white/40 font-semibold mb-1">
-                    VS PROMISED
-                  </p>
-                  <p className="text-[#5EEAD4] text-xl font-black">-1 day</p>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between border-t border-white/10 pt-4">
-                <p className="text-xs text-white/50">4 of 6 lots delivered</p>
-                <NavLink
-                  to="/track"
-                  className="text-xs font-semibold text-[#5EEAD4] flex items-center gap-1 hover:gap-2 transition-all"
-                >
-                  Track order <FaArrowRight className="text-[10px]" />
-                </NavLink>
-              </div>
+              <img
+                src="/shipingimg.png"
+                alt="Shipment tracking: Tiruppur, India to Los Angeles, USA"
+                className="w-full h-auto"
+              />
             </motion.div>
           </div>
-
           {/* Hero stat cards */}
           <motion.div
             variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 max-w-5xl mx-auto -mb-24"
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-20 max-w-4xl mx-auto "
           >
             {heroStats.map((item, i) => (
               <motion.div
@@ -410,21 +341,23 @@ const Home = () => {
               >
                 <NavLink
                   to={item.link}
-                  className="group block bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 shadow-xl hover:bg-white/15 hover:border-[#5EEAD4]/40 transition-all duration-300"
+                  className="group block bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-xl hover:bg-white/15 hover:border-[#5EEAD4]/40 transition-all duration-300"
                 >
-                  <div className="text-[#5EEAD4] text-2xl mb-2 flex justify-center transition-transform duration-300 group-hover:scale-110">
+                  <div className="text-[#5EEAD4] text-lg mb-1.5 flex justify-center transition-transform duration-300 group-hover:scale-110">
                     {item.icon}
                   </div>
 
-                  <h3 className="text-2xl font-black text-white text-center">
+                  <h3 className="text-base font-black text-white text-center">
                     {item.value}
                   </h3>
 
-                  <p className="text-white/75 mt-2 text-center">{item.text}</p>
+                  <p className="text-white/75 mt-0.5 text-xs text-center">
+                    {item.text}
+                  </p>
 
-                  <div className="mt-5 flex items-center justify-center gap-2 text-[#5EEAD4] font-semibold text-sm group-hover:gap-3 transition-all duration-300">
+                  <div className="mt-2 flex items-center justify-center gap-1.5 text-[#5EEAD4] font-semibold text-[11px] group-hover:gap-2.5 transition-all duration-300">
                     Learn More
-                    <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
+                    <FaArrowRight className="text-[10px] transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </NavLink>
               </motion.div>
@@ -454,14 +387,14 @@ const Home = () => {
         {/* Decorative blur accent */}
         <div className="absolute top-1/4 left-0 w-72 h-72 bg-[#0F766E]/10 rounded-full blur-[100px] pointer-events-none"></div>
 
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-20 items-center px-6 lg:px-8 ">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-20 items-center px-6 lg:px-8">
           {/* LEFT: Text */}
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.4 }}
-            className="relative flex flex-col justify-center gap-14"
+            className="relative flex flex-col justify-center gap-14 w-full"
           >
             {/* Eyebrow */}
             <motion.p
@@ -508,7 +441,7 @@ const Home = () => {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
-            className="relative flex flex-col gap-5 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full"
+            className="relative flex flex-col gap-5 w-full"
           >
             {/* Top image */}
             <motion.div

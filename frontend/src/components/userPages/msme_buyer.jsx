@@ -59,7 +59,7 @@ const exportSteps = [
   },
   {
     icon: <FaMoneyCheckAlt />,
-    title: "Secure Financial Structure",
+    title: "Secure LC Management",
     desc: "We reduce payment risk through structured banking channels, advance terms, and controlled credit exposure.",
   },
   {
@@ -119,13 +119,6 @@ const IndianMSME = () => {
                 Start Exporting
                 <FaArrowRight className="group-hover:translate-x-1 transition" />
               </NavLink>
-
-              <a
-                href="#export-process"
-                className="border border-white/30 hover:bg-white hover:text-[#0F172A] text-white px-8 py-4 rounded-full font-semibold transition"
-              >
-                View Process
-              </a>
             </motion.div>
           </motion.div>
 
@@ -145,9 +138,7 @@ const IndianMSME = () => {
 
             <div className="absolute -bottom-8 left-8 right-8 bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-xl">
               <p className="text-white/80 leading-7">
-                Druto acts as your dedicated, fully outsourced export management
-                company, handling sales pipeline, logistics, compliance, and
-                global growth.
+                100% Secure Financial Escrow
               </p>
             </div>
           </motion.div>
@@ -302,7 +293,7 @@ const IndianMSME = () => {
               >
                 {[
                   "Dedicated Local Office",
-                  "Verified MSME Network",
+                  "Verified Global buyers",
                   "Global Quality Standards",
                   "Competitive Pricing",
                 ].map((item, index) => (
@@ -406,7 +397,7 @@ const IndianMSME = () => {
               to="/contact"
               className="mt-10 bg-[#0F766E] hover:bg-white hover:text-[#0F172A] text-white px-8 py-4 rounded-full font-semibold inline-flex items-center gap-3 transition"
             >
-              Send MSME Inquiry
+              Connect with Global Buyers
               <FaArrowRight />
             </NavLink>
           </div>

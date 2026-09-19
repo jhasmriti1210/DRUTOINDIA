@@ -46,12 +46,6 @@ const heroImages = [
   "/img6.png",
 ];
 const heroStats = [
-  {
-    icon: <FaBoxOpen />,
-    value: "For Indian Manufacturer",
-    text: "Export Management Solution",
-    link: "/msme-buyers",
-  },
 
   {
     icon: <FaGlobe />,
@@ -59,6 +53,14 @@ const heroStats = [
     text: "Managed India Sourcing",
     link: "/overseas-buyers",
   },
+  {
+    icon: <FaBoxOpen />,
+    value: "For Indian Manufacturer",
+    text: "Export Management Solution",
+    link: "/msme-buyers",
+  },
+
+  
 ];
 
 const howItWorksSteps = [

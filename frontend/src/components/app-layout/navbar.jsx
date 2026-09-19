@@ -135,7 +135,7 @@ const Navbar = () => {
                 </NavLink>
               </li>
 
-              <li
+              {/* <li
                 className="relative"
                 onMouseEnter={() => setDesktopServicesOpen(true)}
                 onMouseLeave={() => setDesktopServicesOpen(false)}
@@ -175,7 +175,7 @@ const Navbar = () => {
                     ))}
                   </div>
                 </div>
-              </li>
+              </li> */}
 
               <li
                 className="relative"

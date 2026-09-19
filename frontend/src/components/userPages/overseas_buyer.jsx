@@ -36,6 +36,39 @@ const risks = [
   "Logistical uncertainty",
 ];
 
+const howItWorksSteps = [
+  {
+    number: "01",
+    title: "Sourcing Enquiry",
+    image: "/enquiry.png",
+    hint: "Submit your product specifications, target volumes and compliance needs for rapid and custom OEM sourcing.",
+  },
+  {
+    number: "02",
+    title: "Factory Matching",
+    image: "/factorymatching.png",
+    hint: "We secure production capacity with verified Indian manufacturers & enforce strict NDAs for your IP protection.",
+  },
+  {
+    number: "03",
+    title: "Atlas Tracking",
+    image: "/atlastracking.png",
+    hint: "Log into your secure dashboard to monitor live production milestones and manage financial escrow.",
+  },
+  {
+    number: "04",
+    title: "Quality Inspection",
+    image: "/qualityinspection.png",
+    hint: "Review stage-wise defect reports and approve final pre-shipment photo logs before container is sealed.",
+  },
+  {
+    number: "05",
+    title: "Global Delivery",
+    image: "/globaldelivery.png",
+    hint: "We execute Indian exports (CHA), secure ocean or air freight and manage final port clearance.",
+  },
+];
+
 const sourcingSteps = [
   {
     icon: <FaGlobeAsia />,
@@ -80,7 +113,7 @@ const sourcingSteps = [
   {
     icon: <FaShip />,
     title: "Consignment Delivery",
-    desc: "We support shipment movement until the consignment reaches the buyer’s destination.",
+    desc: "We support shipment movement until the consignment reaches the buyer's destination.",
   },
 ];
 
@@ -218,7 +251,6 @@ const OverseasBuyers = () => {
       {/* DRUTO ROLE */}
       <section className="py-8 bg-[#F5F0E6] overflow-hidden">
         <div className="max-w-7xl mx-auto px-2">
-          {/* SECTION HEADING */}
           <motion.div
             variants={stagger}
             initial="hidden"
@@ -242,7 +274,6 @@ const OverseasBuyers = () => {
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* IMAGE */}
             <motion.div
               initial={{ opacity: 0, x: -60 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -268,7 +299,6 @@ const OverseasBuyers = () => {
               </div>
             </motion.div>
 
-            {/* CONTENT */}
             <motion.div
               variants={stagger}
               initial="hidden"
@@ -300,7 +330,6 @@ const OverseasBuyers = () => {
                 and offer competitive pricing.
               </motion.p>
 
-              {/* HIGHLIGHTS */}
               <motion.div
                 variants={fadeUp}
                 className="grid sm:grid-cols-2 gap-4 mt-10"
@@ -316,7 +345,6 @@ const OverseasBuyers = () => {
                     className="flex items-center gap-3 bg-white rounded-2xl border border-[#E7DFD2] px-5 py-4 shadow-sm hover:shadow-md transition"
                   >
                     <div className="w-3 h-3 rounded-full bg-[#0F766E]" />
-
                     <span className="font-semibold text-[#0F172A]">{item}</span>
                   </div>
                 ))}
@@ -326,52 +354,93 @@ const OverseasBuyers = () => {
         </div>
       </section>
 
-      {/* SOURCING PROCESS IMAGE */}
-      <section id="sourcing-process" className="py-10 bg-[#FAF7F2]">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* HOW IT WORKS */}
+      <section className="relative py-24 bg-[#0F172A] overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-40 pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(15,23,42,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.04) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        ></div>
+
+        <span className="absolute top-10 left-10 text-white/20 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute top-10 right-10 text-white/20 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute bottom-10 left-10 text-white/20 text-xl font-thin select-none">
+          +
+        </span>
+        <span className="absolute bottom-10 right-10 text-white/20 text-xl font-thin select-none">
+          +
+        </span>
+
+        <div className="relative max-w-7xl mx-auto px-6">
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.25 }}
-            className="max-w-5xl mx-auto text-center mb-14"
+            viewport={{ once: true, amount: 0.4 }}
+            className="text-center mb-24"
           >
-            <motion.p
-              variants={fadeUp}
-              className="uppercase tracking-[5px] text-[#0F766E] font-bold mb-4"
-            >
-              What We Do
-            </motion.p>
-
             <motion.h2
               variants={fadeUp}
-              className="font-['Playfair_Display'] text-4xl md:text-6xl font-black text-[#0F172A] leading-tight"
+              className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-white"
             >
-              Druto India End-to-End Sourcing Process
+              What we do
             </motion.h2>
-
             <motion.p
               variants={fadeUp}
-              className="text-[#1F2937]/75 text-lg mt-6 leading-8"
+              className="font-['Inter'] text-lg text-white/70 mt-4"
             >
-              From sourcing inquiry to final consignment delivery, we provide
-              full India sourcing transparency with local coordination,
-              visibility, and execution support at every stage.
+              A single point of contact from your first inquiry to final
+              delivery.
             </motion.p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 45 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="bg-white rounded-[2rem] p-4 md:p-6 shadow-[0_24px_80px_rgba(15,23,42,0.12)] border border-[#E7DFD2]"
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            className="relative grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-20 gap-x-6"
           >
-            <img
-              src="/sourcing-process.jpg"
-              alt="Druto India end-to-end sourcing process diagram"
-              className="w-full rounded-[1.5rem] object-cover"
-            />
+            <div className="hidden md:block absolute top-[75px] left-[8%] right-[8%] h-[1px] border-t border-dashed border-white/20"></div>
+
+            {howItWorksSteps.map((step) => (
+              <motion.div
+                key={step.number}
+                variants={fadeUp}
+                whileHover={{ y: -8 }}
+                className="group relative flex flex-col items-center text-center"
+              >
+                <div className="relative z-10 w-48 h-42 flex items-center justify-center mb-3">
+                  <div className="absolute bottom-2 w-20 h-5 bg-[#0F172A]/15 rounded-full blur-md"></div>
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    className="relative w-36 h-36 object-contain transition-transform duration-300 group-hover:scale-110"
+                  />
+                </div>
+
+                <p className="font-['Inter'] text-xs tracking-[3px] text-white/80 font-semibold mb-2">
+                  {step.number}
+                </p>
+
+                <h3 className="font-['Inter'] text-lg font-bold text-white">
+                  {step.title}
+                </h3>
+
+                <div className="overflow-hidden max-h-0 group-hover:max-h-24 transition-all duration-300 ease-out">
+                  <p className="font-['Inter'] text-xs text-white/80 mt-3 leading-relaxed max-w-[180px] mx-auto">
+                    {step.hint}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>

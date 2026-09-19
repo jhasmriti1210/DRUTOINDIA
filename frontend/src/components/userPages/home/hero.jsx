@@ -66,31 +66,31 @@ const howItWorksSteps = [
     number: "01",
     title: "Sourcing Enquiry",
     image: "/enquiry.png",
-    hint: "Submit your product specification, target volume and compliance need.",
+    hint: "Submit your product specifications, target volumes and compliance needs for rapid and custom OEM sourcing.",
   },
   {
     number: "02",
     title: "Factory Matching",
     image: "/factorymatching.png",
-    hint: "Secure Production capacity with verified indian manufacturer & get quotation.",
+    hint: "We Secure Production capacity with verified indian manufacturers & enforce strict NDAs for your IP protection.",
   },
   {
     number: "03",
     title: "Atlas Tracking",
     image: "/atlastracking.png",
-    hint: "Monitor your live production milestones through dashboard.",
+    hint: "Log into your secure dashboard to monitor live production milestones and manage financial escrow.",
   },
   {
     number: "04",
     title: "Quality Inspection",
     image: "/qualityinspection.png",
-    hint: "Review pre shipment inspection logs before container sealed.",
+    hint: "Review stage-wise defect reports and approve final pre-shipment photo logs before container is sealed.",
   },
   {
     number: "05",
     title: "Global Delivery",
     image: "/globaldelivery.png",
-    hint: "We handle ocean freight export customer and final port clearance.",
+    hint: "We execute indian exports (CHA), secure ocean or air freight and manage final port clearance.",
   },
 ];
 
@@ -525,8 +525,7 @@ const Home = () => {
               variants={fadeUp}
               className="font-['Inter'] text-lg text-white mt-4"
             >
-              A single point of contact from your first drawing to final
-              delivery steps.
+              A single point of contact from your india procurement.
             </motion.p>
           </motion.div>
 

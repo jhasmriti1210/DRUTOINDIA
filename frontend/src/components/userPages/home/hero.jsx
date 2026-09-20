@@ -534,6 +534,88 @@ function DrutoAdvantage({ items = [] }) {
   );
 }
 
+const comparisonColumns = [
+  "DRUTO INDIA",
+  "Traditional Sourcing Agents",
+  "B2B Marketplaces (IndiaMart)",
+  "Contacting Factories Directly",
+];
+
+// values: "yes" | "varies" | "no", in the same order as comparisonColumns
+const comparisonRows = [
+  {
+    capability: "Dedicated single point of contact",
+    values: ["yes", "varies", "no", "no"],
+  },
+  {
+    capability: "Pre-vetted Tier-1 factory network",
+    values: ["yes", "varies", "no", "no"],
+  },
+  {
+    capability: "Boots-on-the-ground quality control",
+    values: ["yes", "varies", "no", "no"],
+  },
+  {
+    capability: "Real-time tracking via AI Console (Atlas)",
+    values: ["yes", "no", "no", "no"],
+  },
+  {
+    capability: "Strict IP Protection & NDAs enforced",
+    values: ["yes", "no", "no", "no"],
+  },
+  {
+    capability: "Export customs (CHA) & compliance handled",
+    values: ["yes", "no", "no", "no"],
+  },
+  {
+    capability: "Secure milestone/LC payment escrow",
+    values: ["yes", "no", "no", "no"],
+  },
+  {
+    capability: "Single landed price (no hidden freight costs)",
+    values: ["yes", "no", "no", "no"],
+  },
+];
+
+// ✓ / Varies / ✕ marker used in the table
+function CompareMark({ value, onDark = false }) {
+  if (value === "yes") {
+    return (
+      <span
+        className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+          onDark
+            ? "bg-[#5EEAD4]/15 text-[#5EEAD4]"
+            : "bg-[#0F766E]/10 text-[#0F766E]"
+        }`}
+      >
+        <span aria-hidden="true">✓</span>
+        <span className="sr-only">Yes</span>
+      </span>
+    );
+  }
+  if (value === "varies") {
+    return (
+      <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#FAF7F2] px-2.5 py-0.5 font-['Inter'] text-[11px] font-semibold text-[#1F2937]/60">
+        Varies
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#DC2626]/10 text-xs font-bold text-[#DC2626]">
+      <span aria-hidden="true">✕</span>
+      <span className="sr-only">No</span>
+    </span>
+  );
+}
+const rowStagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06 } },
+};
+const rowFade = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0 },
+};
+
 const Home = () => {
   const [activeHero, setActiveHero] = useState(0);
   const [activeSourcing, setActiveSourcing] = useState("direct");
@@ -1048,82 +1130,108 @@ const Home = () => {
       {/* THE DRUTO DIFFERENCE */}
       <DrutoAdvantage items={drutoDifference} />
 
-      {/* WHY DRUTO INDIA */}
-      <section className="relative py-24 bg-[#FAF7F2] overflow-hidden">
+      {/* WHY DRUTO INDIA — comparison table */}
+      <section className="relative py-16 bg-[#FAF7F2] overflow-hidden">
         {/* Decorative blur accents */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#0F766E]/10 rounded-full blur-[140px] pointer-events-none"></div>
         <div className="absolute bottom-0 left-0 w-96 h-72 bg-[#0F172A]/5 rounded-full blur-[140px] pointer-events-none"></div>
 
-        <div className="relative max-w-6xl mx-auto px-6">
+        <div className="relative max-w-4xl mx-auto px-6">
           {/* Heading */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-black text-[#0F172A] leading-tight max-w-3xl mx-auto">
+            <p className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold text-xs mb-3">
+              How We Compare
+            </p>
+            <h2 className="font-['Playfair_Display'] text-2xl md:text-4xl font-black text-[#0F172A] leading-tight max-w-2xl mx-auto">
               Sourcing from India, without the friction of going it alone.
             </h2>
-            <p className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold text-sm mb-4">
-              Before vs. After
-            </p>
           </motion.div>
 
-          {/* Split panel */}
-          <div className="grid md:grid-cols-2 gap-6 md:gap-0 rounded-[32px] overflow-hidden shadow-[0_30px_80px_rgba(15,23,42,0.1)]">
-            {/* LEFT: Going it alone */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6 }}
-              className="bg-white p-9 md:p-12"
-            >
-              <p className="font-['Inter'] uppercase tracking-[3px] text-[#1F2937]/40 font-bold text-xs mb-6">
-                Sourcing On Your Own
-              </p>
-              <div className="space-y-5">
-                {painPoints.map((point, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <span className="text-[#DC2626] font-bold text-lg leading-none mt-0.5">
-                      ✕
-                    </span>
-                    <p className="font-['Inter'] text-sm text-[#1F2937]/70 leading-relaxed">
-                      {point}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+          {/* Comparison table */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6 }}
+            className="overflow-x-auto rounded-2xl bg-white shadow-[0_20px_50px_rgba(15,23,42,0.1)]"
+          >
+            <table className="w-full min-w-[720px] border-collapse text-left">
+              <caption className="sr-only">
+                How Druto India compares with other ways to source from India
+              </caption>
 
-            {/* RIGHT: With Druto India */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-[#0F172A] p-9 md:p-12 relative"
-            >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#0F766E]/20 rounded-full blur-[100px] pointer-events-none"></div>
-              <p className="font-['Inter'] uppercase tracking-[3px] text-[#5EEAD4] font-bold text-xs mb-6 relative">
-                With Druto India
-              </p>
-              <div className="space-y-5 relative">
-                {drutoSolutions.map((point, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <span className="text-[#5EEAD4] font-bold text-base leading-none mt-0.5">
-                      ✓
-                    </span>
-                    <p className="font-['Inter'] text-sm text-white/80 leading-relaxed">
-                      {point}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                    className="w-[34%] border-b border-[#E2E8F0] px-5 py-4 font-['Inter'] text-[10px] font-bold uppercase tracking-[2px] text-[#1F2937]/40"
+                  >
+                    Capability
+                  </th>
+                  {comparisonColumns.map((col, ci) => (
+                    <th
+                      key={col}
+                      scope="col"
+                      className={`px-3 py-4 text-center font-['Inter'] text-xs leading-snug ${
+                        ci === 0
+                          ? "bg-[#0F172A] font-black tracking-wide text-white"
+                          : "border-b border-[#E2E8F0] font-bold text-[#0F172A]/70"
+                      }`}
+                    >
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+
+              <motion.tbody
+                variants={rowStagger}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.15 }}
+              >
+                {comparisonRows.map((row, ri) => {
+                  const last = ri === comparisonRows.length - 1;
+                  return (
+                    <motion.tr
+                      key={row.capability}
+                      variants={rowFade}
+                      className="group"
+                    >
+                      <th
+                        scope="row"
+                        className={`px-5 py-3 font-['Inter'] text-[13px] font-semibold leading-snug text-[#0F172A] transition-colors duration-200 group-hover:bg-[#FAF7F2] ${
+                          last ? "" : "border-b border-[#E2E8F0]"
+                        }`}
+                      >
+                        {row.capability}
+                      </th>
+                      {row.values.map((v, vi) => (
+                        <td
+                          key={vi}
+                          className={`px-3 py-3 text-center transition-colors duration-200 ${
+                            vi === 0
+                              ? `bg-[#0F172A] ${last ? "" : "border-b border-white/10"}`
+                              : `group-hover:bg-[#FAF7F2] ${
+                                  last ? "" : "border-b border-[#E2E8F0]"
+                                }`
+                          }`}
+                        >
+                          <CompareMark value={v} onDark={vi === 0} />
+                        </td>
+                      ))}
+                    </motion.tr>
+                  );
+                })}
+              </motion.tbody>
+            </table>
+          </motion.div>
 
           {/* CTA line */}
           <motion.p
@@ -1131,7 +1239,7 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="font-['Inter'] text-center text-[#1F2937]/60 mt-10 max-w-2xl mx-auto"
+            className="font-['Inter'] text-center text-sm text-[#1F2937]/60 mt-8 max-w-xl mx-auto"
           >
             Whether you're an Indian manufacturer exporting for the first time,
             or an overseas buyer sourcing from India — Druto is the single team

@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { NavLink } from "react-router-dom";
 
 import {
@@ -143,21 +143,6 @@ const sourcingTypes = {
   },
 };
 
-const industries = [
-  { title: "Aerospace", image: "/industries/aerospace.jpg" },
-  { title: "Defence", image: "/industries/defence.jpg" },
-  { title: "Energy", image: "/industries/energy.jpg" },
-];
-
-const certifications = [
-  "ISO 9001",
-  "CE Marking",
-  "AS9100",
-  "REACH",
-  "RoHS",
-  "ISO 14001",
-];
-
 const drutoDifference = [
   {
     icon: <FaShieldAlt />,
@@ -165,31 +150,32 @@ const drutoDifference = [
     desc: "Your drawings and specs stay confidential, end to end.",
   },
   {
-    icon: <FaSearch />,
-    title: "Traceable End to End",
-    desc: "Every order tracked from quote to delivery.",
-    highlighted: true,
+    icon: <FaRupeeSign />,
+    title: "Tier-1 factory network",
+    desc: "Direct access to verified, export-ready Indian manufacturing facilities.",
   },
   {
     icon: <FaMedal />,
-    title: "Consistent Quality Across Batches",
-    desc: "Same spec, same result, every production run.",
+    title: "Boots-on-the-ground QC",
+    desc: "Physical factory audits guaranteeing consistent quality across every batch.",
   },
   {
+    icon: <FaSearch />,
+    title: "Total Traceability",
+    desc: "Monitor live production and shipment via ATLAS Console.",
+    highlighted: true,
+  },
+
+  {
     icon: <FaChartLine />,
-    title: "Built for Scale",
-    desc: "From pilot runs to high volume.",
+    title: "Standard & Custom Sourcing",
+    desc: "One managed pipeline for standard goods and customs manufacturing.",
     stat: "100 → 10,00,000",
   },
   {
     icon: <FaProjectDiagram />,
-    title: "Fully Managed End to End",
-    desc: "One team owns sourcing, QC, and logistics.",
-  },
-  {
-    icon: <FaRupeeSign />,
-    title: "India Economical Advantage",
-    desc: "Lower landed cost without cutting corners.",
+    title: "Fully Managed Export Execution",
+    desc: "We handle customs, port logistics and global ocean freight.",
   },
 ];
 
@@ -219,6 +205,225 @@ const clientLogos = [
   { name: "Svivel", src: "/logos/svivel.png" },
   { name: "TiHAN IIT Hyderabad", src: "/logos/tihan.png" },
 ];
+
+/* ------------------------------------------------------------------ */
+/* THE DRUTO EXECUTION ADVANTAGE — redesigned section                  */
+/* ------------------------------------------------------------------ */
+
+// Thin globe wireframe. Draws itself once when the panel scrolls into view.
+function Meridians({ reduce }) {
+  const draw = (delay = 0) =>
+    reduce
+      ? {}
+      : {
+          initial: { pathLength: 0, opacity: 0 },
+          whileInView: { pathLength: 1, opacity: 1 },
+          viewport: { once: true, amount: 0.3 },
+          transition: { duration: 1.8, delay, ease: [0.22, 1, 0.36, 1] },
+        };
+
+  const line = {
+    fill: "none",
+    stroke: "rgba(255,255,255,0.16)",
+    strokeWidth: 1,
+    vectorEffect: "non-scaling-stroke",
+  };
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 400 400"
+      className="pointer-events-none absolute -bottom-32 -right-32 h-[460px] w-[460px] md:h-[560px] md:w-[560px]"
+    >
+      <motion.circle cx="200" cy="200" r="190" {...line} {...draw(0)} />
+      <motion.ellipse
+        cx="200"
+        cy="200"
+        rx="95"
+        ry="190"
+        {...line}
+        {...draw(0.15)}
+      />
+      <motion.ellipse
+        cx="200"
+        cy="200"
+        rx="150"
+        ry="190"
+        {...line}
+        {...draw(0.3)}
+      />
+      <motion.ellipse
+        cx="200"
+        cy="200"
+        rx="190"
+        ry="70"
+        {...line}
+        {...draw(0.45)}
+      />
+      <motion.ellipse
+        cx="200"
+        cy="200"
+        rx="190"
+        ry="130"
+        {...line}
+        {...draw(0.6)}
+      />
+      <motion.line
+        x1="10"
+        y1="200"
+        x2="390"
+        y2="200"
+        {...line}
+        {...draw(0.75)}
+      />
+      <motion.line
+        x1="200"
+        y1="10"
+        x2="200"
+        y2="390"
+        {...line}
+        {...draw(0.75)}
+      />
+    </svg>
+  );
+}
+
+function DrutoAdvantage({ items = [] }) {
+  const reduce = useReducedMotion();
+  const start = Math.max(
+    0,
+    items.findIndex((i) => i.highlighted),
+  );
+  const [active, setActive] = useState(start);
+  const tabs = useRef([]);
+
+  if (!items.length) return null;
+  const current = items[active];
+
+  const onKeyDown = (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const dir = e.key === "ArrowDown" ? 1 : -1;
+    const next = (active + dir + items.length) % items.length;
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
+
+  const fade = reduce ? { duration: 0 } : { duration: 0.35, ease: "easeOut" };
+
+  return (
+    <section className="bg-[#F4F6F5] py-28">
+      <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:gap-16">
+        {/* Left: heading + selector */}
+        <div className="lg:col-span-5">
+          <h2 className="font-['Cormorant_Garamond'] text-5xl font-medium leading-[1.05] tracking-tight text-[#12233F] md:text-6xl">
+            The Druto Execution Advantage
+          </h2>
+          <p className="mt-6 max-w-md font-['Inter'] text-lg leading-relaxed text-[#12233F]/65">
+            Why Global Enterprises trust us as their dedicated procurement
+            office.
+          </p>
+
+          <div
+            role="tablist"
+            aria-orientation="vertical"
+            aria-label="Druto advantages"
+            onKeyDown={onKeyDown}
+            className="relative mt-12 border-l border-[#12233F]/15"
+          >
+            {items.map((item, i) => {
+              const selected = i === active;
+              return (
+                <button
+                  key={item.title}
+                  ref={(el) => (tabs.current[i] = el)}
+                  role="tab"
+                  id={`druto-tab-${i}`}
+                  aria-selected={selected}
+                  aria-controls="druto-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActive(i)}
+                  className="group relative flex w-full items-center gap-4 rounded-r-lg py-4 pl-7 pr-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6F5]"
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="druto-rail"
+                      className="absolute -left-px top-0 h-full w-[2px] bg-[#0F766E]"
+                      transition={
+                        reduce
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 34 }
+                      }
+                    />
+                  )}
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-lg transition-colors duration-300 ${
+                      selected
+                        ? "border-[#0F766E] text-[#0F766E]"
+                        : "border-[#12233F]/15 text-[#12233F]/40 group-hover:text-[#12233F]/70"
+                    }`}
+                  >
+                    {item.icon}
+                  </span>
+                  <span
+                    className={`font-['Cormorant_Garamond'] text-2xl font-semibold leading-tight transition-colors duration-300 md:text-[28px] ${
+                      selected
+                        ? "text-[#12233F]"
+                        : "text-[#12233F]/45 group-hover:text-[#12233F]/75"
+                    }`}
+                  >
+                    {item.title}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right: detail panel */}
+        <div
+          role="tabpanel"
+          id="druto-panel"
+          aria-labelledby={`druto-tab-${active}`}
+          className="relative flex min-h-[400px] overflow-hidden rounded-[28px] bg-[#12233F] p-8 shadow-[0_30px_80px_-30px_rgba(18,35,63,0.45)] md:min-h-[480px] md:p-12 lg:col-span-7"
+        >
+          <Meridians reduce={reduce} />
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.title}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={fade}
+              className="relative z-10 flex w-full flex-col justify-between"
+            >
+              <div>
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 text-2xl text-white">
+                  {current.icon}
+                </div>
+                <h3 className="mt-8 font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-white md:text-4xl">
+                  {current.title}
+                </h3>
+                <p className="mt-4 max-w-md font-['Inter'] text-base leading-relaxed text-white/70">
+                  {current.desc}
+                </p>
+              </div>
+
+              {current.stat && (
+                <div className="mt-10 max-w-md border-t border-[#D8BC85]/40 pt-5">
+                  <p className="font-['Cormorant_Garamond'] text-2xl font-medium italic leading-snug text-[#D8BC85] md:text-3xl">
+                    {current.stat}
+                  </p>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const Home = () => {
   const [activeHero, setActiveHero] = useState(0);
@@ -732,98 +937,7 @@ const Home = () => {
       </section>
 
       {/* THE DRUTO DIFFERENCE */}
-      <section className="relative py-24 bg-[#0F172A] overflow-hidden">
-        {/* Subtle grid pattern */}
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        ></div>
-
-        {/* Radial glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#0F766E]/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        {/* Decorative corner plus marks */}
-        <span className="absolute top-10 left-10 text-white/30 text-xl font-thin select-none">
-          +
-        </span>
-        <span className="absolute top-10 right-10 text-white/30 text-xl font-thin select-none">
-          +
-        </span>
-        <span className="absolute bottom-10 left-10 text-white/30 text-xl font-thin select-none">
-          +
-        </span>
-        <span className="absolute bottom-10 right-10 text-white/30 text-xl font-thin select-none">
-          +
-        </span>
-
-        <div className="relative max-w-7xl mx-auto px-6">
-          {/* Heading */}
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.4 }}
-            className="mb-16"
-          >
-            <motion.h2
-              variants={fadeUp}
-              className="font-['Playfair_Display'] text-4xl md:text-5xl font-black text-white"
-            >
-              The Druto Difference
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="font-['Inter'] text-lg text-white/60 mt-4"
-            >
-              Why OEMs trust Druto India to run sourcing end to end.
-            </motion.p>
-          </motion.div>
-
-          {/* Cards Grid */}
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.15 }}
-            className="grid md:grid-cols-3 gap-4"
-          >
-            {drutoDifference.map((item, i) => (
-              <motion.div
-                key={item.title}
-                variants={fadeUp}
-                whileHover={{ y: -4 }}
-                className={`rounded-2xl p-7 transition-all duration-300 ${
-                  item.highlighted
-                    ? "bg-white/10 border border-white/30 shadow-xl"
-                    : "bg-white/[0.03] border border-white/10 hover:bg-white/[0.06]"
-                }`}
-              >
-                <div className="w-12 h-12 rounded-lg border border-white/20 flex items-center justify-center text-white text-xl mb-6">
-                  {item.icon}
-                </div>
-
-                <h3 className="font-['Inter'] text-lg font-bold text-white mb-2">
-                  {item.title}
-                </h3>
-
-                <p className="font-['Inter'] text-sm text-white/50 leading-relaxed">
-                  {item.desc}
-                </p>
-
-                {item.stat && (
-                  <p className="font-['Inter'] text-sm text-white/50 mt-1">
-                    {item.stat}
-                  </p>
-                )}
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <DrutoAdvantage items={drutoDifference} />
 
       {/* WHY DRUTO INDIA */}
       <section className="relative py-24 bg-[#FAF7F2] overflow-hidden">

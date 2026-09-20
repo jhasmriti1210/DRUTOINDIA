@@ -582,7 +582,7 @@ function CompareMark({ value, onDark = false }) {
   if (value === "yes") {
     return (
       <span
-        className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+        className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${
           onDark
             ? "bg-[#5EEAD4]/15 text-[#5EEAD4]"
             : "bg-[#0F766E]/10 text-[#0F766E]"
@@ -595,18 +595,19 @@ function CompareMark({ value, onDark = false }) {
   }
   if (value === "varies") {
     return (
-      <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#FAF7F2] px-2.5 py-0.5 font-['Inter'] text-[11px] font-semibold text-[#1F2937]/60">
+      <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#FAF7F2] px-3 py-1 font-['Inter'] text-xs font-semibold text-[#1F2937]/60">
         Varies
       </span>
     );
   }
   return (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#DC2626]/10 text-xs font-bold text-[#DC2626]">
+    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#DC2626]/10 text-sm font-bold text-[#DC2626]">
       <span aria-hidden="true">✕</span>
       <span className="sr-only">No</span>
     </span>
   );
 }
+
 const rowStagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.06 } },
@@ -1136,19 +1137,19 @@ const Home = () => {
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#0F766E]/10 rounded-full blur-[140px] pointer-events-none"></div>
         <div className="absolute bottom-0 left-0 w-96 h-72 bg-[#0F172A]/5 rounded-full blur-[140px] pointer-events-none"></div>
 
-        <div className="relative max-w-4xl mx-auto px-6">
+        <div className="relative max-w-6xl mx-auto px-6">
           {/* Heading */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-10"
+            className="text-center mb-16"
           >
-            <p className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold text-xs mb-3">
+            <p className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold text-sm mb-4">
               How We Compare
             </p>
-            <h2 className="font-['Playfair_Display'] text-2xl md:text-4xl font-black text-[#0F172A] leading-tight max-w-2xl mx-auto">
+            <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-black text-[#0F172A] leading-tight max-w-3xl mx-auto">
               Sourcing from India, without the friction of going it alone.
             </h2>
           </motion.div>
@@ -1159,9 +1160,9 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6 }}
-            className="overflow-x-auto rounded-2xl bg-white shadow-[0_20px_50px_rgba(15,23,42,0.1)]"
+            className="overflow-x-auto rounded-[28px] bg-white shadow-[0_30px_80px_rgba(15,23,42,0.1)]"
           >
-            <table className="w-full min-w-[720px] border-collapse text-left">
+            <table className="w-full min-w-[880px] border-collapse text-left">
               <caption className="sr-only">
                 How Druto India compares with other ways to source from India
               </caption>
@@ -1170,7 +1171,7 @@ const Home = () => {
                 <tr>
                   <th
                     scope="col"
-                    className="w-[34%] border-b border-[#E2E8F0] px-5 py-4 font-['Inter'] text-[10px] font-bold uppercase tracking-[2px] text-[#1F2937]/40"
+                    className="w-[30%] border-b border-[#E2E8F0] px-6 py-6 font-['Inter'] text-xs font-bold uppercase tracking-[3px] text-[#1F2937]/40"
                   >
                     Capability
                   </th>
@@ -1178,10 +1179,10 @@ const Home = () => {
                     <th
                       key={col}
                       scope="col"
-                      className={`px-3 py-4 text-center font-['Inter'] text-xs leading-snug ${
+                      className={`px-4 py-6 text-center font-['Inter'] ${
                         ci === 0
-                          ? "bg-[#0F172A] font-black tracking-wide text-white"
-                          : "border-b border-[#E2E8F0] font-bold text-[#0F172A]/70"
+                          ? "bg-[#0F172A] text-sm font-black tracking-wide text-white"
+                          : "border-b border-[#E2E8F0] text-sm font-bold text-[#0F172A]/70"
                       }`}
                     >
                       {col}
@@ -1206,7 +1207,7 @@ const Home = () => {
                     >
                       <th
                         scope="row"
-                        className={`px-5 py-3 font-['Inter'] text-[13px] font-semibold leading-snug text-[#0F172A] transition-colors duration-200 group-hover:bg-[#FAF7F2] ${
+                        className={`px-6 py-5 font-['Inter'] text-sm font-semibold text-[#0F172A] transition-colors duration-200 group-hover:bg-[#FAF7F2] md:text-base ${
                           last ? "" : "border-b border-[#E2E8F0]"
                         }`}
                       >
@@ -1215,7 +1216,7 @@ const Home = () => {
                       {row.values.map((v, vi) => (
                         <td
                           key={vi}
-                          className={`px-3 py-3 text-center transition-colors duration-200 ${
+                          className={`px-4 py-5 text-center transition-colors duration-200 ${
                             vi === 0
                               ? `bg-[#0F172A] ${last ? "" : "border-b border-white/10"}`
                               : `group-hover:bg-[#FAF7F2] ${
@@ -1232,19 +1233,6 @@ const Home = () => {
               </motion.tbody>
             </table>
           </motion.div>
-
-          {/* CTA line */}
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="font-['Inter'] text-center text-sm text-[#1F2937]/60 mt-8 max-w-xl mx-auto"
-          >
-            Whether you're an Indian manufacturer exporting for the first time,
-            or an overseas buyer sourcing from India — Druto is the single team
-            that owns the outcome.
-          </motion.p>
         </div>
       </section>
 

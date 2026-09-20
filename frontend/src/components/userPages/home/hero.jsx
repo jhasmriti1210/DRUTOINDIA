@@ -1147,7 +1147,7 @@ const Home = () => {
             className="text-center mb-16"
           >
             <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-black text-[#0F172A] leading-tight max-w-3xl mx-auto">
-              DRUTO INDIA vs Traditional Sourcing Channel.
+              Druto India vs Traditional Sourcing Channel.
             </h2>
           </motion.div>
 

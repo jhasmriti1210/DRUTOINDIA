@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   motion,
-  useMotionTemplate,
+  animate,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -13,12 +14,12 @@ import {
   FaArrowRight,
   FaGlobe,
   FaBoxOpen,
-  FaLock,
-  FaIndustry,
-  FaClipboardCheck,
-  FaMapMarkedAlt,
-  FaBoxes,
-  FaShip,
+  FaShieldAlt,
+  FaSearch,
+  FaMedal,
+  FaChartLine,
+  FaProjectDiagram,
+  FaRupeeSign,
 } from "react-icons/fa";
 
 const fadeUp = {
@@ -216,156 +217,318 @@ const clientLogos = [
 /* THE DRUTO EXECUTION ADVANTAGE — redesigned section                  */
 /* ------------------------------------------------------------------ */
 
-// One box. Tilts toward the cursor in 3D, has a slab edge behind it,
-// content floats at different depths, and a soft light follows the pointer.
-function TiltCard({ item, reduce }) {
-  const px = useMotionValue(0.5);
-  const py = useMotionValue(0.5);
-  const sx = useSpring(px, { stiffness: 160, damping: 18 });
-  const sy = useSpring(py, { stiffness: 160, damping: 18 });
-  const glow = useSpring(0, { stiffness: 120, damping: 20 });
+const FACE_W = 200;
+const FACE_H = 250;
 
-  const rotateY = useTransform(sx, [0, 1], [-12, 12]);
-  const rotateX = useTransform(sy, [0, 1], [12, -12]);
-  const gx = useTransform(sx, [0, 1], ["0%", "100%"]);
-  const gy = useTransform(sy, [0, 1], ["0%", "100%"]);
-  const light = useMotionTemplate`radial-gradient(280px circle at ${gx} ${gy}, rgba(94,234,212,0.18), transparent 70%)`;
+// "100 → 10,00,000" drawn as a scale rule that extends once on scroll.
+// Any stat without an arrow renders as plain text.
+function ScaleStat({ stat, reduce }) {
+  const parts = stat.split("→").map((s) => s.trim());
 
-  const onMove = (e) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width);
-    py.set((e.clientY - r.top) / r.height);
-    glow.set(1);
-  };
-  const onLeave = () => {
-    px.set(0.5);
-    py.set(0.5);
-    glow.set(0);
-  };
+  if (parts.length !== 2) {
+    return (
+      <p className="mt-5 font-['Playfair_Display'] text-2xl font-bold text-[#5EEAD4]">
+        {stat}
+      </p>
+    );
+  }
+
+  const [from, to] = parts;
+  const figure =
+    "font-['Playfair_Display'] text-2xl font-bold leading-none text-[#5EEAD4] md:text-3xl";
 
   return (
-    <motion.div
-      variants={fadeUp}
-      className="h-full"
-      style={{ perspective: 900 }}
-    >
-      <motion.div
-        onPointerMove={onMove}
-        onPointerLeave={onLeave}
-        whileHover={reduce ? undefined : { scale: 1.02 }}
-        transition={{ duration: 0.3 }}
-        className="relative h-full"
-        style={
-          reduce
-            ? undefined
-            : { rotateX, rotateY, transformStyle: "preserve-3d" }
-        }
-      >
-        {/* slab edge: only shows at the sides when the box tilts */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 rounded-2xl bg-[#0F766E]/40"
-          style={{ transform: "translateZ(-22px)" }}
+    <div role="img" aria-label={stat} className="mt-5 flex items-center gap-4">
+      <span className={figure}>{from}</span>
+      <span className="relative h-px w-full max-w-[200px] bg-[#5EEAD4]/25">
+        <motion.span
+          className="absolute inset-0 origin-left bg-[#5EEAD4]"
+          initial={reduce ? false : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         />
-
-        {/* face */}
-        <div
-          className={`relative h-full rounded-2xl border p-7 shadow-[0_24px_40px_-24px_rgba(0,0,0,0.6)] ${
-            item.highlighted ? "border-[#5EEAD4]/50" : "border-white/15"
-          }`}
-          style={{
-            transformStyle: "preserve-3d",
-            background: "linear-gradient(160deg, #1E3A5F 0%, #0F172A 100%)",
-          }}
-        >
-          {/* pointer light */}
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-2xl"
-            style={{ background: light, opacity: glow }}
-          />
-
-          <div
-            className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-xl text-[#5EEAD4]"
-            style={{ transform: "translateZ(44px)" }}
-          >
-            {item.icon}
-          </div>
-
-          <h3
-            className="mb-2 font-['Inter'] text-lg font-bold text-white"
-            style={{ transform: "translateZ(30px)" }}
-          >
-            {item.title}
-          </h3>
-
-          <p
-            className="font-['Inter'] text-sm leading-relaxed text-white/60"
-            style={{ transform: "translateZ(16px)" }}
-          >
-            {item.desc}
-          </p>
-
-          {item.stat && (
-            <p
-              className="mt-3 font-['Playfair_Display'] text-xl font-bold text-[#5EEAD4]"
-              style={{ transform: "translateZ(16px)" }}
-            >
-              {item.stat}
-            </p>
-          )}
-        </div>
-      </motion.div>
-    </motion.div>
+        <motion.span
+          className="absolute -right-px top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-r border-t border-[#5EEAD4]"
+          initial={reduce ? false : { opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ duration: 0.3, delay: 1.2 }}
+        />
+      </span>
+      <span className={figure}>{to}</span>
+    </div>
   );
 }
 
 function DrutoAdvantage({ items = [] }) {
   const reduce = useReducedMotion();
-  if (!items.length) return null;
+  const n = items.length;
+  const start = Math.max(
+    0,
+    items.findIndex((i) => i.highlighted),
+  );
+  const angle = n ? 360 / n : 0;
+
+  // step is unbounded so the drum always turns the short way round
+  const [step, setStep] = useState(start);
+  const [paused, setPaused] = useState(false);
+  const stageRef = useRef(null);
+  const inView = useInView(stageRef, { once: true, amount: 0.4 });
+
+  const rotY = useMotionValue(-start * angle + 140); // starts turned away, spins in
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 110, damping: 20 });
+  const sy = useSpring(my, { stiffness: 110, damping: 20 });
+  const tiltY = useTransform(sx, [-0.5, 0.5], [-16, 16]);
+  const tiltX = useTransform(sy, [-0.5, 0.5], [8, 22]);
+
+  // Turn the drum whenever the selected face changes
+  useEffect(() => {
+    if (!inView || !n) return;
+    const controls = animate(
+      rotY,
+      -step * angle,
+      reduce ? { duration: 0 } : { type: "spring", stiffness: 60, damping: 15 },
+    );
+    return () => controls.stop();
+  }, [step, inView, angle, n, reduce, rotY]);
+
+  // Slow auto-cycle, paused while the visitor hovers or focuses anything here
+  useEffect(() => {
+    if (reduce || paused || !inView || !n) return;
+    const id = setInterval(() => setStep((s) => s + 1), 3800);
+    return () => clearInterval(id);
+  }, [reduce, paused, inView, n]);
+
+  if (!n) return null;
+
+  const active = ((step % n) + n) % n;
+
+  const select = (i) =>
+    setStep((s) => {
+      const a = ((s % n) + n) % n;
+      let d = i - a;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      return s + d;
+    });
+
+  const onMove = (e) => {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  // Prism geometry
+  const apothem = FACE_W / (2 * Math.tan(Math.PI / n));
+  const radius = FACE_W / (2 * Math.sin(Math.PI / n));
+  const hex = Array.from({ length: n }, (_, k) => {
+    const phi = ((k + 0.5) * angle * Math.PI) / 180;
+    return `${(50 + 50 * Math.sin(phi)).toFixed(2)}% ${(
+      50 +
+      50 * Math.cos(phi)
+    ).toFixed(2)}%`;
+  }).join(",");
+  const capBase = {
+    width: radius * 2,
+    height: radius * 2,
+    left: -radius,
+    top: -radius,
+    clipPath: `polygon(${hex})`,
+  };
 
   return (
     <section className="relative overflow-hidden bg-[#0F172A] py-24">
-      {/* soft glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-[#0F766E]/20 blur-3xl" />
-
       <div className="relative mx-auto max-w-7xl px-6">
-        {/* Heading */}
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
-          className="mb-16"
+        <div
+          className="grid gap-14 lg:grid-cols-12 lg:gap-16"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
         >
-          <motion.h2
-            variants={fadeUp}
-            className="font-['Playfair_Display'] text-4xl font-black text-white md:text-5xl"
-          >
-            The Druto Execution Advantage
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            className="mt-4 font-['Inter'] text-lg text-white/60"
-          >
-            Why Global Enterprises trust us as their dedicated procurement
-            office.
-          </motion.p>
-        </motion.div>
+          {/* LEFT: heading + 3D drum */}
+          <div className="lg:col-span-5">
+            <h2 className="font-['Playfair_Display'] text-4xl font-black leading-tight text-white md:text-5xl">
+              The Druto Execution Advantage
+            </h2>
+            <p className="mt-4 font-['Inter'] text-lg text-white/60">
+              Why Global Enterprises trust us as their dedicated procurement
+              office.
+            </p>
 
-        {/* Six boxes */}
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {items.map((item) => (
-            <TiltCard key={item.title} item={item} reduce={reduce} />
-          ))}
-        </motion.div>
+            {n >= 3 && (
+              <div
+                ref={stageRef}
+                aria-hidden="true"
+                onPointerMove={onMove}
+                onPointerLeave={onLeave}
+                className="relative mt-12 h-[380px]"
+              >
+                {/* soft glow behind the drum */}
+                <div className="pointer-events-none absolute left-1/2 top-[42%] h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0F766E]/20 blur-3xl" />
+
+                <div className="absolute inset-0 origin-center scale-[0.78] sm:scale-100">
+                  <div
+                    className="absolute inset-0"
+                    style={{ perspective: 1200 }}
+                  >
+                    {/* floor plate */}
+                    <div
+                      className="absolute h-[440px] w-[440px] rounded-full border border-[#5EEAD4]/25 bg-[#0F766E]/15"
+                      style={{
+                        left: "calc(50% - 220px)",
+                        top: 80,
+                        transform: "rotateX(74deg)",
+                      }}
+                    />
+                    <div
+                      className="absolute h-[300px] w-[300px] rounded-full border border-white/10"
+                      style={{
+                        left: "calc(50% - 150px)",
+                        top: 150,
+                        transform: "rotateX(74deg)",
+                      }}
+                    />
+                    {/* contact shadow */}
+                    <div
+                      className="absolute h-10 w-[260px] rounded-full bg-black/50 blur-xl"
+                      style={{ left: "calc(50% - 130px)", top: 282 }}
+                    />
+
+                    {/* tilt (follows the pointer) */}
+                    <motion.div
+                      className="absolute left-1/2 top-[44%] h-0 w-0"
+                      style={{
+                        ...(reduce
+                          ? { rotateX: 14 }
+                          : { rotateX: tiltX, rotateY: tiltY }),
+                        transformStyle: "preserve-3d",
+                      }}
+                    >
+                      {/* drum (turns to the selected face) */}
+                      <motion.div
+                        className="absolute h-0 w-0"
+                        style={{ rotateY: rotY, transformStyle: "preserve-3d" }}
+                      >
+                        {items.map((item, i) => (
+                          <div
+                            key={item.title}
+                            className="absolute flex flex-col items-center justify-center gap-4 rounded-[20px] border border-white/20 px-5 text-center"
+                            style={{
+                              width: FACE_W,
+                              height: FACE_H,
+                              left: -FACE_W / 2,
+                              top: -FACE_H / 2,
+                              transform: `rotateY(${i * angle}deg) translateZ(${apothem}px)`,
+                              backfaceVisibility: "hidden",
+                              WebkitBackfaceVisibility: "hidden",
+                              background:
+                                "linear-gradient(160deg, #1E3A5F 0%, #0F172A 100%)",
+                            }}
+                          >
+                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#5EEAD4]/40 bg-white/5 text-3xl text-[#5EEAD4]">
+                              {item.icon}
+                            </div>
+                            <p className="font-['Inter'] text-base font-bold leading-snug text-white">
+                              {item.title}
+                            </p>
+                          </div>
+                        ))}
+
+                        {/* top cap: rim + inset */}
+                        <div
+                          className="absolute bg-[#1E3A5F]"
+                          style={{
+                            ...capBase,
+                            transform: `translateY(${-FACE_H / 2}px) rotateX(90deg)`,
+                          }}
+                        />
+                        <div
+                          className="absolute bg-[#0F172A]"
+                          style={{
+                            ...capBase,
+                            transform: `translateY(${-FACE_H / 2 - 1}px) rotateX(90deg) scale(0.88)`,
+                          }}
+                        />
+                        {/* bottom cap */}
+                        <div
+                          className="absolute bg-[#0F172A]"
+                          style={{
+                            ...capBase,
+                            transform: `translateY(${FACE_H / 2}px) rotateX(90deg)`,
+                          }}
+                        />
+                      </motion.div>
+                    </motion.div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT: every point, always visible. Hover or focus turns the drum. */}
+          <ul role="list" className="lg:col-span-7">
+            {items.map((item, i) => {
+              const isActive = i === active;
+              return (
+                <li
+                  key={item.title}
+                  tabIndex={0}
+                  onMouseEnter={() => select(i)}
+                  onFocus={() => select(i)}
+                  className={`relative border-t border-white/10 py-7 pl-8 pr-3 outline-none transition-colors duration-500 last:border-b focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/60 ${
+                    isActive ? "bg-white/[0.05]" : ""
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-0 h-full w-[2px] bg-[#5EEAD4] transition-opacity duration-500 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                  <div className="flex items-start gap-5">
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-lg transition-colors duration-500 ${
+                        isActive
+                          ? "border-[#5EEAD4] text-[#5EEAD4]"
+                          : "border-white/20 text-white/70"
+                      }`}
+                    >
+                      {item.icon}
+                    </div>
+                    <div>
+                      <h3
+                        className={`font-['Playfair_Display'] text-xl font-bold transition-colors duration-500 md:text-2xl ${
+                          isActive ? "text-white" : "text-white/75"
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                      <p
+                        className={`mt-2 max-w-xl font-['Inter'] text-sm leading-relaxed transition-colors duration-500 md:text-base ${
+                          isActive ? "text-white/70" : "text-white/50"
+                        }`}
+                      >
+                        {item.desc}
+                      </p>
+                      {item.stat && (
+                        <ScaleStat stat={item.stat} reduce={reduce} />
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

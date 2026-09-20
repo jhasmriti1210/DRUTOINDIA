@@ -1137,7 +1137,7 @@ const Home = () => {
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#0F766E]/10 rounded-full blur-[140px] pointer-events-none"></div>
         <div className="absolute bottom-0 left-0 w-96 h-72 bg-[#0F172A]/5 rounded-full blur-[140px] pointer-events-none"></div>
 
-        <div className="relative max-w-6xl mx-auto px-6">
+        <div className="relative max-w-7xl mx-auto px-6">
           {/* Heading */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1229,118 +1229,6 @@ const Home = () => {
                 })}
               </motion.tbody>
             </table>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* TESTIMONIAL */}
-      <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          {/* Quote */}
-          <motion.blockquote
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6 }}
-            className="font-['Inter'] text-2xl md:text-3xl font-bold text-[#0F172A] leading-snug mb-8"
-          >
-            "Druto India quoted a landed price in days, managed the build, and
-            inspected every batch. We got India's cost base without learning the
-            market, and the friction was simply not there."
-          </motion.blockquote>
-
-          {/* Reviewer */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex items-center justify-center gap-3 mb-12"
-          >
-            <img
-              src="/testimonials/johan-w-swarte.jpg"
-              alt="Johan W Swarte"
-              className="w-11 h-11 rounded-full object-cover"
-            />
-            <div className="text-left">
-              <p className="font-['Inter'] text-sm font-bold text-[#0F172A]">
-                Johan W Swarte
-              </p>
-              <p className="font-['Inter'] text-xs text-[#1F2937]/50">
-                Non Destructive Testing Engineer · Bilfinger SE
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Review badges */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-4 mb-16"
-          >
-            {/* Google Reviews */}
-            <div className="flex items-center gap-3 border border-[#E2E8F0] rounded-xl px-5 py-3">
-              <div className="w-8 h-8 rounded-full border border-[#E2E8F0] flex items-center justify-center font-bold text-sm text-[#4285F4]">
-                G
-              </div>
-              <div className="text-left">
-                <p className="font-['Inter'] text-[10px] tracking-[1px] text-[#1F2937]/50 font-semibold">
-                  GOOGLE REVIEWS
-                </p>
-                <div className="flex items-center gap-1">
-                  <span className="text-[#F59E0B] text-xs">★★★★★</span>
-                </div>
-              </div>
-              <span className="font-['Inter'] text-xl font-black text-[#0F172A]">
-                4.9
-              </span>
-            </div>
-
-            {/* Trustpilot */}
-            <div className="flex items-center gap-3 border border-[#E2E8F0] rounded-xl px-5 py-3">
-              <div className="w-8 h-8 rounded-full border border-[#E2E8F0] flex items-center justify-center text-[#0F766E]">
-                ★
-              </div>
-              <div className="text-left">
-                <p className="font-['Inter'] text-[10px] tracking-[1px] text-[#1F2937]/50 font-semibold">
-                  TRUSTPILOT
-                </p>
-                <div className="flex items-center gap-1">
-                  <span className="text-[#0F766E] text-xs">★★★★★</span>
-                </div>
-              </div>
-              <span className="font-['Inter'] text-xl font-black text-[#0F172A]">
-                4.8
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Client logo strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="border border-[#E2E8F0] rounded-xl overflow-hidden"
-          >
-            <div className="grid grid-cols-3 md:grid-cols-6">
-              {clientLogos.map((logo, i) => (
-                <div
-                  key={logo.name}
-                  className={`flex items-center justify-center py-6 px-4 ${
-                    i !== clientLogos.length - 1 ? "md:border-r" : ""
-                  } border-b md:border-b-0 border-[#E2E8F0]`}
-                >
-                  <img
-                    src={logo.src}
-                    alt={logo.name}
-                    className="h-8 md:h-9 w-auto object-contain grayscale opacity-70 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
-                  />
-                </div>
-              ))}
-            </div>
           </motion.div>
         </div>
       </section>

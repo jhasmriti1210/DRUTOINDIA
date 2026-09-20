@@ -14,12 +14,12 @@ import {
   FaArrowRight,
   FaGlobe,
   FaBoxOpen,
-  FaShieldAlt,
-  FaSearch,
-  FaMedal,
-  FaChartLine,
-  FaProjectDiagram,
-  FaRupeeSign,
+  FaLock,
+  FaIndustry,
+  FaClipboardCheck,
+  FaMapMarkedAlt,
+  FaBoxes,
+  FaShip,
 } from "react-icons/fa";
 
 const fadeUp = {

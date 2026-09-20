@@ -27,25 +27,25 @@ const stagger = {
 const tabs = [
   {
     id: "msme",
-    title: "Manufacturer for global buyer through Druto",
-    shortTitle: "SUPPLIERS",
+    title: "Become supplier for global buyer through Druto.",
+    shortTitle: "Manufacturers",
     icon: <FaIndustry />,
     intro:
-      "Tell us about your product and our Manufacturer team will reach you.",
+      "Share your details ad our Export Management team will contact you for a Readiness Audit.",
   },
   {
     id: "buyer",
     title: "Source manufactured products from India",
     shortTitle: "Procurement",
     icon: <FaHandshake />,
-    intro: "Source manufactured products from India.",
+    intro: "Submit your procurement requirements for direct sourcing from our verified network or bespoke OEM Manufacturing.",
   },
   {
     id: "employee",
-    title: "Prospective Employee Contact Form",
+    title: "Join Druto and lead sourcing & Export Industry.",
     shortTitle: "Prospective Employee",
     icon: <FaUsers />,
-    intro: "For professionals interested in working with Druto.",
+    intro: "Join our boots-on-the-ground team and help build the future of cross-border trade.",
   },
 ];
 
@@ -494,9 +494,9 @@ const Contact = () => {
               variants={fadeUp}
               className="text-lg text-[#1F2937]/75 mt-8 max-w-3xl mx-auto leading-8"
             >
-              Whether you are an Indian MSME starting exports, an overseas buyer
-              sourcing from India, or a prospective employee, share your details
-              and our team will get back with the next steps.
+              Whether you are a Tier-1 Indian manufacturer scaling exports, a
+              global enterprise sourcing from India, or a prospective
+              professional, share your detail below.
             </motion.p>
           </div>
         </motion.div>

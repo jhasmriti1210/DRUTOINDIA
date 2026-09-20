@@ -537,7 +537,7 @@ function DrutoAdvantage({ items = [] }) {
 const comparisonColumns = [
   "DRUTO INDIA",
   "Traditional Sourcing Agents",
-  "B2B Marketplaces (IndiaMart)",
+  "B2B Marketplaces",
   "Contacting Factories Directly",
 ];
 
@@ -1146,11 +1146,8 @@ const Home = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="font-['Playfair_Display'] uppercase tracking-[5px] text-[#0F766E] font-bold text-sm mb-4">
-              How We Compare
-            </p>
             <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl font-black text-[#0F172A] leading-tight max-w-3xl mx-auto">
-              Sourcing from India, without the friction of going it alone.
+              DRUTO INDIA vs Traditional Sourcing Channel.
             </h2>
           </motion.div>
 

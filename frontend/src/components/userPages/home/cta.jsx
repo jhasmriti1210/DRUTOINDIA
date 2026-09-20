@@ -126,22 +126,23 @@ const CTA = () => {
             variants={fadeUp}
             className="font-['Playfair_Display'] uppercase tracking-[6px] text-[#5EEAD4] font-bold mb-4"
           >
-            Start Your Export Journey
+            YOUR CROSS-BORDER EXECUTION PARTNER
           </motion.p>
 
           <motion.h2
             variants={fadeUp}
             className="font-['Playfair_Display'] text-3xl md:text-4xl font-black text-white leading-tight"
           >
-            Ready to Export or Source From India?
+            Ready to Scale Your Manufacturing or Global Sourcing?
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
             className="font-['Inter'] text-white/70 text-base md:text-lg mt-5 leading-7 max-w-2xl mx-auto"
           >
-            From MSME export onboarding to end-to-end India sourcing — one team
-            handles documentation, logistics, and delivery.
+            From managed India sourcing for global enterprises to end-to-end
+            export management for Tier-1 Indian manufacturers — we handle the
+            execution.
           </motion.p>
 
           <motion.div
@@ -152,7 +153,7 @@ const CTA = () => {
               to="/contact"
               className="font-['Inter'] group bg-[#0F766E] hover:bg-white hover:text-[#0F172A] text-white px-7 py-3.5 rounded-full font-semibold flex items-center gap-3 transition-all duration-300"
             >
-              Discuss Your Requirements
+              Enterprise Sourcing Inquiry
               <FaArrowRight className="group-hover:translate-x-1 transition" />
             </NavLink>
 
@@ -160,7 +161,7 @@ const CTA = () => {
               href={`mailto:info@drutoindia.com?subject=Business Inquiry&body=Hello Druto India Team,%0D%0A%0D%0AI would like to discuss my sourcing/export requirements.%0D%0A%0D%0AName:%0D%0ACompany:%0D%0ACountry:%0D%0ARequirement:%0D%0A`}
               className="font-['Inter'] border border-white/20 hover:bg-white hover:text-[#0F172A] text-white px-7 py-3.5 rounded-full font-semibold transition-all duration-300 inline-flex items-center justify-center"
             >
-              Send Inquiry
+              Apply for Export Management
             </a>
           </motion.div>
         </motion.div>

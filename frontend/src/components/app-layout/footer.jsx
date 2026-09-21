@@ -10,23 +10,13 @@ import {
   FaArrowRight,
   FaFacebookF,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 const contactInfo = [
-  {
-    icon: <FaMapMarkerAlt />,
-    text: "Innov8 Okhla 211, Okhla Industrial Estate Phase 3, New Delhi - 110020",
-    clickable: false,
-  },
   {
     icon: <FaPhoneAlt />,
     text: "+91 9220475166",
     link: "tel:+919220475166",
-    clickable: true,
-  },
-  {
-    icon: <FaWhatsapp />,
-    text: "+91 9220475166",
-    link: "https://wa.me/919220475166",
     clickable: true,
   },
   {
@@ -52,10 +42,14 @@ const stagger = {
 };
 
 const quickLinks = [
-  { name: "Home", path: "/" },
-  { name: "About Druto", path: "/about" },
-  { name: "Blog", path: "/blog" },
-  { name: "Contact Us", path: "/contact" },
+  { name: "Enterprise Sourcing Enquiry", path: "/" },
+  { name: "Custom OEM Manufacturing", path: "/about" },
+  { name: "The Atlas AI Console", path: "/blog" },
+];
+
+const serviceLinks = [
+  { name: "Export Management Service", path: "/msme-buyers" },
+  { name: "Export Readiness Audit", path: "/overseas-buyers" },
 ];
 
 const productLinks = [
@@ -78,11 +72,6 @@ const productLinks = [
   { name: "Sustainable Packaging", path: "/products/sustainable-packaging" },
 ];
 
-const serviceLinks = [
-  { name: "MSME Process", path: "/msme-buyers" },
-  { name: "Buyer Process", path: "/overseas-buyers" },
-];
-
 const socialLinks = [
   {
     icon: <FaFacebookF />,
@@ -99,6 +88,16 @@ const socialLinks = [
     icon: <FaLinkedinIn />,
     path: "https://www.linkedin.com/company/drutoindia",
     className: "bg-gradient-to-br from-[#0A66C2] to-[#004182] text-white",
+  },
+  {
+    icon: <FaXTwitter />,
+    path: "https://twitter.com/drutoindia",
+    className: "bg-black text-white hover:opacity-90",
+  },
+  {
+    icon: <FaEnvelope />,
+    path: "mailto:info@drutoindia.com",
+    className: "bg-[#0F766E] text-white hover:opacity-90",
   },
 ];
 
@@ -129,12 +128,11 @@ const Footer = () => {
             </Link>
 
             <p className="font-['Playfair_Display'] text-white/70 leading-7 mb-6">
-              Helping Indian MSMEs export globally and supporting overseas
-              buyers to source from India through one reliable execution
-              partner.
+              DRUTO is bridging Indian manufacturing with global enterprise
+              procurement through secure, AI led tech enable execution.
             </p>
 
-            <div className="flex gap-4">
+            <div className="flex gap-1">
               {socialLinks.map((item, index) => (
                 <motion.a
                   key={index}
@@ -153,7 +151,7 @@ const Footer = () => {
 
           <motion.div variants={fadeUp}>
             <h3 className="font-['Playfair_Display'] text-2xl font-black mb-6">
-              Quick Links
+              Buyer
             </h3>
 
             <ul className="space-y-4 text-white/70">
@@ -173,7 +171,7 @@ const Footer = () => {
 
           <motion.div variants={fadeUp}>
             <h3 className="font-['Playfair_Display'] text-2xl font-black mb-6">
-              Services
+              Seller
             </h3>
 
             <ul className="space-y-4 text-white/70">
@@ -211,14 +209,35 @@ const Footer = () => {
             </ul>
           </motion.div>
 
+          {/* Contact Us Column */}
           <motion.div variants={fadeUp}>
             <h3 className="font-['Playfair_Display'] text-2xl font-black mb-6">
               Contact Us
             </h3>
 
-            <div className="space-y-6">
-              {contactInfo.map((item, index) =>
-                item.clickable ? (
+            {/* Company */}
+            <div className="mb-6">
+              <p className="text-white/40 text-xs uppercase tracking-[2px] mb-3">
+                Company
+              </p>
+              <div className="flex gap-3">
+                <span className="text-[#5EEAD4] mt-1 shrink-0">
+                  <FaMapMarkerAlt />
+                </span>
+                <p className="text-white/70 leading-relaxed">
+                  Innov8 Okhla 211, Okhla Industrial Estate Phase 3, New Delhi -
+                  110020
+                </p>
+              </div>
+            </div>
+
+            {/* Careers */}
+            <div className="mb-6">
+              <p className="text-white/40 text-xs uppercase tracking-[2px] mb-3">
+                Careers
+              </p>
+              <div className="space-y-4">
+                {contactInfo.map((item, index) => (
                   <motion.a
                     key={index}
                     href={item.link}
@@ -230,25 +249,28 @@ const Footer = () => {
                     <span className="text-[#5EEAD4] mt-1 shrink-0 group-hover:scale-110 transition">
                       {item.icon}
                     </span>
-
                     <p className="text-white/70 group-hover:text-white transition">
                       {item.text}
                     </p>
                   </motion.a>
-                ) : (
-                  <motion.div
-                    key={index}
-                    whileHover={{ x: 6 }}
-                    className="flex gap-3"
-                  >
-                    <span className="text-[#5EEAD4] mt-1 shrink-0">
-                      {item.icon}
-                    </span>
+                ))}
+              </div>
+            </div>
 
-                    <p className="text-white/70">{item.text}</p>
-                  </motion.div>
-                ),
-              )}
+            {/* Contact Person — Abhishek */}
+            <div className="pt-4 border-t border-white/10">
+              <p className="text-white/40 text-xs uppercase tracking-[2px] mb-2">
+                Contact Abhishek
+              </p>
+
+              <motion.a
+                href="tel:+919220475166"
+                whileHover={{ x: 6 }}
+                className="text-white/70 hover:text-[#5EEAD4] transition inline-flex items-center gap-2 mt-1"
+              >
+                <FaPhoneAlt className="text-xs text-[#0F766E]" />
+                +91 9220475166
+              </motion.a>
             </div>
           </motion.div>
         </motion.div>
@@ -257,25 +279,44 @@ const Footer = () => {
       <div className="border-t border-white/10 relative">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center">
           <p className="text-white/50 text-sm">
-            Copyright © {currentYear} DRUTO INDIA. All rights reserved.
+            Copyright © {currentYear} DRUTO. All rights reserved.
+          </p>
+          <p className="text-white/50 text-sm">
+            DRUTO is brand of DRUTO INDIA PVT LTD. CIN: U62020DL2026PTC465572
           </p>
 
           <div className="flex gap-6 mt-4 md:mt-0 text-white/50 text-sm">
             <motion.div whileHover={{ y: -2 }}>
               <Link
+                to="/terms-and-conditions"
+                className="hover:text-[#5EEAD4] transition-colors"
+              >
+                Term
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ y: -2 }}>
+              <Link
                 to="/privacy-policy"
                 className="hover:text-[#5EEAD4] transition-colors"
               >
-                Privacy Policy
+                Privacy
               </Link>
             </motion.div>
 
             <motion.div whileHover={{ y: -2 }}>
               <Link
-                to="/terms-and-conditions"
+                to="/security-policy"
                 className="hover:text-[#5EEAD4] transition-colors"
               >
-                Terms & Conditions
+                Security
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ y: -2 }}>
+              <Link
+                to="/compliance-policy"
+                className="hover:text-[#5EEAD4] transition-colors"
+              >
+                Compliance
               </Link>
             </motion.div>
           </div>

@@ -217,7 +217,6 @@ const Footer = () => {
                   className="font-['Playfair_Display'] text-base font-bold text-white hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
                 >
                   Careers
-                  <FaArrowRight className="text-[10px] text-[#0F766E]" />
                 </Link>
               </motion.div>
             </div>
@@ -230,7 +229,6 @@ const Footer = () => {
                   className="font-['Playfair_Display'] text-base font-bold text-white hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
                 >
                   Contact Abhishek
-                  <FaArrowRight className="text-[10px] text-[#0F766E]" />
                 </Link>
               </motion.div>
             </div>

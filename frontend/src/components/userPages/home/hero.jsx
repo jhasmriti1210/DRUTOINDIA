@@ -538,6 +538,7 @@ const comparisonColumns = [
   "DRUTO INDIA",
   "Traditional Sourcing Agents",
   "B2B Marketplaces",
+  "Digital Manufacturing Platforms",
   "Contacting Factories Directly",
 ];
 
@@ -545,39 +546,46 @@ const comparisonColumns = [
 const comparisonRows = [
   {
     capability: "Dedicated single point of contact",
-    values: ["yes", "varies", "no", "no"],
+    values: ["yes", "varies", "no", "no", "no"],
   },
   {
     capability: "Pre-vetted Tier-1 factory network",
-    values: ["yes", "varies", "no", "no"],
+    values: ["yes", "varies", "no", "varies", "no"],
   },
   {
     capability: "Boots-on-the-ground quality control",
-    values: ["yes", "varies", "no", "no"],
+    values: ["yes", "varies", "no", "no", "no"],
   },
   {
     capability: "Real-time tracking via AI Console (Atlas)",
-    values: ["yes", "no", "no", "no"],
+    values: ["yes", "no", "no", "no", "no"],
   },
   {
     capability: "Strict IP Protection & NDAs enforced",
-    values: ["yes", "no", "no", "no"],
+    values: ["yes", "no", "no", "no", "no"],
   },
   {
     capability: "Export customs (CHA) & compliance handled",
-    values: ["yes", "no", "no", "no"],
+    values: ["yes", "no", "no", "no", "no"],
   },
   {
     capability: "Secure milestone/LC payment escrow",
-    values: ["yes", "no", "no", "no"],
+    values: ["yes", "no", "no", "no", "no"],
   },
   {
     capability: "Single landed price (no hidden freight costs)",
-    values: ["yes", "no", "no", "no"],
+    values: ["yes", "no", "no", "no", "no"],
   },
 ];
 
-// ✓ / Varies / ✕ marker used in the table
+// Legend for the ✓ / ~ / - marks used in the table
+const compareLegend = [
+  { mark: "yes", label: "Fully Handled" },
+  { mark: "varies", label: "Varies" },
+  { mark: "no", label: "On You" },
+];
+
+// ✓ / ~ / - marker used in the table
 function CompareMark({ value, onDark = false }) {
   if (value === "yes") {
     return (
@@ -589,21 +597,22 @@ function CompareMark({ value, onDark = false }) {
         }`}
       >
         <span aria-hidden="true">✓</span>
-        <span className="sr-only">Yes</span>
+        <span className="sr-only">Fully Handled</span>
       </span>
     );
   }
   if (value === "varies") {
     return (
-      <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#FAF7F2] px-3 py-1 font-['Inter'] text-xs font-semibold text-[#1F2937]/60">
-        Varies
+      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FAF7F2] text-sm font-bold text-[#1F2937]/60">
+        <span aria-hidden="true">~</span>
+        <span className="sr-only">Varies</span>
       </span>
     );
   }
   return (
     <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#DC2626]/10 text-sm font-bold text-[#DC2626]">
-      <span aria-hidden="true">✕</span>
-      <span className="sr-only">No</span>
+      <span aria-hidden="true">-</span>
+      <span className="sr-only">On You</span>
     </span>
   );
 }
@@ -1159,6 +1168,18 @@ const Home = () => {
             </h2>
           </motion.div>
 
+          {/* Legend */}
+          <div className="mb-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+            {compareLegend.map(({ mark, label }) => (
+              <div key={mark} className="flex items-center gap-2.5">
+                <CompareMark value={mark} />
+                <span className="font-['Inter'] text-sm font-semibold text-[#1F2937]/70">
+                  {label}
+                </span>
+              </div>
+            ))}
+          </div>
+
           {/* Comparison table */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -1167,7 +1188,7 @@ const Home = () => {
             transition={{ duration: 0.6 }}
             className="overflow-x-auto rounded-[28px] bg-white shadow-[0_30px_80px_rgba(15,23,42,0.1)]"
           >
-            <table className="w-full min-w-[880px] border-collapse text-left">
+            <table className="w-full min-w-[1040px] border-collapse text-left">
               <caption className="sr-only">
                 How Druto India compares with other ways to source from India
               </caption>

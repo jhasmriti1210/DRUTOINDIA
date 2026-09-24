@@ -187,6 +187,129 @@ const createEmailHtml = (news, subscriber) => {
   `;
 };
 
+const createFounderContactHtml = ({
+    natureOfEnquiry,
+    fullName,
+    email,
+    phone,
+    message,
+}) => {
+    return `
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>New enquiry from ${escapeHtml(fullName)}</title>
+      </head>
+
+      <body
+        style="
+          margin: 0;
+          padding: 0;
+          background: #f5f0e6;
+          font-family: Arial, Helvetica, sans-serif;
+          color: #1f2937;
+        "
+      >
+        <div style="padding: 32px 14px;">
+          <div
+            style="
+              max-width: 640px;
+              margin: 0 auto;
+              background: #ffffff;
+              border-radius: 24px;
+              overflow: hidden;
+              border: 1px solid #e7dfd2;
+            "
+          >
+            <div style="background: #0f172a; padding: 24px 32px;">
+              <h2 style="color: #ffffff; margin: 0; font-size: 22px;">
+                New message via "Contact Abhishek"
+              </h2>
+              ${natureOfEnquiry
+            ? `<p style="color: #99f6e4; margin: 8px 0 0; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;">${escapeHtml(
+                natureOfEnquiry,
+            )}</p>`
+            : ""
+        }
+            </div>
+
+            <div style="padding: 32px;">
+              <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+                <tr>
+                  <td style="padding: 6px 0; color: #6b7280; font-size: 14px; width: 120px;">Name</td>
+                  <td style="padding: 6px 0; color: #1f2937; font-size: 14px; font-weight: 700;">${escapeHtml(
+            fullName,
+        )}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #6b7280; font-size: 14px;">Email</td>
+                  <td style="padding: 6px 0; color: #1f2937; font-size: 14px;">
+                    <a href="mailto:${escapeHtml(email)}" style="color: #0f766e;">${escapeHtml(
+            email,
+        )}</a>
+                  </td>
+                </tr>
+                ${phone
+            ? `<tr>
+                  <td style="padding: 6px 0; color: #6b7280; font-size: 14px;">Phone</td>
+                  <td style="padding: 6px 0; color: #1f2937; font-size: 14px;">${escapeHtml(
+                phone,
+            )}</td>
+                </tr>`
+            : ""
+        }
+              </table>
+
+              <p style="color: #6b7280; font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 1px;">
+                Message
+              </p>
+              <p style="color: #1f2937; font-size: 16px; line-height: 1.8; white-space: pre-wrap; margin: 0;">${escapeHtml(
+            message,
+        )}</p>
+            </div>
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+};
+
+export const sendFounderContactEmail = async ({
+    natureOfEnquiry,
+    fullName,
+    email,
+    phone,
+    message,
+}) => {
+    if (!process.env.RESEND_API_KEY) {
+        throw new Error("RESEND_API_KEY is missing");
+    }
+
+    const { error } = await resend.emails.send({
+        from:
+            process.env.EMAIL_FROM ||
+            "DRUTO INDIA <onboarding@resend.dev>",
+        to: "abhishek@drutoindia.com",
+        replyTo: email,
+        subject: `New enquiry from ${fullName}${
+            natureOfEnquiry ? ` — ${natureOfEnquiry}` : ""
+        }`,
+        html: createFounderContactHtml({
+            natureOfEnquiry,
+            fullName,
+            email,
+            phone,
+            message,
+        }),
+    });
+
+    if (error) {
+        throw new Error(error.message);
+    }
+};
+
 export const sendNewsToSubscribers = async (news) => {
     if (!process.env.RESEND_API_KEY) {
         console.error("RESEND_API_KEY is missing");

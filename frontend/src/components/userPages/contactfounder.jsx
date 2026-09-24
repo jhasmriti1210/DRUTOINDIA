@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
+import axios from "axios";
 import {
   FaLinkedin,
   FaArrowRight,
@@ -9,11 +10,10 @@ import {
   FaPhoneAlt,
 } from "react-icons/fa";
 
-// Reuse the same Apps Script endpoint your other forms post to, so every
-// enquiry lands in one Sheet. Tag this one "founder-contact" so it's easy
-// to filter/route to Abhishek on the Sheet/Apps Script side.
-const SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxWpHT82xpx-RI0L0J5h0nApu224enYVJ7ijZXmPbJ_UNiY40zgcotAiLqyJib76lgi/exec";
+const BACKEND_URL =
+  import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+
+const FOUNDER_CONTACT_API = `${BACKEND_URL}/api/founder-contact`;
 
 // If you want the fuller list, swap this for the countryCodes array you
 // already have in Contact.jsx.
@@ -94,9 +94,6 @@ const ContactAbhishek = () => {
       toastId = toast.loading("Sending your message...");
 
       const payload = {
-        formType: "founder-contact",
-        formTitle: "Contact Abhishek",
-        timestamp: new Date().toISOString(),
         natureOfEnquiry: formData.enquiry,
         fullName: formData.fullName,
         email: formData.email,
@@ -106,12 +103,7 @@ const ContactAbhishek = () => {
         message: formData.message,
       };
 
-      await fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload),
-      });
+      await axios.post(FOUNDER_CONTACT_API, payload);
 
       toast.update(toastId, {
         render: "Message sent — Abhishek will get back to you.",

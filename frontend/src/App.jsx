@@ -4,7 +4,7 @@ import Footer from "./components/app-layout/footer";
 import Home from "./components/userPages/home";
 import About from "./components/userPages/about";
 import ContactAbhishek from "./components/userPages/contactfounder";
-import FloatingWhatsApp from "./components/userPages/home/FloatingWhatsApp";
+import Aiconsole from "./components/userPages/atlas_ai_console";
 import PrivacyPolicy from "./components/userPages/privacyPolicy";
 import MSMEBuyers from "./components/userPages/msme_buyer";
 import OverseasBuyers from "./components/userPages/overseas_buyer";
@@ -47,6 +47,7 @@ function App() {
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/blog" element={<Blog />} />
+        <Route path="/aiconsole" element={<Aiconsole />} />
         <Route
           path="/products/Textiles-handloom-Apparel"
           element={<TextileProducts />}

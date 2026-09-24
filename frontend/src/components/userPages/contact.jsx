@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaArrowRight,
@@ -339,7 +340,11 @@ const supportPoints = [
 ];
 
 const Contact = () => {
-  const [activeTab, setActiveTab] = useState("msme");
+  const [searchParams] = useSearchParams();
+  const tabParam = searchParams.get("tab");
+  const [activeTab, setActiveTab] = useState(
+    tabs.some((tab) => tab.id === tabParam) ? tabParam : "msme",
+  );
   const [formData, setFormData] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isBotChecked, setIsBotChecked] = useState(false);

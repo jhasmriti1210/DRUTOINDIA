@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
-import { FaLinkedin, FaArrowRight, FaCheckCircle } from "react-icons/fa";
+import {
+  FaLinkedin,
+  FaArrowRight,
+  FaCheckCircle,
+  FaEnvelope,
+  FaPhoneAlt,
+} from "react-icons/fa";
 
 // Reuse the same Apps Script endpoint your other forms post to, so every
 // enquiry lands in one Sheet. Tag this one "founder-contact" so it's easy
@@ -182,6 +188,24 @@ const ContactAbhishek = () => {
                   <FaLinkedin className="text-[#0F766E] text-base" />
                   Connect on LinkedIn
                 </a>
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3">
+                  <a
+                    href="mailto:abhishek@drutoindia.com"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] hover:text-[#0F766E] transition-colors"
+                  >
+                    <FaEnvelope className="text-[#0F766E] text-base" />
+                    abhishek@drutoindia.com
+                  </a>
+
+                  <a
+                    href="tel:+919220475166"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] hover:text-[#0F766E] transition-colors"
+                  >
+                    <FaPhoneAlt className="text-[#0F766E] text-base" />
+                    +91 9220475166
+                  </a>
+                </div>
               </motion.div>
 
               <motion.p

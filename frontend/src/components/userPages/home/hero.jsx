@@ -620,6 +620,7 @@ const rowFade = {
 const Home = () => {
   const [activeHero, setActiveHero] = useState(0);
   const [activeSourcing, setActiveSourcing] = useState("direct");
+  const [activeStep, setActiveStep] = useState(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -941,7 +942,10 @@ const Home = () => {
                 key={step.number}
                 variants={fadeUp}
                 whileHover={{ y: -8 }}
-                className="group relative flex flex-col items-center text-center"
+                onClick={() =>
+                  setActiveStep((prev) => (prev === i ? null : i))
+                }
+                className="group relative flex flex-col items-center text-center cursor-pointer"
               >
                 {/* 3D Icon */}
                 <div className="relative z-10 w-48 h-42 flex items-center justify-center mb-3">
@@ -963,8 +967,12 @@ const Home = () => {
                   {step.title}
                 </h3>
 
-                {/* Hover reveal line */}
-                <div className="overflow-hidden max-h-0 group-hover:max-h-24 transition-all duration-300 ease-out">
+                {/* Reveal line: hover on desktop, tap on mobile */}
+                <div
+                  className={`overflow-hidden transition-all duration-300 ease-out group-hover:max-h-40 ${
+                    activeStep === i ? "max-h-40" : "max-h-0"
+                  }`}
+                >
                   <p className="font-['Inter'] text-xs text-white/80 mt-3 leading-relaxed max-w-[180px] mx-auto">
                     {step.hint}
                   </p>

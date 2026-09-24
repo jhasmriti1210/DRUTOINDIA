@@ -4,28 +4,10 @@ import {
   FaInstagram,
   FaLinkedinIn,
   FaMapMarkerAlt,
-  FaPhoneAlt,
   FaEnvelope,
-  FaWhatsapp,
   FaArrowRight,
-  FaFacebookF,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-
-const contactInfo = [
-  {
-    icon: <FaPhoneAlt />,
-    text: "+91 9220475166",
-    link: "tel:+919220475166",
-    clickable: true,
-  },
-  {
-    icon: <FaEnvelope />,
-    text: "info@drutoindia.com",
-    link: "mailto:info@drutoindia.com",
-    clickable: true,
-  },
-];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 45 },
@@ -42,9 +24,9 @@ const stagger = {
 };
 
 const quickLinks = [
-  { name: "Enterprise Sourcing Enquiry", path: "/" },
-  { name: "Custom OEM Manufacturing", path: "/about" },
-  { name: "The Atlas AI Console", path: "/blog" },
+  { name: "Enterprise Sourcing Enquiry", path: "/contact?tab=buyer" },
+  { name: "Custom OEM Manufacturing", path: "/contact?tab=buyer" },
+  { name: "The Atlas AI Console", path: "/aiconsole" },
 ];
 
 const serviceLinks = [
@@ -74,11 +56,6 @@ const productLinks = [
 
 const socialLinks = [
   {
-    icon: <FaFacebookF />,
-    path: "https://www.facebook.com/share/195f5VEshx/",
-    className: "bg-[#1877F2] text-white hover:opacity-90",
-  },
-  {
     icon: <FaInstagram />,
     path: "https://www.instagram.com/drutoindia",
     className:
@@ -106,16 +83,16 @@ const currentYear = new Date().getFullYear();
 const Footer = () => {
   return (
     <footer className="relative bg-[#0F172A] text-white font-['Inter'] overflow-hidden">
-      <div className="absolute -top-20 left-0 w-96 h-96 bg-[#0F766E]/20 rounded-full blur-[150px]" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#FAF7F2]/5 rounded-full blur-[150px]" />
+      <div className="absolute -top-20 left-0 w-72 h-72 bg-[#0F766E]/20 rounded-full blur-[120px]" />
+      <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#FAF7F2]/5 rounded-full blur-[120px]" />
 
-      <div className="max-w-7xl mx-auto px-6 py-20 relative">
+      <div className="max-w-7xl mx-auto px-6 py-10 relative">
         <motion.div
           variants={stagger}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
-          className="grid md:grid-cols-2 lg:grid-cols-5 gap-12"
+          className="grid md:grid-cols-2 lg:grid-cols-5 gap-8"
         >
           <motion.div variants={fadeUp} className="lg:col-span-1">
             <Link to="/" className="inline-block">
@@ -123,45 +100,45 @@ const Footer = () => {
                 whileHover={{ scale: 1.04 }}
                 src="/logobg.png"
                 alt="DRUTO INDIA Logo"
-                className="h-16 w-auto object-contain mb-6 bg-[#FAF7F2] rounded-xl p-2"
+                className="h-12 w-auto object-contain mb-4 bg-[#FAF7F2] rounded-lg p-1.5"
               />
             </Link>
 
-            <p className="font-['Playfair_Display'] text-white/70 leading-7 mb-6">
+            <p className="font-['Playfair_Display'] text-sm text-white/70 leading-6 mb-4">
               DRUTO is bridging Indian manufacturing with global enterprise
               procurement through secure, AI led tech enable execution.
             </p>
 
-            <div className="flex gap-1">
+            <div className="flex gap-2">
               {socialLinks.map((item, index) => (
                 <motion.a
                   key={index}
                   href={item.path}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ y: -5, scale: 1.08 }}
+                  whileHover={{ y: -3, scale: 1.08 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`w-11 h-11 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 ${item.className}`}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-300 ${item.className}`}
                 >
-                  <span className="text-xl">{item.icon}</span>
+                  <span className="text-sm">{item.icon}</span>
                 </motion.a>
               ))}
             </div>
           </motion.div>
 
           <motion.div variants={fadeUp}>
-            <h3 className="font-['Playfair_Display'] text-2xl font-black mb-6">
+            <h3 className="font-['Playfair_Display'] text-lg font-black mb-4">
               Buyer
             </h3>
 
-            <ul className="space-y-4 text-white/70">
+            <ul className="space-y-2 text-sm text-white/70">
               {quickLinks.map((item) => (
-                <motion.li key={item.name} whileHover={{ x: 6 }}>
+                <motion.li key={item.name} whileHover={{ x: 4 }}>
                   <Link
                     to={item.path}
                     className="hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
                   >
-                    <FaArrowRight className="text-xs text-[#0F766E]" />
+                    <FaArrowRight className="text-[10px] text-[#0F766E]" />
                     {item.name}
                   </Link>
                 </motion.li>
@@ -170,18 +147,18 @@ const Footer = () => {
           </motion.div>
 
           <motion.div variants={fadeUp}>
-            <h3 className="font-['Playfair_Display'] text-2xl font-black mb-6">
+            <h3 className="font-['Playfair_Display'] text-lg font-black mb-4">
               Seller
             </h3>
 
-            <ul className="space-y-4 text-white/70">
+            <ul className="space-y-2 text-sm text-white/70">
               {serviceLinks.map((item) => (
-                <motion.li key={item.name} whileHover={{ x: 6 }}>
+                <motion.li key={item.name} whileHover={{ x: 4 }}>
                   <Link
                     to={item.path}
                     className="hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
                   >
-                    <FaArrowRight className="text-xs text-[#0F766E]" />
+                    <FaArrowRight className="text-[10px] text-[#0F766E]" />
                     {item.name}
                   </Link>
                 </motion.li>
@@ -190,18 +167,18 @@ const Footer = () => {
           </motion.div>
 
           <motion.div variants={fadeUp}>
-            <h3 className="font-['Playfair_Display'] text-2xl font-black mb-6">
+            <h3 className="font-['Playfair_Display'] text-lg font-black mb-4">
               Products
             </h3>
 
-            <ul className="space-y-4 text-white/70">
+            <ul className="space-y-2 text-sm text-white/70">
               {productLinks.map((item) => (
-                <motion.li key={item.name} whileHover={{ x: 6 }}>
+                <motion.li key={item.name} whileHover={{ x: 4 }}>
                   <Link
                     to={item.path}
                     className="hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
                   >
-                    <FaArrowRight className="text-xs text-[#0F766E]" />
+                    <FaArrowRight className="text-[10px] text-[#0F766E]" />
                     {item.name}
                   </Link>
                 </motion.li>
@@ -209,83 +186,64 @@ const Footer = () => {
             </ul>
           </motion.div>
 
-          {/* Contact Us Column */}
+          {/* Company Column */}
           <motion.div variants={fadeUp}>
-            <h3 className="font-['Playfair_Display'] text-2xl font-black mb-6">
-              Contact Us
+            <h3 className="font-['Playfair_Display'] text-lg font-black mb-4">
+              Company
             </h3>
 
-            {/* Company */}
-            <div className="mb-6">
-              <p className="text-white/40 text-xs uppercase tracking-[2px] mb-3">
-                Company
-              </p>
-              <div className="flex gap-3">
-                <span className="text-[#5EEAD4] mt-1 shrink-0">
+            {/* Address */}
+            <div className="mb-4">
+              <div className="flex gap-2">
+                <span className="text-[#5EEAD4] mt-1 shrink-0 text-sm">
                   <FaMapMarkerAlt />
                 </span>
-                <p className="text-white/70 leading-relaxed">
+                <p className="text-sm text-white/70 leading-relaxed">
                   Innov8 Okhla 211, Okhla Industrial Estate Phase 3, New Delhi -
                   110020
                 </p>
               </div>
             </div>
 
-            {/* Careers */}
-            <div className="mb-6">
-              <p className="text-white/40 text-xs uppercase tracking-[2px] mb-3">
-                Careers
-              </p>
-              <div className="space-y-4">
-                {contactInfo.map((item, index) => (
-                  <motion.a
-                    key={index}
-                    href={item.link}
-                    target={item.link.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    whileHover={{ x: 6 }}
-                    className="flex gap-3 group cursor-pointer"
-                  >
-                    <span className="text-[#5EEAD4] mt-1 shrink-0 group-hover:scale-110 transition">
-                      {item.icon}
-                    </span>
-                    <p className="text-white/70 group-hover:text-white transition">
-                      {item.text}
-                    </p>
-                  </motion.a>
-                ))}
-              </div>
+            {/* Careers — heading link */}
+            <div className="mb-3">
+              <motion.div whileHover={{ x: 4 }}>
+                <Link
+                  to="/contact?tab=buyer"
+                  className="font-['Playfair_Display'] text-base font-bold text-white hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
+                >
+                  Careers
+                  <FaArrowRight className="text-[10px] text-[#0F766E]" />
+                </Link>
+              </motion.div>
             </div>
 
-            {/* Contact Person — Abhishek */}
-            <div className="pt-4 border-t border-white/10">
-              <p className="text-white/40 text-xs uppercase tracking-[2px] mb-2">
-                Contact Abhishek
-              </p>
-
-              <motion.a
-                href="tel:+919220475166"
-                whileHover={{ x: 6 }}
-                className="text-white/70 hover:text-[#5EEAD4] transition inline-flex items-center gap-2 mt-1"
-              >
-                <FaPhoneAlt className="text-xs text-[#0F766E]" />
-                +91 9220475166
-              </motion.a>
+            {/* Contact Abhishek — heading link */}
+            <div>
+              <motion.div whileHover={{ x: 4 }}>
+                <Link
+                  to="/contact-abhishek"
+                  className="font-['Playfair_Display'] text-base font-bold text-white hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
+                >
+                  Contact Abhishek
+                  <FaArrowRight className="text-[10px] text-[#0F766E]" />
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         </motion.div>
       </div>
 
       <div className="border-t border-white/10 relative">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-white/50 text-sm">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-2">
+          <p className="text-white/50 text-xs">
             Copyright © {currentYear} DRUTO. All rights reserved.
           </p>
-          <p className="text-white/50 text-sm">
+          <p className="text-white/50 text-xs">
             DRUTO is brand of DRUTO INDIA PVT LTD. CIN: U62020DL2026PTC465572
           </p>
 
-          <div className="flex gap-6 mt-4 md:mt-0 text-white/50 text-sm">
+          <div className="flex gap-4 text-white/50 text-xs">
             <motion.div whileHover={{ y: -2 }}>
               <Link
                 to="/terms-and-conditions"

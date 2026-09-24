@@ -187,7 +187,7 @@ const Navbar = () => {
                   onClick={() => setDesktopProductsOpen(!desktopProductsOpen)}
                   className="relative text-[15px] font-semibold tracking-wide text-[#1F2937] hover:text-[#0F766E] transition"
                 >
-                  Products
+                  Industries
                   <span className="absolute left-0 -bottom-2 h-[2px] w-0 bg-[#0F766E] transition-all duration-300 hover:w-full" />
                 </button>
 

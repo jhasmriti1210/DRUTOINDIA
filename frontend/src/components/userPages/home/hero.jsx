@@ -546,11 +546,11 @@ const comparisonColumns = [
 const comparisonRows = [
   {
     capability: "Dedicated single point of contact",
-    values: ["yes", "varies", "no", "no", "no"],
+    values: ["yes", "varies", "no", "yes", "no"],
   },
   {
     capability: "Pre-vetted Tier-1 factory network",
-    values: ["yes", "varies", "no", "varies", "no"],
+    values: ["yes", "varies", "no", "yes", "no"],
   },
   {
     capability: "Boots-on-the-ground quality control",
@@ -558,11 +558,11 @@ const comparisonRows = [
   },
   {
     capability: "Real-time tracking via AI Console (Atlas)",
-    values: ["yes", "no", "no", "no", "no"],
+    values: ["yes", "no", "no", "yes", "no"],
   },
   {
     capability: "Strict IP Protection & NDAs enforced",
-    values: ["yes", "no", "no", "no", "no"],
+    values: ["yes", "no", "no", "yes", "no"],
   },
   {
     capability: "Export customs (CHA) & compliance handled",
@@ -951,9 +951,7 @@ const Home = () => {
                 key={step.number}
                 variants={fadeUp}
                 whileHover={{ y: -8 }}
-                onClick={() =>
-                  setActiveStep((prev) => (prev === i ? null : i))
-                }
+                onClick={() => setActiveStep((prev) => (prev === i ? null : i))}
                 className="group relative flex flex-col items-center text-center cursor-pointer"
               >
                 {/* 3D Icon */}

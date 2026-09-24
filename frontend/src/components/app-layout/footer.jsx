@@ -95,12 +95,16 @@ const Footer = () => {
           className="grid md:grid-cols-2 lg:grid-cols-5 gap-8"
         >
           <motion.div variants={fadeUp} className="lg:col-span-1">
-            <Link to="/" className="inline-block">
+            <Link
+              to="/"
+              className="inline-block"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            >
               <motion.img
                 whileHover={{ scale: 1.04 }}
-                src="/logobg.png"
+                src="/drutotext.jpeg"
                 alt="DRUTO INDIA Logo"
-                className="h-12 w-auto object-contain mb-4 bg-[#FAF7F2] rounded-lg p-1.5"
+                className="h-10 w-auto object-contain mb-4 bg-[#FAF7F2] rounded-lg p-1.5"
               />
             </Link>
 
@@ -168,7 +172,7 @@ const Footer = () => {
 
           <motion.div variants={fadeUp}>
             <h3 className="font-['Playfair_Display'] text-lg font-black mb-4">
-              Products
+              Industries
             </h3>
 
             <ul className="space-y-2 text-sm text-white/70">

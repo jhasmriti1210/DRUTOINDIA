@@ -288,14 +288,10 @@ export const sendFounderContactEmail = async ({
     }
 
     const { error } = await resend.emails.send({
-        from:
-            process.env.EMAIL_FROM ||
-            "DRUTO INDIA <onboarding@resend.dev>",
+        from: "DRUTO INDIA <info@drutoindia.com>",
         to: "abhishek@drutoindia.com",
         replyTo: email,
-        subject: `New enquiry from ${fullName}${
-            natureOfEnquiry ? ` — ${natureOfEnquiry}` : ""
-        }`,
+        subject: "Founder enquiry",
         html: createFounderContactHtml({
             natureOfEnquiry,
             fullName,

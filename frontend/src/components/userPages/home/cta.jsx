@@ -153,7 +153,7 @@ const CTA = () => {
               to="/contact"
               className="font-['Inter'] group bg-[#0F766E] hover:bg-white hover:text-[#0F172A] text-white px-7 py-3.5 rounded-full font-semibold flex items-center gap-3 transition-all duration-300"
             >
-              Request Quote
+              Request a quote
               <FaArrowRight className="group-hover:translate-x-1 transition" />
             </NavLink>
           </motion.div>

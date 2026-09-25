@@ -317,7 +317,7 @@ const Navbar = () => {
                 onClick={() => setProductsOpen(!productsOpen)}
                 className="w-full flex items-center justify-between font-semibold text-[#1F2937]"
               >
-                Products
+                Industries
                 <FaChevronDown
                   size={12}
                   className={`transition ${productsOpen ? "rotate-180" : ""}`}

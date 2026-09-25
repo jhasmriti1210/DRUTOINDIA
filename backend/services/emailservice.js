@@ -4,30 +4,30 @@ import Subscriber from "../models/subscriber.js";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const escapeHtml = (value = "") => {
-    return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
 };
 
 const categoryLabels = {
-    druto: "DRUTO Updates",
-    industry: "Industry News",
-    rules: "Rules & Regulations",
+  druto: "DRUTO Updates",
+  industry: "Industry News",
+  rules: "Rules & Regulations",
 };
 
 const createEmailHtml = (news, subscriber) => {
-    const frontendUrl =
-        process.env.FRONTEND_URL || "http://localhost:5173";
+  const frontendUrl =
+    process.env.FRONTEND_URL || "http://localhost:5173";
 
-    const articleUrl = `${frontendUrl}/news/details/${news.slug}`;
+  const articleUrl = `${frontendUrl}/news/details/${news.slug}`;
 
-    const unsubscribeUrl = `${frontendUrl}/unsubscribe/${subscriber.unsubscribeToken}`;
+  const unsubscribeUrl = `${frontendUrl}/unsubscribe/${subscriber.unsubscribeToken}`;
 
-    const imageHtml = news.image
-        ? `
+  const imageHtml = news.image
+    ? `
       <img
         src="${escapeHtml(news.image)}"
         alt="${escapeHtml(news.title)}"
@@ -40,9 +40,9 @@ const createEmailHtml = (news, subscriber) => {
         "
       />
     `
-        : "";
+    : "";
 
-    return `
+  return `
     <!DOCTYPE html>
     <html lang="en">
       <head>
@@ -101,8 +101,8 @@ const createEmailHtml = (news, subscriber) => {
                 "
               >
                 ${escapeHtml(
-        categoryLabels[news.category] || "Latest News",
-    )}
+    categoryLabels[news.category] || "Latest News",
+  )}
               </p>
             </div>
 
@@ -188,13 +188,13 @@ const createEmailHtml = (news, subscriber) => {
 };
 
 const createFounderContactHtml = ({
-    natureOfEnquiry,
-    fullName,
-    email,
-    phone,
-    message,
+  natureOfEnquiry,
+  fullName,
+  email,
+  phone,
+  message,
 }) => {
-    return `
+  return `
     <!DOCTYPE html>
     <html lang="en">
       <head>
@@ -228,11 +228,11 @@ const createFounderContactHtml = ({
                 New message via "Contact Abhishek"
               </h2>
               ${natureOfEnquiry
-            ? `<p style="color: #99f6e4; margin: 8px 0 0; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;">${escapeHtml(
-                natureOfEnquiry,
-            )}</p>`
-            : ""
-        }
+      ? `<p style="color: #99f6e4; margin: 8px 0 0; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;">${escapeHtml(
+        natureOfEnquiry,
+      )}</p>`
+      : ""
+    }
             </div>
 
             <div style="padding: 32px;">
@@ -240,34 +240,34 @@ const createFounderContactHtml = ({
                 <tr>
                   <td style="padding: 6px 0; color: #6b7280; font-size: 14px; width: 120px;">Name</td>
                   <td style="padding: 6px 0; color: #1f2937; font-size: 14px; font-weight: 700;">${escapeHtml(
-            fullName,
-        )}</td>
+      fullName,
+    )}</td>
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; color: #6b7280; font-size: 14px;">Email</td>
                   <td style="padding: 6px 0; color: #1f2937; font-size: 14px;">
                     <a href="mailto:${escapeHtml(email)}" style="color: #0f766e;">${escapeHtml(
-            email,
-        )}</a>
+      email,
+    )}</a>
                   </td>
                 </tr>
                 ${phone
-            ? `<tr>
+      ? `<tr>
                   <td style="padding: 6px 0; color: #6b7280; font-size: 14px;">Phone</td>
                   <td style="padding: 6px 0; color: #1f2937; font-size: 14px;">${escapeHtml(
-                phone,
-            )}</td>
+        phone,
+      )}</td>
                 </tr>`
-            : ""
-        }
+      : ""
+    }
               </table>
 
               <p style="color: #6b7280; font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 1px;">
                 Message
               </p>
               <p style="color: #1f2937; font-size: 16px; line-height: 1.8; white-space: pre-wrap; margin: 0;">${escapeHtml(
-            message,
-        )}</p>
+      message,
+    )}</p>
             </div>
           </div>
         </div>
@@ -277,106 +277,106 @@ const createFounderContactHtml = ({
 };
 
 export const sendFounderContactEmail = async ({
-    natureOfEnquiry,
-    fullName,
-    email,
-    phone,
-    message,
+  natureOfEnquiry,
+  fullName,
+  email,
+  phone,
+  message,
 }) => {
-    if (!process.env.RESEND_API_KEY) {
-        throw new Error("RESEND_API_KEY is missing");
-    }
+  if (!process.env.RESEND_API_KEY) {
+    throw new Error("RESEND_API_KEY is missing");
+  }
 
-    const { error } = await resend.emails.send({
-        from: "DRUTO INDIA <info@drutoindia.com>",
-        to: "abhishek@drutoindia.com",
-        replyTo: email,
-        subject: "Founder enquiry",
-        html: createFounderContactHtml({
-            natureOfEnquiry,
-            fullName,
-            email,
-            phone,
-            message,
-        }),
-    });
+  const { error } = await resend.emails.send({
+    from: "DRUTO INDIA <info@drutoindia.com>",
+    to: "abhishek@drutoindia.com",
+    replyTo: email,
+    subject: "Founder enquiry",
+    html: createFounderContactHtml({
+      natureOfEnquiry,
+      fullName,
+      email,
+      phone,
+      message,
+    }),
+  });
 
-    if (error) {
-        throw new Error(error.message);
-    }
+  if (error) {
+    throw new Error(error.message);
+  }
 };
 
 export const sendNewsToSubscribers = async (news) => {
-    if (!process.env.RESEND_API_KEY) {
-        console.error("RESEND_API_KEY is missing");
-        return;
+  if (!process.env.RESEND_API_KEY) {
+    console.error("RESEND_API_KEY is missing");
+    return;
+  }
+
+  const subscribers = await Subscriber.find({
+    isActive: true,
+  }).lean();
+
+  if (subscribers.length === 0) {
+    console.log("No active news subscribers found");
+    return;
+  }
+
+  let successful = 0;
+  let failed = 0;
+
+  for (const subscriber of subscribers) {
+    try {
+      const articleUrl = `${process.env.FRONTEND_URL || "http://localhost:5173"
+        }/news/details/${news.slug}`;
+
+      const unsubscribeUrl = `${process.env.FRONTEND_URL || "http://localhost:5173"
+        }/unsubscribe/${subscriber.unsubscribeToken}`;
+
+      const { error } = await resend.emails.send({
+        from:
+          process.env.EMAIL_FROM ||
+          "DRUTO INDIA <onboarding@resend.dev>",
+
+        to: subscriber.email,
+
+        subject: `${categoryLabels[news.category] || "Latest News"}: ${news.title
+          }`,
+
+        html: createEmailHtml(news, subscriber),
+
+        headers: {
+          "List-Unsubscribe": `<${unsubscribeUrl}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+
+        tags: [
+          {
+            name: "category",
+            value: news.category,
+          },
+        ],
+      });
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      successful += 1;
+
+      console.log(`News email sent to ${subscriber.email}`);
+    } catch (error) {
+      failed += 1;
+
+      console.error(
+        `Unable to send news email to ${subscriber.email}:`,
+        error.message,
+      );
     }
+  }
 
-    const subscribers = await Subscriber.find({
-        isActive: true,
-    }).lean();
-
-    if (subscribers.length === 0) {
-        console.log("No active news subscribers found");
-        return;
-    }
-
-    let successful = 0;
-    let failed = 0;
-
-    for (const subscriber of subscribers) {
-        try {
-            const articleUrl = `${process.env.FRONTEND_URL || "http://localhost:5173"
-                }/news/details/${news.slug}`;
-
-            const unsubscribeUrl = `${process.env.FRONTEND_URL || "http://localhost:5173"
-                }/unsubscribe/${subscriber.unsubscribeToken}`;
-
-            const { error } = await resend.emails.send({
-                from:
-                    process.env.EMAIL_FROM ||
-                    "DRUTO INDIA <onboarding@resend.dev>",
-
-                to: subscriber.email,
-
-                subject: `${categoryLabels[news.category] || "Latest News"}: ${news.title
-                    }`,
-
-                html: createEmailHtml(news, subscriber),
-
-                headers: {
-                    "List-Unsubscribe": `<${unsubscribeUrl}>`,
-                    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-                },
-
-                tags: [
-                    {
-                        name: "category",
-                        value: news.category,
-                    },
-                ],
-            });
-
-            if (error) {
-                throw new Error(error.message);
-            }
-
-            successful += 1;
-
-            console.log(`News email sent to ${subscriber.email}`);
-        } catch (error) {
-            failed += 1;
-
-            console.error(
-                `Unable to send news email to ${subscriber.email}:`,
-                error.message,
-            );
-        }
-    }
-
-    console.log({
-        totalSubscribers: subscribers.length,
-        successful,
-        failed,
-    });
+  console.log({
+    totalSubscribers: subscribers.length,
+    successful,
+    failed,
+  });
 };

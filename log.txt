@@ -970,3 +970,7 @@ System.Threading.Channels.ChannelClosedException: The channel has been closed.
 2026-09-29 20:32:55.654 +05:30 [WRN] No ConfigurationItems have been defined, configuration won't surface any configuration from the client!
 2026-09-29 20:32:55.770 +05:30 [DBG] Finished: Routing Notification initialized in 353ms
 2026-09-29 20:32:55.771 +05:30 [DBG] Finished: Processing notification initialized in 364ms
+2026-09-29 22:18:22.616 +05:30 [VRB] Could not write to output handler, perhaps serialization failed?
+System.Threading.Channels.ChannelClosedException: The channel has been closed.
+   at System.Threading.Channels.AsyncOperation`1.GetResult(Int16 token)
+   at OmniSharp.Extensions.JsonRpc.OutputHandler.ProcessOutputStream(CancellationToken cancellationToken)

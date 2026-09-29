@@ -58,23 +58,18 @@ const socialLinks = [
   {
     icon: <FaInstagram />,
     path: "https://www.instagram.com/drutoindia",
-    className:
-      "bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white",
   },
   {
     icon: <FaLinkedinIn />,
     path: "https://www.linkedin.com/company/drutoindia",
-    className: "bg-gradient-to-br from-[#0A66C2] to-[#004182] text-white",
   },
   {
     icon: <FaXTwitter />,
     path: "https://twitter.com/drutoindia",
-    className: "bg-black text-white hover:opacity-90",
   },
   {
     icon: <FaEnvelope />,
     path: "mailto:info@drutoindia.com",
-    className: "bg-[#0F766E] text-white hover:opacity-90",
   },
 ];
 
@@ -120,9 +115,9 @@ const Footer = () => {
                   href={item.path}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ y: -3, scale: 1.08 }}
+                  whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-300 ${item.className}`}
+                  className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-[#5EEAD4] hover:border-[#5EEAD4]/50 transition-all duration-300"
                 >
                   <span className="text-sm">{item.icon}</span>
                 </motion.a>

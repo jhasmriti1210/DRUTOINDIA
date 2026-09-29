@@ -12,7 +12,6 @@ import {
   FaShip,
   FaGlobeAsia,
   FaShieldAlt,
-  FaIndustry,
 } from "react-icons/fa";
 
 const fadeUp = {
@@ -130,7 +129,7 @@ const OverseasBuyers = () => {
               variants={fadeUp}
               className="uppercase tracking-[5px] text-[#5EEAD4] font-bold mb-5"
             >
-              For Overseas Buyers
+              For Global Enterprises
             </motion.p>
 
             <motion.h1

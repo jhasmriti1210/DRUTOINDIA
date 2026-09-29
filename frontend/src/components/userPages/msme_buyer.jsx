@@ -92,7 +92,7 @@ const IndianMSME = () => {
               variants={fadeUp}
               className="uppercase tracking-[5px] text-[#5EEAD4] font-bold mb-5"
             >
-              For Indian MSMEs
+              For Indian Manufacturer
             </motion.p>
 
             <motion.h1

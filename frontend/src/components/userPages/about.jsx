@@ -45,9 +45,9 @@ const About = () => {
       {/* =========================================================
           FOUNDER STORY
       ========================================================== */}
-      <section className="pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 bg-[#F5F0E6]">
+      <section className="pt-24 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 lg:pb-20 bg-[#F5F0E6]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-14 sm:gap-16 lg:gap-12 xl:gap-20 items-center">
             {/* =====================================================
                 FOUNDER IMAGE
             ====================================================== */}
@@ -59,7 +59,7 @@ const About = () => {
               viewport={{ once: true }}
               className="relative flex justify-center pb-12 lg:pb-0"
             >
-              <div className="relative w-full max-w-[340px] sm:max-w-[420px]">
+              <div className="relative w-full max-w-[300px] min-[400px]:max-w-[340px] sm:max-w-[420px] lg:max-w-[440px] xl:max-w-[480px]">
                 <motion.img
                   src="/founder.png"
                   alt="Founder"
@@ -94,11 +94,11 @@ const About = () => {
                     shadow-xl
                     border
                     border-[#E7DFD2]
-                    px-5
+                    px-4
                     py-4
                     sm:px-6
                     sm:py-5
-                    w-[90%]
+                    w-[92%] sm:w-[90%]
                     lg:w-[85%]
                   "
                 >
@@ -166,13 +166,13 @@ const About = () => {
                 className="
                   relative
                   font-['Playfair_Display']
-                  text-xl
+                  text-lg min-[400px]:text-xl
                   sm:text-2xl
-                  leading-8
+                  leading-7 min-[400px]:leading-8
                   sm:leading-9
                   text-[#0F172A]
                   italic
-                  pl-6
+                  pl-4 min-[400px]:pl-6
                   sm:pl-7
                   border-l-2
                   border-[#0F766E]/50
@@ -219,7 +219,7 @@ const About = () => {
                     border
                     border-[#E7DFD2]
                     shadow-[0_18px_50px_rgba(15,23,42,0.08)]
-                    px-7
+                    px-5 min-[400px]:px-7
                     py-6
                     sm:px-8
                     sm:py-7
@@ -297,13 +297,13 @@ const About = () => {
           <section
             key={item.src}
             className="
-              min-h-screen
+              lg:min-h-screen
               w-full
               flex
               items-center
               justify-center
               bg-[#F5F0E6]
-              py-8
+              py-4
               sm:py-10
               lg:py-12
             "
@@ -356,7 +356,7 @@ const About = () => {
                     w-full
                     max-w-full
                     h-auto
-                    max-h-[78vh]
+                    lg:max-h-[78vh]
                     mx-auto
                     object-contain
                   "

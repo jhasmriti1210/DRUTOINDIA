@@ -974,3 +974,22 @@ System.Threading.Channels.ChannelClosedException: The channel has been closed.
 System.Threading.Channels.ChannelClosedException: The channel has been closed.
    at System.Threading.Channels.AsyncOperation`1.GetResult(Int16 token)
    at OmniSharp.Extensions.JsonRpc.OutputHandler.ProcessOutputStream(CancellationToken cancellationToken)
+2026-10-03 23:34:36.792 +05:30 [INF] This only goes file...
+2026-10-03 23:34:37.406 +05:30 [INF] Foo
+2026-10-03 23:34:37.478 +05:30 [DBG] Finding descriptors for initialize
+2026-10-03 23:34:37.664 +05:30 [DBG] Queueing "Serial":initialize:0 request for processing
+2026-10-03 23:34:37.691 +05:30 [DBG] Starting: Processing request initialize 0
+2026-10-03 23:34:37.692 +05:30 [DBG] Starting: Routing Request (0) initialize
+2026-10-03 23:34:37.698 +05:30 [VRB] Converting params for Request (0) initialize to OmniSharp.Extensions.LanguageServer.Protocol.Models.InternalInitializeParams
+2026-10-03 23:34:37.699 +05:30 [VRB] Converting params for Notification initialize to OmniSharp.Extensions.LanguageServer.Protocol.Models.InternalInitializeParams
+2026-10-03 23:34:38.689 +05:30 [VRB] Response value was OmniSharp.Extensions.LanguageServer.Protocol.Models.InitializeResult
+2026-10-03 23:34:38.711 +05:30 [DBG] Finished: Routing Request (0) initialize in 1018ms
+2026-10-03 23:34:38.715 +05:30 [DBG] Finished: Processing request initialize 0 in 1022ms
+2026-10-03 23:35:04.243 +05:30 [DBG] Finding descriptors for initialized
+2026-10-03 23:35:04.246 +05:30 [DBG] Queueing "Serial":initialized request for processing
+2026-10-03 23:35:04.253 +05:30 [DBG] Starting: Processing notification initialized
+2026-10-03 23:35:04.254 +05:30 [DBG] Starting: Routing Notification initialized
+2026-10-03 23:35:04.254 +05:30 [VRB] Converting params for Notification initialized to OmniSharp.Extensions.LanguageServer.Protocol.Models.InitializedParams
+2026-10-03 23:35:04.294 +05:30 [WRN] No ConfigurationItems have been defined, configuration won't surface any configuration from the client!
+2026-10-03 23:35:04.339 +05:30 [DBG] Finished: Routing Notification initialized in 84ms
+2026-10-03 23:35:04.340 +05:30 [DBG] Finished: Processing notification initialized in 86ms

@@ -14,21 +14,27 @@ const fadeLeft = {
 const staggerContainer = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.14 },
+    transition: {
+      staggerChildren: 0.14,
+    },
   },
 };
 
 const storyImages = [
   {
-    src: "/realisation.png",
+    src: "/about1.jpeg",
     alt: "Our Realisation",
   },
   {
-    src: "/trustdeplicit.png",
+    src: "/about2.png",
     alt: "Trust Deficit",
   },
   {
-    src: "/techsolution.png",
+    src: "/about4.png",
+    alt: "Tech Enabled Solution",
+  },
+  {
+    src: "/about5.png",
     alt: "Tech Enabled Solution",
   },
 ];
@@ -36,10 +42,15 @@ const storyImages = [
 const About = () => {
   return (
     <main className="bg-[#F5F0E6] text-[#1F2937] font-['Inter'] overflow-hidden">
-      {/* FOUNDER STORY */}
+      {/* =========================================================
+          FOUNDER STORY
+      ========================================================== */}
       <section className="pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-16 lg:pb-20 bg-[#F5F0E6]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
+            {/* =====================================================
+                FOUNDER IMAGE
+            ====================================================== */}
             <motion.div
               variants={fadeLeft}
               initial="hidden"
@@ -54,15 +65,42 @@ const About = () => {
                   alt="Founder"
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.4 }}
-                  className="w-full h-auto rounded-[26px] sm:rounded-[30px] shadow-2xl object-contain"
+                  className="
+                    block
+                    w-full
+                    h-auto
+                    rounded-[26px]
+                    sm:rounded-[30px]
+                    shadow-2xl
+                    object-contain
+                  "
                 />
 
+                {/* PURPOSE CARD */}
                 <motion.div
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
-                  className="absolute -bottom-7 left-1/2 -translate-x-1/2 lg:left-6 lg:translate-x-0 bg-white rounded-2xl shadow-xl border border-[#E7DFD2] px-5 py-4 sm:px-6 sm:py-5 w-[90%] lg:w-[85%]"
+                  className="
+                    absolute
+                    -bottom-7
+                    left-1/2
+                    -translate-x-1/2
+                    lg:left-6
+                    lg:translate-x-0
+                    bg-white
+                    rounded-2xl
+                    shadow-xl
+                    border
+                    border-[#E7DFD2]
+                    px-5
+                    py-4
+                    sm:px-6
+                    sm:py-5
+                    w-[90%]
+                    lg:w-[85%]
+                  "
                 >
                   <p className="uppercase tracking-[3px] text-[#0F766E] text-[11px] sm:text-xs font-bold">
                     Our Purpose
@@ -75,6 +113,9 @@ const About = () => {
               </div>
             </motion.div>
 
+            {/* =====================================================
+                FOUNDER CONTENT
+            ====================================================== */}
             <motion.div
               variants={staggerContainer}
               initial="hidden"
@@ -82,24 +123,36 @@ const About = () => {
               viewport={{ once: true, amount: 0.25 }}
               className="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left"
             >
-              {/* Eyebrow + name block, tied together with a rule instead of a loud label */}
+              {/* EYEBROW */}
               <motion.div
                 variants={fadeUp}
                 className="flex items-center gap-4 justify-center lg:justify-start mb-6"
               >
                 <span className="h-px w-10 bg-[#0F766E]/40 hidden lg:block" />
+
                 <p className="text-[#0F766E] font-semibold text-sm sm:text-base tracking-wide">
                   A message from our founder
                 </p>
               </motion.div>
 
+              {/* NAME */}
               <motion.h2
                 variants={fadeUp}
-                className="font-['Playfair_Display'] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-[#0F172A] leading-[1.05]"
+                className="
+                  font-['Playfair_Display']
+                  text-3xl
+                  sm:text-4xl
+                  lg:text-5xl
+                  xl:text-6xl
+                  font-black
+                  text-[#0F172A]
+                  leading-[1.05]
+                "
               >
                 Abhishek Anand
               </motion.h2>
 
+              {/* ROLE */}
               <motion.p
                 variants={fadeUp}
                 className="text-[#0F766E] font-medium text-sm sm:text-base mt-2 mb-8"
@@ -107,19 +160,42 @@ const About = () => {
                 Founder & Managing Director, Druto India
               </motion.p>
 
-              {/* Pull-quote treatment for the opening line — it reads as his own words */}
+              {/* QUOTE */}
               <motion.p
                 variants={fadeUp}
-                className="relative font-['Playfair_Display'] text-xl sm:text-2xl leading-8 sm:leading-9 text-[#0F172A] italic pl-6 sm:pl-7 border-l-2 border-[#0F766E]/50 mb-7 text-left"
+                className="
+                  relative
+                  font-['Playfair_Display']
+                  text-xl
+                  sm:text-2xl
+                  leading-8
+                  sm:leading-9
+                  text-[#0F172A]
+                  italic
+                  pl-6
+                  sm:pl-7
+                  border-l-2
+                  border-[#0F766E]/50
+                  mb-7
+                  text-left
+                "
               >
                 Global buyers deserve more than just a list of suppliers. They
                 deserve a reliable execution partner backed by real-time
                 technology.
               </motion.p>
 
+              {/* DESCRIPTION */}
               <motion.p
                 variants={fadeUp}
-                className="text-base sm:text-lg leading-7 sm:leading-8 text-[#4B5563] mb-9"
+                className="
+                  text-base
+                  sm:text-lg
+                  leading-7
+                  sm:leading-8
+                  text-[#4B5563]
+                  mb-9
+                "
               >
                 We designed the Druto system to eliminate the trust gap in
                 international trade. Whether you are executing a standard
@@ -131,13 +207,29 @@ const About = () => {
                 port.
               </motion.p>
 
-              {/* Contact card — links to the dedicated "Contact Abhishek" page
-                  (ContactAbhishek.jsx) instead of firing mailto: directly.
-                  Swap Link/to for your router if you're not on react-router-dom. */}
+              {/* CONTACT CARD */}
               <motion.div variants={fadeUp}>
                 <Link
                   to="/contact-abhishek"
-                  className="group block bg-white rounded-[1.75rem] border border-[#E7DFD2] shadow-[0_18px_50px_rgba(15,23,42,0.08)] px-7 py-6 sm:px-8 sm:py-7 text-left max-w-md mx-auto lg:mx-0 transition-transform hover:-translate-y-0.5"
+                  className="
+                    group
+                    block
+                    bg-white
+                    rounded-[1.75rem]
+                    border
+                    border-[#E7DFD2]
+                    shadow-[0_18px_50px_rgba(15,23,42,0.08)]
+                    px-7
+                    py-6
+                    sm:px-8
+                    sm:py-7
+                    text-left
+                    max-w-md
+                    mx-auto
+                    lg:mx-0
+                    transition-transform
+                    hover:-translate-y-0.5
+                  "
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -155,7 +247,25 @@ const About = () => {
                       </p>
                     </div>
 
-                    <span className="shrink-0 mt-1 w-9 h-9 rounded-full border border-[#0F172A]/15 flex items-center justify-center text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white group-hover:border-[#0F172A] transition-colors">
+                    <span
+                      className="
+                        shrink-0
+                        mt-1
+                        w-9
+                        h-9
+                        rounded-full
+                        border
+                        border-[#0F172A]/15
+                        flex
+                        items-center
+                        justify-center
+                        text-[#0F172A]
+                        group-hover:bg-[#0F172A]
+                        group-hover:text-white
+                        group-hover:border-[#0F172A]
+                        transition-colors
+                      "
+                    >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
@@ -178,36 +288,83 @@ const About = () => {
         </div>
       </section>
 
-      {/* STORY IMAGES */}
-      <section className="bg-[#F5F0E6] py-6 sm:py-12 lg:py-16 space-y-10 sm:space-y-12 lg:space-y-16">
+      {/* =========================================================
+          STORY IMAGES
+          ONE COMPLETE IMAGE PER SCREEN
+      ========================================================== */}
+      <section className="bg-[#F5F0E6]">
         {storyImages.map((item) => (
-          <div key={item.src} className="w-full px-3 sm:px-6 lg:px-8">
-            <motion.img
-              initial={{ opacity: 0, scale: 0.97 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              src={item.src}
-              alt={item.alt}
-              className="w-full h-auto max-h-[760px] object-contain rounded-[20px] sm:rounded-[28px] lg:rounded-[34px] shadow-[0_18px_60px_rgba(15,23,42,0.16)] bg-[#F5F0E6]"
-            />
-          </div>
+          <section
+            key={item.src}
+            className="
+              min-h-screen
+              w-full
+              flex
+              items-center
+              justify-center
+              bg-[#F5F0E6]
+              py-8
+              sm:py-10
+              lg:py-12
+            "
+          >
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 25,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.7,
+                ease: "easeOut",
+              }}
+              viewport={{
+                once: true,
+                amount: 0.25,
+              }}
+              className="
+                w-full
+                max-w-[1500px]
+                mx-auto
+                px-4
+                sm:px-6
+                lg:px-8
+              "
+            >
+              {/* =================================================
+                  IMAGE CONTAINER
+              ================================================== */}
+              <div
+                className="
+                  w-full
+                  overflow-hidden
+                  rounded-[24px]
+                  sm:rounded-[30px]
+                  lg:rounded-[38px]
+                  shadow-[0_18px_60px_rgba(15,23,42,0.16)]
+                  bg-white
+                "
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className="
+                    block
+                    w-full
+                    max-w-full
+                    h-auto
+                    max-h-[78vh]
+                    mx-auto
+                    object-contain
+                  "
+                />
+              </div>
+            </motion.div>
+          </section>
         ))}
-      </section>
-
-      {/* LEGAL STATUS IMAGE */}
-      <section className="bg-[#F5F0E6] py-10 sm:py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <motion.img
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            src="/legalstatus.png"
-            alt="Legal Status"
-            className="w-full h-auto object-contain rounded-[20px] sm:rounded-[28px] lg:rounded-[32px] shadow-2xl"
-          />
-        </div>
       </section>
     </main>
   );

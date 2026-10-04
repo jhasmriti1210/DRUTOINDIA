@@ -4,13 +4,11 @@ import {
   FaArrowRight,
   FaSearch,
   FaClipboardCheck,
-  FaHandshake,
   FaFileInvoice,
   FaShip,
   FaChartLine,
   FaGlobeAsia,
   FaShieldAlt,
-  FaIndustry,
   FaTruck,
   FaMoneyCheckAlt,
 } from "react-icons/fa";

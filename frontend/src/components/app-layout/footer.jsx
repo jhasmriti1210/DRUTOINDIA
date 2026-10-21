@@ -191,7 +191,7 @@ const Footer = () => {
               Company
             </h3>
 
-            {/* Address */}
+            {/* Address
             <div className="mb-4">
               <div className="flex gap-2">
                 <span className="text-[#5EEAD4] mt-1 shrink-0 text-sm">
@@ -202,16 +202,27 @@ const Footer = () => {
                   110020
                 </p>
               </div>
-            </div>
+            </div> */}
 
             {/* Careers — heading link */}
             <div className="mb-3">
               <motion.div whileHover={{ x: 4 }}>
                 <Link
                   to="/contact?tab=buyer"
-                  className="font-['Playfair_Display'] text-base font-bold text-white hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
+                  className="text-sm text-white/70 hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
                 >
                   Careers
+                </Link>
+              </motion.div>
+            </div>
+
+            <div className="mb-3">
+              <motion.div whileHover={{ x: 4 }}>
+                <Link
+                  to="/contact"
+                  className="text-sm text-white/70 hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
+                >
+                  Contact Us
                 </Link>
               </motion.div>
             </div>
@@ -221,7 +232,7 @@ const Footer = () => {
               <motion.div whileHover={{ x: 4 }}>
                 <Link
                   to="/contact-abhishek"
-                  className="font-['Playfair_Display'] text-base font-bold text-white hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
+                  className="text-sm text-white/70 hover:text-[#5EEAD4] transition inline-flex items-center gap-2"
                 >
                   Contact Abhishek
                 </Link>

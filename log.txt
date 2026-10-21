@@ -993,3 +993,23 @@ System.Threading.Channels.ChannelClosedException: The channel has been closed.
 2026-10-03 23:35:04.294 +05:30 [WRN] No ConfigurationItems have been defined, configuration won't surface any configuration from the client!
 2026-10-03 23:35:04.339 +05:30 [DBG] Finished: Routing Notification initialized in 84ms
 2026-10-03 23:35:04.340 +05:30 [DBG] Finished: Processing notification initialized in 86ms
+2026-10-04 16:13:04.855 +05:30 [DBG] Finding descriptors for shutdown
+2026-10-04 16:13:04.942 +05:30 [DBG] Queueing "Serial":shutdown:1 request for processing
+2026-10-04 16:13:04.957 +05:30 [DBG] Starting: Processing request shutdown 1
+2026-10-04 16:13:04.959 +05:30 [DBG] Starting: Routing Request (1) shutdown
+2026-10-04 16:13:04.961 +05:30 [VRB] Converting params for Request (1) shutdown to OmniSharp.Extensions.LanguageServer.Protocol.Models.ShutdownParams
+2026-10-04 16:13:04.962 +05:30 [VRB] Converting params for Notification shutdown to OmniSharp.Extensions.LanguageServer.Protocol.Models.ShutdownParams
+2026-10-04 16:13:05.018 +05:30 [VRB] Response value was null
+2026-10-04 16:13:05.021 +05:30 [DBG] Finished: Routing Request (1) shutdown in 60ms
+2026-10-04 16:13:05.022 +05:30 [DBG] Finished: Processing request shutdown 1 in 63ms
+2026-10-04 16:13:05.027 +05:30 [DBG] Finding descriptors for exit
+2026-10-04 16:13:05.028 +05:30 [DBG] Queueing "Serial":exit request for processing
+2026-10-04 16:13:05.029 +05:30 [DBG] Starting: Processing notification exit
+2026-10-04 16:13:05.030 +05:30 [DBG] Starting: Routing Notification exit
+2026-10-04 16:13:05.030 +05:30 [VRB] Converting params for Notification exit to OmniSharp.Extensions.LanguageServer.Protocol.Models.ExitParams
+2026-10-04 16:18:54.181 +05:30 [INF] This only goes file...
+2026-10-04 16:18:56.462 +05:30 [INF] Foo
+2026-10-04 16:19:03.387 +05:30 [VRB] Could not write to output handler, perhaps serialization failed?
+System.Threading.Channels.ChannelClosedException: The channel has been closed.
+   at System.Threading.Channels.AsyncOperation`1.GetResult(Int16 token)
+   at OmniSharp.Extensions.JsonRpc.OutputHandler.ProcessOutputStream(CancellationToken cancellationToken)

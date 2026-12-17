@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
 
 /**
  * THEME TOKENS — Swap with your exact drutoindia.com hex codes.
@@ -71,6 +72,13 @@ function TiltCard({
     springConfig,
   );
 
+  // Declared at top level to comply with React Rules of Hooks
+  const glareBg = useTransform(
+    [glareX, glareY],
+    ([gx, gy]) =>
+      `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.22), transparent 55%)`,
+  );
+
   const handleMouseMove = (e) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
@@ -102,11 +110,7 @@ function TiltCard({
           <motion.div
             className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             style={{
-              background: useTransform(
-                [glareX, glareY],
-                ([gx, gy]) =>
-                  `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.22), transparent 55%)`,
-              ),
+              background: glareBg,
               transform: "translateZ(1px)",
             }}
           />
@@ -253,12 +257,6 @@ const LOCAL_OFFICES = [
   },
 ];
 
-const CONTACT_CHANNELS = [
-  { label: "Book a 20-minute call", href: "/contact", primary: true },
-  { label: "WhatsApp", href: "https://wa.me/91XXXXXXXXXX", primary: false },
-  { label: "Email", href: "mailto:hello@drutoindia.com", primary: false },
-];
-
 export default function WhyIndiaPage() {
   return (
     <main
@@ -278,7 +276,6 @@ export default function WhyIndiaPage() {
           alt="Ancient Indian carved sandstone heritage architecture"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
-        <div className="absolute " />
 
         <motion.div
           animate={{ y: [-12, 12, -12], x: [-6, 6, -6] }}
@@ -317,23 +314,19 @@ export default function WhyIndiaPage() {
               factory-to-port execution for today’s buyers.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
-              <motion.a
-                whileHover={{ y: -3, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                href="/contact"
-                className="rounded-xl px-7 py-3.5 text-sm font-medium text-white  transition"
+              <Link
+                to="/contact?tab=buyer"
+                className="rounded-xl px-7 py-3.5 text-sm font-medium text-white transition hover:-translate-y-0.5 active:scale-[0.98]"
                 style={{ backgroundColor: THEME.accent }}
               >
                 Request a Quote
-              </motion.a>
-              <motion.a
-                whileHover={{ y: -3, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                href="/msme-buyers"
-                className="rounded-xl border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-medium text-white shadow-lg backdrop-blur-md hover:bg-white/15"
+              </Link>
+              <Link
+                to="/msme-buyers"
+                className="rounded-xl border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-medium text-white shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/15 active:scale-[0.98]"
               >
                 Explore Our Vision
-              </motion.a>
+              </Link>
             </motion.div>
           </motion.div>
 
@@ -383,7 +376,6 @@ export default function WhyIndiaPage() {
         className="border-b"
         style={{ backgroundColor: THEME.bgPrimary, borderColor: THEME.border }}
       >
-        {/* Section Header */}
         <div className="border-b py-20" style={{ borderColor: THEME.border }}>
           <div className="mx-auto max-w-6xl px-6">
             <motion.div
@@ -419,7 +411,6 @@ export default function WhyIndiaPage() {
           </div>
         </div>
 
-        {/* Systematic 50% / 50% Alternating Rows */}
         <div className="divide-y" style={{ borderColor: THEME.border }}>
           {HERITAGE_MILESTONES.map((item, idx) => {
             const isReversed = idx % 2 !== 0;
@@ -434,7 +425,6 @@ export default function WhyIndiaPage() {
                 className="grid w-full grid-cols-1 md:grid-cols-2"
                 style={{ borderColor: THEME.border }}
               >
-                {/* Image Half — Strict 50% width */}
                 <div
                   className={`relative aspect-[4/3] w-full overflow-hidden bg-slate-200 md:aspect-auto md:min-h-[480px] ${
                     isReversed ? "md:order-2" : "md:order-1"
@@ -447,7 +437,6 @@ export default function WhyIndiaPage() {
                   />
                 </div>
 
-                {/* Text Half — Strict 50% width, centered vertically */}
                 <div
                   className={`flex items-center ${
                     isReversed ? "md:order-1" : "md:order-2"
@@ -455,7 +444,6 @@ export default function WhyIndiaPage() {
                   style={{ backgroundColor: THEME.bgSurface }}
                 >
                   <div className="w-full max-w-2xl px-8 py-14 sm:px-12 lg:px-16">
-                    {/* Chapter Label + Era */}
                     <div className="flex items-center gap-3">
                       <span
                         className="font-mono text-xl font-medium tabular-nums tracking-wider"
@@ -475,7 +463,6 @@ export default function WhyIndiaPage() {
                       </span>
                     </div>
 
-                    {/* Editorial Heading */}
                     <h3
                       className="mt-5 font-serif text-3xl font-medium tracking-[-0.02em] sm:text-4xl md:leading-[1.15]"
                       style={{ color: THEME.textPrimary }}
@@ -483,7 +470,6 @@ export default function WhyIndiaPage() {
                       {item.title}
                     </h3>
 
-                    {/* Readable Body Copy */}
                     <p
                       className="mt-5 text-[15px] leading-[1.8] sm:text-base"
                       style={{ color: THEME.textSecondary }}
@@ -504,7 +490,6 @@ export default function WhyIndiaPage() {
         style={{ backgroundColor: THEME.bgSurface, borderColor: THEME.border }}
       >
         <div className="mx-auto max-w-6xl px-6">
-          {/* Editorial Section Header */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -540,9 +525,7 @@ export default function WhyIndiaPage() {
             </p>
           </motion.div>
 
-          {/* 3-Step Horizontal Bridge with Connecting Line */}
           <div className="relative mt-16">
-            {/* Subtle connecting rail behind the 3 cards (desktop only) */}
             <div
               className="pointer-events-none absolute left-10 right-10 top-10 hidden h-px md:block"
               style={{
@@ -582,7 +565,6 @@ export default function WhyIndiaPage() {
                             : "0 14px 34px -14px rgba(15,23,42,0.1)",
                         }}
                       >
-                        {/* Subtle ambient glow inside the final Druto card */}
                         {isDruto && (
                           <div
                             className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-25 blur-3xl"
@@ -590,7 +572,6 @@ export default function WhyIndiaPage() {
                           />
                         )}
 
-                        {/* Top Row: Step Number + Eyebrow */}
                         <div
                           className="relative flex items-center justify-between"
                           style={{ transform: "translateZ(18px)" }}
@@ -622,7 +603,6 @@ export default function WhyIndiaPage() {
                             </span>
                           </div>
 
-                          {/* Subtle arrow indicator between stages */}
                           {!isDruto && (
                             <span
                               className="hidden text-sm opacity-45 md:inline"
@@ -633,7 +613,6 @@ export default function WhyIndiaPage() {
                           )}
                         </div>
 
-                        {/* Hairline Divider */}
                         <div
                           className="my-6 h-px w-full"
                           style={{
@@ -643,7 +622,6 @@ export default function WhyIndiaPage() {
                           }}
                         />
 
-                        {/* Title & Description */}
                         <div
                           className="relative flex flex-1 flex-col"
                           style={{ transform: "translateZ(22px)" }}
@@ -660,7 +638,6 @@ export default function WhyIndiaPage() {
                             {pillar.text}
                           </p>
 
-                          {/* Bottom Accent Bar on the active Druto India card */}
                           {isDruto && (
                             <div className="mt-auto pt-7">
                               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
@@ -686,7 +663,6 @@ export default function WhyIndiaPage() {
         style={{ backgroundColor: THEME.bgPrimary, borderColor: THEME.border }}
       >
         <div className="mx-auto max-w-6xl px-6">
-          {/* Editorial Section Header */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -730,7 +706,6 @@ export default function WhyIndiaPage() {
             </p>
           </motion.div>
 
-          {/* 4-Column 3D Editorial Image Cards */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -742,17 +717,13 @@ export default function WhyIndiaPage() {
               <motion.div key={cap.title} variants={fadeUp} className="h-full">
                 <TiltCard maxTilt={8} className="group h-full">
                   <article className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-slate-900/10 bg-slate-950 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.32)] transition-shadow duration-500 group-hover:shadow-[0_32px_68px_-16px_rgba(15,118,110,0.38)]">
-                    {/* Background Image */}
                     <img
                       src={cap.image}
                       alt={cap.title}
                       className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-700 ease-out group-hover:scale-110 group-hover:opacity-95"
                     />
-
-                    {/* Deep Editorial Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/95 via-[#0B1220]/30 to-[#0B1220]/15" />
 
-                    {/* Top Floating Index Pill */}
                     <div
                       className="absolute left-5 right-5 top-5 flex items-center justify-between"
                       style={{ transform: "translateZ(24px)" }}
@@ -765,7 +736,6 @@ export default function WhyIndiaPage() {
                       </span>
                     </div>
 
-                    {/* Bottom Frosted Content Panel */}
                     <div
                       className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-slate-950/50 p-5 text-white backdrop-blur-md transition-colors duration-300 group-hover:border-teal-300/35 group-hover:bg-slate-950/65"
                       style={{ transform: "translateZ(30px)" }}
@@ -789,6 +759,7 @@ export default function WhyIndiaPage() {
           </motion.div>
         </div>
       </section>
+
       {/* 5. Operating Framework (Rich Dark 3D Contrast Band) */}
       <section
         className="relative overflow-hidden border-b py-24 md:py-28"
@@ -797,14 +768,12 @@ export default function WhyIndiaPage() {
           borderColor: "rgba(255,255,255,0.08)",
         }}
       >
-        {/* Subtle Ambient Glow Orbs */}
         <div
           className="pointer-events-none absolute -left-32 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full opacity-20 blur-3xl"
           style={{ backgroundColor: THEME.accent }}
         />
         <div className="pointer-events-none absolute -right-24 -top-20 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl" />
 
-        {/* Subtle Hairline Grid Texture */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.04]"
           style={{
@@ -815,7 +784,6 @@ export default function WhyIndiaPage() {
         />
 
         <div className="relative mx-auto max-w-6xl px-6">
-          {/* Editorial Header */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -835,7 +803,6 @@ export default function WhyIndiaPage() {
             </h2>
           </motion.div>
 
-          {/* 4-Card Dark Glassmorphic 3D Strip */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -847,7 +814,6 @@ export default function WhyIndiaPage() {
               <motion.div key={m.label} variants={fadeUp} className="h-full">
                 <TiltCard maxTilt={8} className="group h-full">
                   <div className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-8 text-center shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-300 group-hover:border-teal-400/45 group-hover:bg-white/[0.1] group-hover:shadow-[0_28px_60px_-14px_rgba(15,118,110,0.35)]">
-                    {/* Top Highlight Accent Line */}
                     <div
                       className="absolute inset-x-8 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       style={{
@@ -888,7 +854,6 @@ export default function WhyIndiaPage() {
         style={{ backgroundColor: THEME.bgPrimary, borderColor: THEME.border }}
       >
         <div className="mx-auto max-w-6xl px-6">
-          {/* Editorial Section Header */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -941,7 +906,6 @@ export default function WhyIndiaPage() {
             </div>
           </motion.div>
 
-          {/* 3D Export Cluster Grid */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -963,7 +927,6 @@ export default function WhyIndiaPage() {
                       borderColor: THEME.border,
                     }}
                   >
-                    {/* Top Row: Index + Active Dot */}
                     <div
                       className="flex items-center justify-between"
                       style={{ transform: "translateZ(14px)" }}
@@ -980,7 +943,6 @@ export default function WhyIndiaPage() {
                       />
                     </div>
 
-                    {/* City & State */}
                     <div
                       className="mt-4"
                       style={{ transform: "translateZ(20px)" }}
@@ -999,7 +961,6 @@ export default function WhyIndiaPage() {
                       </p>
                     </div>
 
-                    {/* Divider + Specialty */}
                     <div
                       className="my-4 h-px w-full"
                       style={{ backgroundColor: THEME.border }}
@@ -1034,7 +995,6 @@ export default function WhyIndiaPage() {
             variants={fadeUp}
             className="grid gap-12 md:grid-cols-12 md:items-center"
           >
-            {/* Left Side — Editorial Story */}
             <div className="md:col-span-7">
               <div className="flex items-center gap-3">
                 <span
@@ -1064,7 +1024,6 @@ export default function WhyIndiaPage() {
                 shipments cleanly from factory gate to port.
               </p>
 
-              {/* Subtle Trust Tags */}
               <div className="mt-8 flex flex-wrap gap-3">
                 {[
                   "On-Ground Sourcing",
@@ -1086,7 +1045,6 @@ export default function WhyIndiaPage() {
               </div>
             </div>
 
-            {/* Right Side — Single New Delhi HQ 3D Card */}
             <div className="md:col-span-5">
               {LOCAL_OFFICES.map((office) => (
                 <TiltCard key={office.city} maxTilt={6} className="group">
@@ -1097,13 +1055,11 @@ export default function WhyIndiaPage() {
                       borderColor: "rgba(94,234,212,0.2)",
                     }}
                   >
-                    {/* Subtle Teal Ambient Glow */}
                     <div
                       className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-25 blur-3xl"
                       style={{ backgroundColor: THEME.accent }}
                     />
 
-                    {/* Top Row: Eyebrow + Active Indicator */}
                     <div
                       className="relative flex items-center justify-between"
                       style={{ transform: "translateZ(16px)" }}
@@ -1117,7 +1073,6 @@ export default function WhyIndiaPage() {
                       </span>
                     </div>
 
-                    {/* City & Region */}
                     <div
                       className="relative mt-6"
                       style={{ transform: "translateZ(24px)" }}
@@ -1130,10 +1085,8 @@ export default function WhyIndiaPage() {
                       </p>
                     </div>
 
-                    {/* Divider */}
                     <div className="my-6 h-px w-full bg-white/10" />
 
-                    {/* Role */}
                     <p
                       className="relative text-sm leading-relaxed text-slate-300"
                       style={{ transform: "translateZ(18px)" }}
@@ -1148,7 +1101,7 @@ export default function WhyIndiaPage() {
         </div>
       </section>
 
-      {/* 8. Talk to a person (Compact Editorial CTA Card) */}
+      {/* 8. Talk to a person (Cargo Port BG + Stacked Call/Channel Buttons) */}
       <section
         className="py-12 md:py-12"
         style={{ backgroundColor: THEME.bgPrimary }}
@@ -1168,27 +1121,22 @@ export default function WhyIndiaPage() {
                   borderColor: "rgba(94,234,212,0.22)",
                 }}
               >
-                {/* Background Image */}
                 <img
-                  src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?fm=jpg&q=80&w=2600&auto=format&fit=crop"
+                  src={IMAGES.cta}
                   alt="Druto India global export port logistics"
                   className="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-1000 ease-out group-hover:scale-105"
                 />
 
-                {/* Deep Editorial Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220]/95 via-[#0B1220]/82 to-[#0B1220]/55" />
 
-                {/* Subtle Teal Ambient Glow */}
                 <div
                   className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full opacity-20 blur-3xl"
                   style={{ backgroundColor: THEME.accent }}
                 />
 
-                {/* Content Row */}
-                <div className="relative z-10 flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-                  {/* Left: Concise Editorial Copy */}
+                <div className="relative z-10 flex w-full flex-col items-start justify-between gap-8 md:flex-row md:items-center">
                   <div
-                    className="max-w-lg"
+                    className="max-w-md"
                     style={{ transform: "translateZ(18px)" }}
                   >
                     <div className="flex items-center gap-2.5">
@@ -1206,37 +1154,99 @@ export default function WhyIndiaPage() {
                     </p>
                   </div>
 
-                  {/* Right: Action Buttons */}
                   <div
-                    className="flex flex-wrap gap-3"
+                    className="w-full max-w-md"
                     style={{ transform: "translateZ(24px)" }}
                   >
-                    {CONTACT_CHANNELS.map((item) => (
-                      <motion.a
-                        key={item.label}
-                        whileHover={{ y: -2, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        href={item.href}
-                        className="rounded-lg px-5 py-2.5 text-sm font-medium transition-all"
-                        style={
-                          item.primary
-                            ? {
-                                backgroundColor: THEME.accent,
-                                color: "#FFFFFF",
-                                boxShadow:
-                                  "0 10px 24px -8px rgba(15,118,110,0.65)",
-                              }
-                            : {
-                                backgroundColor: "rgba(255,255,255,0.08)",
-                                border: "1px solid rgba(255,255,255,0.22)",
-                                color: "#FFFFFF",
-                                backdropFilter: "blur(10px)",
-                              }
-                        }
+                    <Link
+                      to="/contact?tab=call"
+                      className="flex w-full items-center justify-center gap-2.5 rounded-md bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-100 active:scale-[0.99]"
+                    >
+                      <svg
+                        className="h-4 w-4 text-slate-700"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        viewBox="0 0 24 24"
                       >
-                        {item.label}
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
+                      </svg>
+                      Book a 20-minute call
+                    </Link>
+
+                    <div className="mt-2.5 grid grid-cols-3 gap-2.5">
+                      <motion.a
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        href="https://wa.me/919220475166"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/15 sm:text-sm"
+                      >
+                        <svg
+                          className="h-4 w-4 shrink-0 text-slate-200"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                          />
+                        </svg>
+                        WhatsApp
                       </motion.a>
-                    ))}
+
+                      <motion.a
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        href="mailto:info@drutoindia.com"
+                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/15 sm:text-sm"
+                      >
+                        <svg
+                          className="h-4 w-4 shrink-0 text-slate-200"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                          />
+                        </svg>
+                        Email
+                      </motion.a>
+
+                      <motion.a
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        href="tel:+919220475166"
+                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/15 sm:text-sm"
+                      >
+                        <svg
+                          className="h-4 w-4 shrink-0 text-slate-200"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                          />
+                        </svg>
+                        Call
+                      </motion.a>
+                    </div>
                   </div>
                 </div>
               </div>

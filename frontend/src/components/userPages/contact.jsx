@@ -8,45 +8,53 @@ import {
   FaHandshake,
   FaUsers,
   FaUpload,
+  FaWhatsapp,
+  FaEnvelope,
+  FaPhoneAlt,
+  FaCalendarAlt,
 } from "react-icons/fa";
 import { toast } from "react-toastify";
+
 const SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbxWpHT82xpx-RI0L0J5h0nApu224enYVJ7ijZXmPbJ_UNiY40zgcotAiLqyJib76lgi/exec";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 45 },
+  hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0 },
-};
-
-const stagger = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12 },
-  },
 };
 
 const tabs = [
   {
     id: "msme",
     title: "Become supplier for global buyer through Druto.",
-    shortTitle: "Manufacturers",
+    shortTitle: "Become a Supplier",
     icon: <FaIndustry />,
     intro:
-      "Share your details ad our Export Management team will contact you for a Readiness Audit.",
+      "Share your details and our Export Management team will contact you for a Readiness Audit.",
   },
   {
     id: "buyer",
     title: "Source manufactured products from India",
     shortTitle: "Procurement",
     icon: <FaHandshake />,
-    intro: "Submit your procurement requirements for direct sourcing from our verified network or bespoke OEM Manufacturing.",
+    intro:
+      "Submit your procurement requirements for direct sourcing from our verified network or bespoke OEM Manufacturing.",
+  },
+  {
+    id: "call",
+    title: "Schedule a call",
+    shortTitle: "Schedule a call",
+    icon: <FaCalendarAlt />,
+    intro: "We confirm a time within 1 working day.",
+    submitLabel: "Request the call",
   },
   {
     id: "employee",
     title: "Join Druto and lead sourcing & Export Industry.",
     shortTitle: "Prospective Employee",
     icon: <FaUsers />,
-    intro: "Join our boots-on-the-ground team and help build the future of cross-border trade.",
+    intro:
+      "Join our boots-on-the-ground team and help build the future of cross-border trade.",
   },
 ];
 
@@ -284,33 +292,43 @@ const formFields = {
   msme: [
     { label: "Name", type: "text", required: true },
     { label: "Company Name", type: "text", required: true },
-
     { label: "Designation", type: "text", required: true },
     { label: "Contact No. / WhatsApp", type: "tel", required: true },
     { label: "Email", type: "email", required: true },
     { label: "Website", type: "text", required: true },
   ],
-
   buyer: [
     { label: "Name", type: "text", required: true },
     { label: "Company Name", type: "text", required: true },
     { label: "Contact No. / WhatsApp", type: "tel", required: true },
     { label: "Email", type: "email", required: true },
-
     { label: "Country", type: "select", required: true, options: countries },
   ],
-
+  call: [
+    { label: "Name", type: "text", required: true },
+    { label: "Work email", type: "email", required: true },
+    {
+      label: "Phone",
+      type: "tel",
+      required: true,
+      hasWhatsappCheckbox: true,
+    },
+    { label: "Company", type: "text", required: true },
+    {
+      label: "Best time, your time",
+      type: "select",
+      required: true,
+      options: ["Morning", "Afternoon", "Evening"],
+      fullWidth: true,
+    },
+  ],
   employee: [
     { label: "First Name", type: "text", required: true },
     { label: "Last Name", type: "text", required: true },
     { label: "Title / Designation", type: "text", required: true },
     { label: "Email", type: "email", required: true },
     { label: "Phone", type: "tel" },
-    {
-      label: "Resume / Profile Upload",
-      type: "file",
-      required: true,
-    },
+    { label: "Resume / Profile Upload", type: "file", required: true },
   ],
 };
 
@@ -327,6 +345,14 @@ const textAreas = {
       label: "Request for Quotation Details / Special Request",
       placeholder:
         "Mention product name, brand preference, quantity, destination, packaging requirements, target price, and delivery expectations...",
+      required: true,
+    },
+  ],
+  call: [
+    {
+      label: "About the part",
+      placeholder:
+        "What it is, roughly how many, and what you need from the call",
       required: true,
     },
   ],
@@ -347,28 +373,21 @@ const Contact = () => {
   );
   const [formData, setFormData] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isBotChecked, setIsBotChecked] = useState(false);
 
   const activeTabData = tabs.find((tab) => tab.id === activeTab);
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
     setFormData({});
-    setIsBotChecked(false);
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleFileChange = (e, fieldName) => {
     const file = e.target.files?.[0];
-
     setFormData((prev) => ({
       ...prev,
       [fieldName]: file ? file.name : "",
@@ -379,7 +398,6 @@ const Contact = () => {
     const requiredFields = formFields[activeTab].filter(
       (field) => field.required,
     );
-
     for (const field of requiredFields) {
       if (!formData[field.label]) {
         toast.error(`Please fill ${field.label}`);
@@ -390,7 +408,6 @@ const Contact = () => {
     const requiredTextAreas = (textAreas[activeTab] || []).filter(
       (field) => field.required,
     );
-
     for (const field of requiredTextAreas) {
       if (!formData[field.label]) {
         toast.error(`Please fill ${field.label}`);
@@ -398,24 +415,17 @@ const Contact = () => {
       }
     }
 
-    if (!isBotChecked) {
-      toast.error("Please confirm you're not a bot.");
-      return false;
-    }
-
     return true;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!validateRequiredFields()) return;
 
     let toastId;
 
     try {
       setIsSubmitting(true);
-
       toastId = toast.loading("Submitting your inquiry...");
 
       const payload = {
@@ -425,8 +435,6 @@ const Contact = () => {
         ...formData,
       };
 
-      // Merge the selected country code into any phone/WhatsApp fields
-      // before sending, then drop the helper "*CountryCode" keys.
       formFields[activeTab].forEach((field) => {
         if (field.type === "tel" && formData[field.label]) {
           const dialCode = formData[`${field.label}CountryCode`] || "+91";
@@ -444,18 +452,17 @@ const Contact = () => {
         body: JSON.stringify(payload),
       });
 
-      // Since no-cors doesn't allow reading response,
-      // assume submission reached Apps Script
-
       toast.update(toastId, {
-        render: "Inquiry submitted successfully!",
+        render:
+          activeTab === "call"
+            ? "Call request submitted! We confirm a time within 1 working day."
+            : "Inquiry submitted successfully!",
         type: "success",
         isLoading: false,
         autoClose: 3000,
       });
 
       setFormData({});
-      setIsBotChecked(false);
     } catch (error) {
       console.error("Submission Error:", error);
 
@@ -475,303 +482,410 @@ const Contact = () => {
   };
 
   return (
-    <main className="bg-[#FAF7F2] text-[#1F2937] font-['Inter'] overflow-hidden">
-      <section className="pt-32 pb-16 relative">
-        <div className="absolute top-20 right-0 w-96 h-96 bg-[#0F766E]/10 rounded-full blur-[130px]" />
+    <main className="min-h-screen bg-[#FAF7F2] font-['Inter'] text-[#1F2937]">
+      {/* TOP DARK NAVY GRID HERO */}
+      <section
+        className="relative overflow-hidden pb-36 pt-32 md:pb-40 md:pt-36"
+        style={{ backgroundColor: "#0B1D3A" }}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
+            backgroundSize: "52px 52px",
+          }}
+        />
+        <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-[#0F766E]/25 blur-[120px]" />
 
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="show"
-          className="max-w-7xl mx-auto px-6 relative"
-        >
-          <div className="max-w-5xl mx-auto text-center">
-            <motion.h1
-              variants={fadeUp}
-              className="font-['Playfair_Display'] text-3xl md:text-5xl font-black text-[#0F172A] leading-tight"
-            >
-              Choose the Right Inquiry
-              <br />
-              for Your Requirement
-            </motion.h1>
+        <div className="relative z-10 mx-auto max-w-6xl px-6">
+          <motion.div initial="hidden" animate="show" variants={fadeUp}>
+            <h1 className="font-serif text-4xl font-semibold tracking-[-0.02em] text-white sm:text-5xl md:text-[3.25rem]">
+              How can we help?
+            </h1>
+            <p className="mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">
+              Choose the right inquiry for your requirement. Someone from our
+              team will typically reply within 1 working day.
+            </p>
 
-            <motion.p
-              variants={fadeUp}
-              className="text-lg text-[#1F2937]/75 mt-8 max-w-3xl mx-auto leading-8"
-            >
-              Whether you are a Tier-1 Indian manufacturer scaling exports, a
-              global enterprise sourcing from India, or a prospective
-              professional, share your detail below.
-            </motion.p>
-          </div>
-        </motion.div>
-      </section>
-
-      <section className="pb-28 relative">
-        <div className="absolute bottom-20 left-0 w-96 h-96 bg-[#0F172A]/5 rounded-full blur-[140px]" />
-
-        <div className="max-w-7xl mx-auto px-6 relative">
-          <div className="grid lg:grid-cols-[340px_1fr] gap-10 items-start">
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              className="lg:sticky lg:top-28 bg-[#F5F0E6] border border-[#E7DFD2] rounded-[2rem] p-5 shadow-sm"
-            >
-              {tabs.map((tab) => (
-                <motion.button
-                  key={tab.id}
-                  variants={fadeUp}
-                  onClick={() => handleTabChange(tab.id)}
-                  className={`w-full flex items-center gap-4 p-5 rounded-2xl text-left transition mb-3 ${
-                    activeTab === tab.id
-                      ? "bg-[#0F172A] text-white shadow-lg"
-                      : "bg-[#FAF7F2] text-[#1F2937] hover:bg-white"
-                  }`}
-                >
-                  <span
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 ${
-                      activeTab === tab.id
-                        ? "bg-[#0F766E] text-white"
-                        : "bg-[#0F766E]/10 text-[#0F766E]"
+            {/* Horizontal Pill Tabs */}
+            <div className="mt-10 flex flex-wrap gap-3">
+              {tabs.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleTabChange(tab.id)}
+                    className={`inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-sm font-medium transition-all ${
+                      isActive
+                        ? "border-white bg-white text-[#0B1D3A] shadow-lg"
+                        : "border-white/25 bg-white/[0.04] text-slate-200 hover:border-white/60 hover:bg-white/10"
                     }`}
                   >
-                    {tab.icon}
-                  </span>
-
-                  <span>
-                    <span className="block font-bold">{tab.shortTitle}</span>
                     <span
-                      className={`block text-xs mt-1 ${
-                        activeTab === tab.id
-                          ? "text-white/65"
-                          : "text-[#1F2937]/55"
-                      }`}
+                      className={isActive ? "text-[#0F766E]" : "text-teal-300"}
                     >
-                      {tab.title}
+                      {tab.icon}
                     </span>
-                  </span>
-                </motion.button>
-              ))}
+                    {tab.shortTitle}
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
-              <div className="mt-8 bg-[#0F172A] text-white rounded-3xl p-6">
-                <p className="font-['Playfair_Display'] text-xl font-black mb-4">
-                  We Help With
+      {/* OVERLAPPING FORM CARD + RIGHT SIDEBAR */}
+      <section className="relative z-20 -mt-28 pb-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            {/* LEFT: White Overlapping Form Card (8 cols) */}
+            <div className="lg:col-span-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3 }}
+                  className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.16)] sm:p-10"
+                >
+                  <div className="mb-8 border-b border-slate-100 pb-6">
+                    <h2 className="font-['Playfair_Display'] text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                      {activeTabData?.title}
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      {activeTabData?.intro}
+                    </p>
+                  </div>
+
+                  <form
+                    onSubmit={handleSubmit}
+                    className="grid gap-5 md:grid-cols-2"
+                  >
+                    {formFields[activeTab].map((field, index) => (
+                      <div
+                        key={index}
+                        className={field.fullWidth ? "md:col-span-2" : ""}
+                      >
+                        <label className="mb-1.5 block text-sm font-semibold text-[#0F172A]">
+                          {field.label}
+                          {field.required && (
+                            <span className="text-[#0F766E]"> *</span>
+                          )}
+                        </label>
+
+                        {field.type === "select" ? (
+                          <select
+                            name={field.label}
+                            value={formData[field.label] || ""}
+                            onChange={handleChange}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15"
+                          >
+                            <option value="">Select option</option>
+                            {field.options?.map((option) => (
+                              <option key={option} value={option}>
+                                {option}
+                              </option>
+                            ))}
+                          </select>
+                        ) : field.type === "file" ? (
+                          <label className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-dashed border-[#0F766E]/60 bg-slate-50 px-4 py-3 text-sm text-slate-600 transition hover:bg-teal-50/40">
+                            <FaUpload className="text-[#0F766E]" />
+                            <span className="truncate">
+                              {formData[field.label] || "Upload file"}
+                            </span>
+                            <input
+                              type="file"
+                              className="hidden"
+                              onChange={(e) => handleFileChange(e, field.label)}
+                            />
+                          </label>
+                        ) : field.type === "tel" ? (
+                          <>
+                            <div className="flex gap-2">
+                              <select
+                                value={
+                                  formData[`${field.label}CountryCode`] || "+91"
+                                }
+                                onChange={(e) =>
+                                  setFormData((prev) => ({
+                                    ...prev,
+                                    [`${field.label}CountryCode`]:
+                                      e.target.value,
+                                  }))
+                                }
+                                className="w-28 shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-3 text-sm outline-none transition focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15"
+                              >
+                                {countryCodes.map((c) => (
+                                  <option
+                                    key={`${c.code}-${c.country}`}
+                                    value={c.code}
+                                  >
+                                    {c.code} ({c.country})
+                                  </option>
+                                ))}
+                              </select>
+                              <input
+                                type="tel"
+                                name={field.label}
+                                value={formData[field.label] || ""}
+                                onChange={handleChange}
+                                placeholder="Phone number"
+                                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15"
+                              />
+                            </div>
+
+                            {field.hasWhatsappCheckbox && (
+                              <label className="mt-2.5 flex cursor-pointer items-center gap-2 text-xs text-slate-600 sm:text-sm">
+                                <input
+                                  type="checkbox"
+                                  checked={Boolean(
+                                    formData["Contact me on WhatsApp"],
+                                  )}
+                                  onChange={(e) =>
+                                    setFormData((prev) => ({
+                                      ...prev,
+                                      "Contact me on WhatsApp":
+                                        e.target.checked,
+                                    }))
+                                  }
+                                  className="h-4 w-4 rounded border-slate-300 accent-[#0F766E]"
+                                />
+                                Contact me on WhatsApp at this number
+                              </label>
+                            )}
+                          </>
+                        ) : (
+                          <input
+                            type={field.type}
+                            name={field.label}
+                            value={formData[field.label] || ""}
+                            onChange={handleChange}
+                            placeholder={field.label}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15"
+                          />
+                        )}
+                      </div>
+                    ))}
+
+                    {(textAreas[activeTab] || []).map((area, index) => (
+                      <div key={index} className="md:col-span-2">
+                        <label className="mb-1.5 block text-sm font-semibold text-[#0F172A]">
+                          {area.label}
+                          {area.required && (
+                            <span className="text-[#0F766E]"> *</span>
+                          )}
+                        </label>
+                        <textarea
+                          rows={index === 0 ? 5 : 4}
+                          name={area.label}
+                          value={formData[area.label] || ""}
+                          onChange={handleChange}
+                          placeholder={area.placeholder}
+                          className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15"
+                        />
+                      </div>
+                    ))}
+
+                    {/* Submit Row */}
+                    <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center md:col-span-2">
+                      <p className="text-xs text-slate-500">
+                        {activeTab === "call"
+                          ? "We confirm a time within 1 working day."
+                          : "Fields marked with * are required."}
+                      </p>
+                      <motion.button
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        type="submit"
+                        disabled={isSubmitting}
+                        className={`group inline-flex items-center gap-2.5 rounded-lg px-7 py-3.5 text-sm font-semibold text-white transition ${
+                          isSubmitting
+                            ? "cursor-not-allowed bg-[#0B1D3A]/60"
+                            : "bg-[#0B1D3A] hover:bg-[#0F766E]"
+                        }`}
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <svg
+                              className="h-4 w-4 animate-spin"
+                              xmlns="http://www.w3.org/2000/svg"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                            >
+                              <circle
+                                className="opacity-25"
+                                cx="12"
+                                cy="12"
+                                r="10"
+                                stroke="currentColor"
+                                strokeWidth="4"
+                              />
+                              <path
+                                className="opacity-75"
+                                fill="currentColor"
+                                d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                              />
+                            </svg>
+                            Sending...
+                          </>
+                        ) : (
+                          <>
+                            {activeTabData?.submitLabel || "Submit Inquiry"}
+                            <FaArrowRight className="text-xs transition group-hover:translate-x-1" />
+                          </>
+                        )}
+                      </motion.button>
+                    </div>
+                  </form>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* RIGHT: "Rather not fill a form?" Sidebar + Support + Our Office (4 cols) */}
+            <aside className="space-y-6 lg:col-span-4 lg:pt-32">
+              {/* Rather not fill a form? (Unified White Card) */}
+              <div>
+                <h3 className="font-sans text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
+                  Rather not fill a form?
+                </h3>
+                <p className="mt-1.5 text-sm text-slate-500">
+                  A person answers each of these.
                 </p>
 
+                <div className="mt-5 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-[0_14px_38px_-14px_rgba(15,23,42,0.12)]">
+                  {/* WhatsApp Row */}
+                  <a
+                    href="https://wa.me/919220475166"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-slate-50/80"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 transition-transform duration-200 group-hover:scale-105">
+                      <FaWhatsapp className="text-lg" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-medium text-slate-500">
+                        WhatsApp
+                      </p>
+                      <p className="truncate text-sm font-semibold text-[#0F172A] sm:text-[15px]">
+                        +91 92204 75166
+                      </p>
+                    </div>
+                    <FaArrowRight className="shrink-0 text-xs text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#0F172A]" />
+                  </a>
+
+                  {/* Email Row */}
+                  <a
+                    href="mailto:info@drutoindia.com"
+                    className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-slate-50/80"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-transform duration-200 group-hover:scale-105">
+                      <FaEnvelope className="text-base" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-medium text-slate-500">
+                        Email
+                      </p>
+                      <p className="truncate text-sm font-semibold text-[#0F172A] sm:text-[15px]">
+                        info@drutoindia.com
+                      </p>
+                    </div>
+                    <FaArrowRight className="shrink-0 text-xs text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#0F172A]" />
+                  </a>
+
+                  {/* Call Row */}
+                  <a
+                    href="tel:+919220475166"
+                    className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-slate-50/80"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-transform duration-200 group-hover:scale-105">
+                      <FaPhoneAlt className="text-sm" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-medium text-slate-500">Call</p>
+                      <p className="truncate text-sm font-semibold text-[#0F172A] sm:text-[15px]">
+                        +91 92204 75166
+                      </p>
+                    </div>
+                    <FaArrowRight className="shrink-0 text-xs text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#0F172A]" />
+                  </a>
+                </div>
+              </div>
+              <div className="rounded-2xl bg-[#0F172A] p-6 text-white shadow-lg">
+                <p className="mb-4 font-['Playfair_Display'] text-xl font-bold">
+                  We Help With
+                </p>
                 <div className="space-y-3">
                   {supportPoints.map((point, index) => (
                     <div key={index} className="flex items-center gap-3">
-                      <FaCheckCircle className="text-[#5EEAD4] shrink-0" />
-                      <span className="text-white/80 text-sm">{point}</span>
+                      <FaCheckCircle className="shrink-0 text-[#5EEAD4]" />
+                      <span className="text-sm text-white/85">{point}</span>
                     </div>
                   ))}
                 </div>
               </div>
-            </motion.div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
-                transition={{ duration: 0.4 }}
-                className="bg-[#F5F0E6] border border-[#E7DFD2] rounded-[2rem] p-8 md:p-10 shadow-[0_24px_70px_rgba(15,23,42,0.08)]"
-              >
-                <div className="mb-8">
-                  <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl font-black text-[#0F172A] mb-3">
-                    {activeTabData?.title}
-                  </h2>
+              {/* Our Office (New Delhi HQ) */}
+              <div className="pt-2">
+                <h3 className="font-sans text-xl font-bold tracking-[-0.02em] text-[#0F172A]">
+                  Our office
+                </h3>
 
-                  <p className="text-[#1F2937]/70 leading-7">
-                    {activeTabData?.intro}
-                  </p>
+                <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_38px_-14px_rgba(15,23,42,0.12)] transition-all duration-300 hover:border-[#0F766E]/40 hover:shadow-[0_20px_44px_-14px_rgba(15,118,110,0.18)]">
+                  {/* Top Illustration Band */}
+                  <div className="relative flex items-center justify-center border-b border-slate-100 bg-gradient-to-b from-slate-50/90 to-white px-6 py-7">
+                    <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-teal-600/20 bg-teal-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0F766E]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
+                      HQ
+                    </span>
 
-                  <p className="text-sm text-[#1F2937]/60 mt-5">
-                    Fields marked with{" "}
-                    <span className="text-[#0F766E] font-bold">*</span> are
-                    required.
-                  </p>
-                </div>
-
-                <form
-                  onSubmit={handleSubmit}
-                  className="grid md:grid-cols-2 gap-5"
-                >
-                  {formFields[activeTab].map((field, index) => (
-                    <div key={index}>
-                      <label className="block text-sm font-semibold text-[#0F172A] mb-2">
-                        {field.label}
-                        {field.required && (
-                          <span className="text-[#0F766E]"> *</span>
-                        )}
-                      </label>
-
-                      {field.type === "select" ? (
-                        <select
-                          name={field.label}
-                          value={formData[field.label] || ""}
-                          onChange={handleChange}
-                          className="w-full p-4 rounded-xl border border-[#E7DFD2] bg-[#FAF7F2] outline-none focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 transition"
-                        >
-                          <option value="">Select option</option>
-                          {field.options?.map((option) => (
-                            <option key={option} value={option}>
-                              {option}
-                            </option>
-                          ))}
-                        </select>
-                      ) : field.type === "file" ? (
-                        <label className="w-full p-4 rounded-xl border border-dashed border-[#0F766E]/50 bg-[#FAF7F2] outline-none flex items-center gap-3 cursor-pointer hover:bg-white transition">
-                          <FaUpload className="text-[#0F766E]" />
-                          <span className="text-[#1F2937]/70">
-                            {formData[field.label] || "Upload file"}
-                          </span>
-
-                          <input
-                            type="file"
-                            className="hidden"
-                            onChange={(e) => handleFileChange(e, field.label)}
-                          />
-                        </label>
-                      ) : field.type === "tel" ? (
-                        <div className="flex gap-2">
-                          <select
-                            value={
-                              formData[`${field.label}CountryCode`] || "+91"
-                            }
-                            onChange={(e) =>
-                              setFormData((prev) => ({
-                                ...prev,
-                                [`${field.label}CountryCode`]: e.target.value,
-                              }))
-                            }
-                            className="w-32 shrink-0 p-4 rounded-xl border border-[#E7DFD2] bg-[#FAF7F2] outline-none focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 transition"
-                          >
-                            {countryCodes.map((c) => (
-                              <option
-                                key={`${c.code}-${c.country}`}
-                                value={c.code}
-                              >
-                                {c.code} ({c.country})
-                              </option>
-                            ))}
-                          </select>
-
-                          <input
-                            type="tel"
-                            name={field.label}
-                            value={formData[field.label] || ""}
-                            onChange={handleChange}
-                            placeholder="Phone number"
-                            className="flex-1 p-4 rounded-xl border border-[#E7DFD2] bg-[#FAF7F2] outline-none focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 transition"
-                          />
-                        </div>
-                      ) : (
-                        <input
-                          type={field.type}
-                          name={field.label}
-                          value={formData[field.label] || ""}
-                          onChange={handleChange}
-                          placeholder={field.label}
-                          className="w-full p-4 rounded-xl border border-[#E7DFD2] bg-[#FAF7F2] outline-none focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 transition"
-                        />
-                      )}
-                    </div>
-                  ))}
-
-                  {(textAreas[activeTab] || []).map((area, index) => (
-                    <div key={index} className="md:col-span-2">
-                      <label className="block text-sm font-semibold text-[#0F172A] mb-2">
-                        {area.label}
-                        {area.required && (
-                          <span className="text-[#0F766E]"> *</span>
-                        )}
-                      </label>
-
-                      <textarea
-                        rows={index === 0 ? 7 : 6}
-                        name={area.label}
-                        value={formData[area.label] || ""}
-                        onChange={handleChange}
-                        placeholder={area.placeholder}
-                        className="w-full p-4 rounded-xl border border-[#E7DFD2] bg-[#FAF7F2] outline-none focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 transition"
-                      />
-                    </div>
-                  ))}
-
-                  <div className="md:col-span-2 bg-[#FAF7F2] border border-[#E7DFD2] rounded-2xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <p className="font-semibold text-[#0F172A]">
-                      Confirm that you are not a bot{" "}
-                      <span className="text-[#0F766E]">*</span>
-                    </p>
-
-                    <label className="flex items-center gap-3 bg-white border border-[#E7DFD2] rounded-xl px-5 py-4 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={isBotChecked}
-                        onChange={(e) => setIsBotChecked(e.target.checked)}
-                        className="w-5 h-5"
-                      />
-
-                      <span className="text-sm font-medium">I'm not a bot</span>
-                    </label>
-                  </div>
-
-                  <div className="md:col-span-2 flex flex-wrap gap-4 items-center justify-between pt-3">
-                    <p className="text-sm text-[#1F2937]/60">
-                      Our team will review your inquiry and respond with the
-                      next steps.
-                    </p>
-
-                    <motion.button
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.97 }}
-                      type="submit"
-                      disabled={isSubmitting}
-                      className={`group px-8 py-4 rounded-full font-semibold flex items-center gap-3 transition ${
-                        isSubmitting
-                          ? "bg-[#0F172A]/60 text-white cursor-not-allowed"
-                          : "bg-[#0F172A] hover:bg-[#0F766E] text-white"
-                      }`}
+                    {/* Minimal Line-Art India Gate Icon (New Delhi) */}
+                    <svg
+                      viewBox="0 0 180 88"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-20 w-auto text-[#4E6A8E]"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     >
-                      {isSubmitting ? (
-                        <>
-                          <svg
-                            className="animate-spin h-5 w-5"
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                          >
-                            <circle
-                              className="opacity-25"
-                              cx="12"
-                              cy="12"
-                              r="10"
-                              stroke="currentColor"
-                              strokeWidth="4"
-                            />
-                            <path
-                              className="opacity-75"
-                              fill="currentColor"
-                              d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                            />
-                          </svg>
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          Submit Inquiry
-                          <FaArrowRight className="group-hover:translate-x-1 transition" />
-                        </>
-                      )}
-                    </motion.button>
+                      <line x1="12" y1="78" x2="168" y2="78" />
+                      <rect x="44" y="68" width="92" height="10" />
+                      <rect x="52" y="24" width="76" height="44" />
+                      <line x1="48" y1="24" x2="132" y2="24" />
+                      <rect x="56" y="16" width="68" height="8" />
+                      <rect x="68" y="10" width="44" height="6" />
+                      <line x1="78" y1="10" x2="102" y2="10" />
+                      <path d="M74 78V50a16 16 0 0132 0v28" />
+                      <path d="M79 78V51a11 11 0 0122 0v27" />
+                      <line x1="62" y1="30" x2="62" y2="62" />
+                      <line x1="118" y1="30" x2="118" y2="62" />
+                      <line x1="56" y1="36" x2="124" y2="36" />
+                    </svg>
                   </div>
-                </form>
-              </motion.div>
-            </AnimatePresence>
+
+                  {/* Bottom Details Row */}
+                  <div className="flex items-center justify-between gap-4 px-6 py-5">
+                    <div>
+                      <h4 className="font-sans text-lg font-bold tracking-[-0.01em] text-[#0F172A]">
+                        New Delhi
+                      </h4>
+                      <p className="mt-0.5 text-sm text-slate-500">
+                        Delhi NCR, India
+                      </p>
+                    </div>
+                    <span className="rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-600">
+                      IST (UTC+5:30)
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </section>

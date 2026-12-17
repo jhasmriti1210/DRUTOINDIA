@@ -1348,3 +1348,52 @@ System.Threading.Channels.ChannelClosedException: The channel has been closed.
 2026-12-17 02:17:59.552 +05:30 [DBG] Starting: Processing notification exit
 2026-12-17 02:17:59.552 +05:30 [DBG] Starting: Routing Notification exit
 2026-12-17 02:17:59.553 +05:30 [VRB] Converting params for Notification exit to OmniSharp.Extensions.LanguageServer.Protocol.Models.ExitParams
+2026-12-17 13:48:56.252 +05:30 [INF] This only goes file...
+2026-12-17 13:48:56.811 +05:30 [INF] Foo
+2026-12-17 13:48:56.934 +05:30 [DBG] Finding descriptors for initialize
+2026-12-17 13:48:57.177 +05:30 [DBG] Queueing "Serial":initialize:0 request for processing
+2026-12-17 13:48:57.219 +05:30 [DBG] Starting: Processing request initialize 0
+2026-12-17 13:48:57.222 +05:30 [DBG] Starting: Routing Request (0) initialize
+2026-12-17 13:48:57.227 +05:30 [VRB] Converting params for Request (0) initialize to OmniSharp.Extensions.LanguageServer.Protocol.Models.InternalInitializeParams
+2026-12-17 13:48:57.228 +05:30 [VRB] Converting params for Notification initialize to OmniSharp.Extensions.LanguageServer.Protocol.Models.InternalInitializeParams
+2026-12-17 13:48:57.985 +05:30 [VRB] Response value was OmniSharp.Extensions.LanguageServer.Protocol.Models.InitializeResult
+2026-12-17 13:48:58.002 +05:30 [DBG] Finished: Routing Request (0) initialize in 779ms
+2026-12-17 13:48:58.003 +05:30 [DBG] Finished: Processing request initialize 0 in 782ms
+2026-12-17 13:49:01.517 +05:30 [DBG] Finding descriptors for initialized
+2026-12-17 13:49:01.519 +05:30 [DBG] Queueing "Serial":initialized request for processing
+2026-12-17 13:49:01.526 +05:30 [DBG] Starting: Processing notification initialized
+2026-12-17 13:49:01.526 +05:30 [DBG] Starting: Routing Notification initialized
+2026-12-17 13:49:01.527 +05:30 [VRB] Converting params for Notification initialized to OmniSharp.Extensions.LanguageServer.Protocol.Models.InitializedParams
+2026-12-17 13:49:01.580 +05:30 [WRN] No ConfigurationItems have been defined, configuration won't surface any configuration from the client!
+2026-12-17 13:49:01.655 +05:30 [DBG] Finished: Routing Notification initialized in 128ms
+2026-12-17 13:49:01.656 +05:30 [DBG] Finished: Processing notification initialized in 129ms
+2026-12-17 14:00:31.444 +05:30 [DBG] Finding descriptors for $/setTrace
+2026-12-17 14:00:31.660 +05:30 [DBG] Swapping from "Serial" to "Parallel"
+2026-12-17 14:00:31.663 +05:30 [DBG] Completing existing request process type "Serial"
+2026-12-17 14:00:31.757 +05:30 [DBG] Queueing "Parallel":$/setTrace request for processing
+2026-12-17 14:00:31.783 +05:30 [DBG] Starting: Processing notification $/setTrace
+2026-12-17 14:00:31.787 +05:30 [DBG] Starting: Routing Notification $/setTrace
+2026-12-17 14:00:31.787 +05:30 [VRB] Converting params for Notification $/setTrace to OmniSharp.Extensions.LanguageServer.Protocol.Models.SetTraceParams
+2026-12-17 14:00:31.854 +05:30 [DBG] Finished: Routing Notification $/setTrace in 65ms
+2026-12-17 14:00:31.855 +05:30 [DBG] Finished: Processing notification $/setTrace in 71ms
+2026-12-17 21:39:14.091 +05:30 [DBG] Finding descriptors for $/setTrace
+2026-12-17 21:39:14.174 +05:30 [DBG] Queueing "Parallel":$/setTrace request for processing
+2026-12-17 21:39:14.191 +05:30 [DBG] Starting: Processing notification $/setTrace
+2026-12-17 21:39:14.192 +05:30 [DBG] Starting: Routing Notification $/setTrace
+2026-12-17 21:39:14.199 +05:30 [VRB] Converting params for Notification $/setTrace to OmniSharp.Extensions.LanguageServer.Protocol.Models.SetTraceParams
+2026-12-17 21:39:14.300 +05:30 [DBG] Finished: Routing Notification $/setTrace in 102ms
+2026-12-17 21:39:14.301 +05:30 [DBG] Finished: Processing notification $/setTrace in 109ms
+2026-12-17 21:43:07.061 +05:30 [DBG] Finding descriptors for $/setTrace
+2026-12-17 21:43:07.078 +05:30 [DBG] Queueing "Parallel":$/setTrace request for processing
+2026-12-17 21:43:07.082 +05:30 [DBG] Starting: Processing notification $/setTrace
+2026-12-17 21:43:07.082 +05:30 [DBG] Starting: Routing Notification $/setTrace
+2026-12-17 21:43:07.083 +05:30 [VRB] Converting params for Notification $/setTrace to OmniSharp.Extensions.LanguageServer.Protocol.Models.SetTraceParams
+2026-12-17 21:43:07.109 +05:30 [DBG] Finished: Routing Notification $/setTrace in 26ms
+2026-12-17 21:43:07.113 +05:30 [DBG] Finished: Processing notification $/setTrace in 30ms
+2026-12-17 21:43:07.114 +05:30 [DBG] Finding descriptors for $/setTrace
+2026-12-17 21:43:07.115 +05:30 [DBG] Queueing "Parallel":$/setTrace request for processing
+2026-12-17 21:43:07.115 +05:30 [DBG] Starting: Processing notification $/setTrace
+2026-12-17 21:43:07.116 +05:30 [DBG] Starting: Routing Notification $/setTrace
+2026-12-17 21:43:07.116 +05:30 [VRB] Converting params for Notification $/setTrace to OmniSharp.Extensions.LanguageServer.Protocol.Models.SetTraceParams
+2026-12-17 21:43:07.118 +05:30 [DBG] Finished: Routing Notification $/setTrace in 1ms
+2026-12-17 21:43:07.118 +05:30 [DBG] Finished: Processing notification $/setTrace in 2ms

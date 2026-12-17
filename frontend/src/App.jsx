@@ -29,6 +29,7 @@ import EditNews from "./components/admin/EditNews";
 import Blog from "./components/userPages/blog";
 import Unsubscribe from "./components/userPages/Unsubscribe";
 import Chatbot from "./components/chatbot/ChatBot";
+import India from "./components/userPages/india";
 
 function App() {
   return (
@@ -40,6 +41,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact-abhishek" element={<ContactAbhishek />} />
+        <Route path="/why-india" element={<India />} />
 
         <Route path="/msme-buyers" element={<MSMEBuyers />} />
         <Route path="/overseas-buyers" element={<OverseasBuyers />} />

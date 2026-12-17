@@ -1,16 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import {
-  FaBars,
-  FaTimes,
-  FaPhoneAlt,
-  FaMapMarkerAlt,
-  FaLinkedinIn,
-  FaInstagram,
-  FaChevronDown,
-  FaGlobe,
-  FaFacebookF,
-} from "react-icons/fa";
+import { FaBars, FaTimes, FaChevronDown } from "react-icons/fa";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -217,6 +207,22 @@ const Navbar = () => {
                     ))}
                   </div>
                 </div>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/why-india"
+                  className={({ isActive }) =>
+                    `relative group text-[15px] font-semibold tracking-wide transition ${
+                      isActive
+                        ? "text-[#0F766E]"
+                        : "text-[#1F2937] hover:text-[#0F766E]"
+                    }`
+                  }
+                >
+                  India
+                  <span className="absolute left-0 -bottom-2 h-[2px] w-0 bg-[#0F766E] transition-all duration-300 group-hover:w-full" />
+                </NavLink>
               </li>
 
               <li>

@@ -77,11 +77,11 @@ const currentYear = new Date().getFullYear();
 
 const Footer = () => {
   return (
-    <footer className="relative bg-[#0F172A] text-white font-['Inter'] overflow-hidden">
+    <footer className="relative bg-[#080E1A] text-white font-['Inter'] overflow-hidden">
       <div className="absolute -top-20 left-0 w-72 h-72 bg-[#0F766E]/20 rounded-full blur-[120px]" />
       <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#FAF7F2]/5 rounded-full blur-[120px]" />
 
-      <div className="max-w-7xl mx-auto px-6 py-10 relative">
+      <div className="max-w-7xl mx-auto px-6 py-12 relative z-10">
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -89,6 +89,7 @@ const Footer = () => {
           viewport={{ once: true, amount: 0.2 }}
           className="grid md:grid-cols-2 lg:grid-cols-5 gap-8"
         >
+          {/* Brand Column */}
           <motion.div variants={fadeUp} className="lg:col-span-1">
             <Link
               to="/"
@@ -125,6 +126,7 @@ const Footer = () => {
             </div>
           </motion.div>
 
+          {/* Buyer Column */}
           <motion.div variants={fadeUp}>
             <h3 className="font-['Playfair_Display'] text-lg font-black mb-4">
               Buyer
@@ -145,6 +147,7 @@ const Footer = () => {
             </ul>
           </motion.div>
 
+          {/* Seller Column */}
           <motion.div variants={fadeUp}>
             <h3 className="font-['Playfair_Display'] text-lg font-black mb-4">
               Seller
@@ -165,6 +168,7 @@ const Footer = () => {
             </ul>
           </motion.div>
 
+          {/* Industries Column */}
           <motion.div variants={fadeUp}>
             <h3 className="font-['Playfair_Display'] text-lg font-black mb-4">
               Industries
@@ -191,20 +195,6 @@ const Footer = () => {
               Company
             </h3>
 
-            {/* Address
-            <div className="mb-4">
-              <div className="flex gap-2">
-                <span className="text-[#5EEAD4] mt-1 shrink-0 text-sm">
-                  <FaMapMarkerAlt />
-                </span>
-                <p className="text-sm text-white/70 leading-relaxed">
-                  Innov8 Okhla 211, Okhla Industrial Estate Phase 3, New Delhi -
-                  110020
-                </p>
-              </div>
-            </div> */}
-
-            {/* Careers — heading link */}
             <div className="mb-3">
               <motion.div whileHover={{ x: 4 }}>
                 <Link
@@ -227,7 +217,6 @@ const Footer = () => {
               </motion.div>
             </div>
 
-            {/* Contact Abhishek — heading link */}
             <div>
               <motion.div whileHover={{ x: 4 }}>
                 <Link
@@ -242,7 +231,8 @@ const Footer = () => {
         </motion.div>
       </div>
 
-      <div className="border-t border-white/10 relative">
+      {/* Bottom Legal Bar */}
+      <div className="border-t border-white/10 relative z-10">
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-2">
           <p className="text-white/50 text-xs">
             Copyright © {currentYear} DRUTO. All rights reserved.
@@ -268,7 +258,6 @@ const Footer = () => {
                 Privacy
               </Link>
             </motion.div>
-
             <motion.div whileHover={{ y: -2 }}>
               <Link
                 to="/security-policy"
@@ -287,6 +276,16 @@ const Footer = () => {
             </motion.div>
           </div>
         </div>
+      </div>
+
+      {/* Giant Edge-to-Edge Cropped Wordmark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none overflow-hidden pt-4 relative z-0"
+      >
+        <p className="-mb-[0.18em] text-center font-['Inter'] text-[22vw] font-extrabold uppercase leading-[0.82] tracking-[-0.04em] text-[#172133]">
+          DRUTO
+        </p>
       </div>
     </footer>
   );

@@ -238,7 +238,7 @@ const Footer = () => {
             Copyright © {currentYear} DRUTO. All rights reserved.
           </p>
           <p className="text-white/50 text-xs">
-            DRUTO is brand of DRUTO INDIA PVT LTD. CIN: U62020DL2026PTC465572
+            DRUTO is a brand of DRUTO INDIA PVT LTD. CIN: U62020DL2026PTC465572
           </p>
 
           <div className="flex gap-4 text-white/50 text-xs">

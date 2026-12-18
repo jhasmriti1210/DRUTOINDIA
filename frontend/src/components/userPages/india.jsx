@@ -17,18 +17,27 @@ const THEME = {
 };
 
 /**
- * IMAGE SLOTS — Self-host in /public/images/ before production deployment.
+ * IMAGE SLOTS — Direct live URLs (no local /public/images/ folder needed).
  */
 const IMAGES = {
   cta: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?fm=jpg&q=80&w=2600&auto=format&fit=crop",
   hero: "https://images.unsplash.com/photo-1768731764924-b28d34aaadfc?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-  heritage1:
-    "https://cdn.shopify.com/s/files/1/0503/5442/1920/files/4-min_480x480.png?v=1706601458",
-  heritage2:
+  heritageTextiles:
     "https://www.cms.adityabirla.com/uploads/championing_indias_handloom_artisans_tn_832e23a8b4.webp",
-  heritage3: "https://www.mmindia.co.in/files/2022/julyaugust/Blog_01.jpg",
-  heritage4:
-    "https://www.dgcrane.com/wp-content/uploads/2024/05/1Port-Crane-navigation-chart-scaled.jpg?w=1000",
+  heritageSustainable:
+    "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+  heritageJewellery:
+    "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+  heritageHandicrafts:
+    "https://images.unsplash.com/photo-1599661046289-e31897846e41?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+  heritageSpices:
+    "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+  heritageLeather:
+    "https://images.unsplash.com/photo-1473188588951-666fce8e7c68?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+  heritageAyush:
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+  heritageEngineering:
+    "https://cdn.shopify.com/s/files/1/0503/5442/1920/files/4-min_480x480.png?v=1706601458",
   capFactory: "https://www.mmindia.co.in/files/2022/julyaugust/Blog_01.jpg",
   capQC:
     "https://goaudits.com/wp-content/uploads/2025/04/Quality-Control-Inspection-Report.jpg",
@@ -135,36 +144,64 @@ const stagger = {
 };
 
 /**
- * STAGE 1: Historical Foundations -> Connecting India's past to today's industrial DNA
+ * STAGE 1: Historical Foundations -> All 8 Industry Sectors
  */
 const HERITAGE_MILESTONES = [
   {
-    era: "c. 400 CE",
-    title: "Craft That Lasts",
+    era: "c. 2500 BCE · Textiles & Apparel",
+    title: "The Indus Cotton Pioneers",
     description:
-      "Delhi’s Iron Pillar has stood outdoors for ~1,600 years with minimal rust—an early benchmark in material precision.",
-    image: IMAGES.heritage1,
+      "The Indus Valley was among the first to spin, weave, and dye cotton—founding India’s global textile legacy.",
+    image: IMAGES.heritageTextiles,
   },
   {
-    era: "Centuries Ago",
-    title: "Global Trade Networks",
+    era: "1730 · Khejarli · Sustainable Packaging",
+    title: "Khejarli 1730: Early Forest Conservation",
     description:
-      "Indian textiles, wootz steel, and natural goods traveled across sea routes long before modern container shipping.",
-    image: IMAGES.heritage2,
+      "The Bishnoi stand in Khejarli championed tree preservation—a mindset alive today in India’s tree-free bagasse and fiber packaging.",
+    image: IMAGES.heritageSustainable,
   },
   {
-    era: "20th Century",
-    title: "Cluster-Based Industry",
+    era: "Surat, Gujarat · Jewellery",
+    title: "Where the World’s Diamonds Shine",
     description:
-      "Specialized manufacturing belts emerged across states, concentrating tooling, raw materials, and skilled hands.",
-    image: IMAGES.heritage3,
+      "Surat cuts and polishes most of the world’s diamonds, pairing with Jaipur’s colored gemstones to supply global collections.",
+    image: IMAGES.heritageJewellery,
   },
   {
-    era: "Today",
-    title: "Export-Ready Scale",
+    era: "Jaipur, Rajasthan · Handicrafts & Décor",
+    title: "Crafted in the Pink City",
     description:
-      "Modern Indian factories and major ports now supply global buyers across packaging, textiles, engineering, and more.",
-    image: IMAGES.heritage4,
+      "Jaipur’s master artisans—alongside Jodhpur and Moradabad—turn block printing, carved stone, and metalwork into global décor.",
+    image: IMAGES.heritageHandicrafts,
+  },
+  {
+    era: "Malabar Coast, Kerala · Spices & Wellness",
+    title: "The Original Spice Route",
+    description:
+      "For millennia, Kerala drew global traders for black pepper, cardamom, and turmeric—now exported as lab-tested superfoods.",
+    image: IMAGES.heritageSpices,
+  },
+  {
+    era: "Agra, UP · Leather & Light Engineering",
+    title: "Heritage of Fine Finishing",
+    description:
+      "Alongside Kanpur’s tanneries and Jalandhar’s toolmakers, Agra delivers durable leather goods and hardware at global scale.",
+    image: IMAGES.heritageLeather,
+  },
+  {
+    era: "c. 1500 BCE · Ayush & Personal Care",
+    title: "Roots of Ayurveda",
+    description:
+      "Ancient texts documented thousands of herbs and botanical oils centuries before modern clean-label skincare existed.",
+    image: IMAGES.heritageAyush,
+  },
+  {
+    era: "New Delhi · Engineering & Auto Parts",
+    title: "Delhi’s 1,600-Year-Old Iron Pillar",
+    description:
+      "Standing outdoors with minimal rust, the Iron Pillar reflects the metallurgy precision driving India’s modern engineering hubs.",
+    image: IMAGES.heritageEngineering,
   },
 ];
 
@@ -195,8 +232,8 @@ const VISION_PILLARS = [
 const MODERN_CAPABILITIES = [
   { label: "Sourcing", title: "Vetted Factories", image: IMAGES.capFactory },
   { label: "Quality", title: "On-Ground QC", image: IMAGES.capQC },
-  { label: "Tracking", title: "Atlas Milestones", image: IMAGES.capAtlas },
   { label: "Logistics", title: "CHA & Freight", image: IMAGES.capFreight },
+  { label: "Tracking", title: "Atlas Milestones", image: IMAGES.capAtlas },
 ];
 
 const SCALE_METRICS = [
@@ -371,7 +408,7 @@ export default function WhyIndiaPage() {
         </div>
       </section>
 
-      {/* 2. HISTORY: Systematic Full-Width 50/50 Split Rows */}
+      {/* 2. HISTORY: Full-Width Background Image Bands with Text Overlay */}
       <section
         className="border-b"
         style={{ backgroundColor: THEME.bgPrimary, borderColor: THEME.border }}
@@ -404,16 +441,17 @@ export default function WhyIndiaPage() {
                 className="mt-4 max-w-xl text-[15px] leading-[1.7] sm:text-base"
                 style={{ color: THEME.textSecondary }}
               >
-                Four chapters showing how India’s craft and trade traditions
+                Eight sectors showing how India’s craft and trade traditions
                 evolved into today’s export manufacturing base.
               </p>
             </motion.div>
           </div>
         </div>
 
-        <div className="divide-y" style={{ borderColor: THEME.border }}>
+        {/* Full-Width Stacked Image + Text Overlay Rows */}
+        <div className="w-full divide-y divide-white/10">
           {HERITAGE_MILESTONES.map((item, idx) => {
-            const isReversed = idx % 2 !== 0;
+            const alignRight = idx % 2 !== 0;
 
             return (
               <motion.article
@@ -422,58 +460,50 @@ export default function WhyIndiaPage() {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
                 variants={fadeUp}
-                className="grid w-full grid-cols-1 md:grid-cols-2"
-                style={{ borderColor: THEME.border }}
+                className="group relative flex min-h-[420px] w-full items-center overflow-hidden bg-[#0B1220] md:min-h-[500px]"
               >
-                <div
-                  className={`relative aspect-[4/3] w-full overflow-hidden bg-slate-200 md:aspect-auto md:min-h-[480px] ${
-                    isReversed ? "md:order-2" : "md:order-1"
-                  }`}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-full w-full object-cover transition duration-700 ease-out hover:scale-105"
-                  />
-                </div>
+                {/* Full-Width Background Image */}
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                />
 
+                {/* Editorial Gradient Scrim for sharp text contrast */}
                 <div
-                  className={`flex items-center ${
-                    isReversed ? "md:order-1" : "md:order-2"
+                  className={`absolute inset-0 ${
+                    alignRight
+                      ? "bg-gradient-to-l from-[#0B1220]/90 via-[#0B1220]/65 to-[#0B1220]/25"
+                      : "bg-gradient-to-r from-[#0B1220]/90 via-[#0B1220]/65 to-[#0B1220]/25"
                   }`}
-                  style={{ backgroundColor: THEME.bgSurface }}
-                >
-                  <div className="w-full max-w-2xl px-8 py-14 sm:px-12 lg:px-16">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className="font-mono text-xl font-medium tabular-nums tracking-wider"
-                        style={{ color: THEME.accent }}
-                      >
+                />
+
+                {/* Text Content Directly Over Image */}
+                <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+                  <div
+                    className={`max-w-xl ${
+                      alignRight ? "md:ml-auto md:text-right" : ""
+                    }`}
+                  >
+                    <div
+                      className={`flex items-center gap-3 ${
+                        alignRight ? "md:justify-end" : ""
+                      }`}
+                    >
+                      <span className="font-mono text-lg font-semibold tabular-nums tracking-wider text-teal-300">
                         0{idx + 1}
                       </span>
-                      <span
-                        className="h-px w-6 shrink-0"
-                        style={{ backgroundColor: THEME.border }}
-                      />
-                      <span
-                        className="whitespace-nowrap text-[18px] font-bold uppercase tracking-[0.18em]"
-                        style={{ color: THEME.textSecondary }}
-                      >
+                      <span className="h-px w-6 shrink-0 bg-white/35" />
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-slate-200 sm:text-sm">
                         {item.era}
                       </span>
                     </div>
 
-                    <h3
-                      className="mt-5 font-serif text-3xl font-medium tracking-[-0.02em] sm:text-4xl md:leading-[1.15]"
-                      style={{ color: THEME.textPrimary }}
-                    >
+                    <h3 className="mt-4 font-serif text-3xl font-medium tracking-[-0.02em] text-white sm:text-4xl md:text-[2.6rem] md:leading-[1.12]">
                       {item.title}
                     </h3>
 
-                    <p
-                      className="mt-5 text-[15px] leading-[1.8] sm:text-base"
-                      style={{ color: THEME.textSecondary }}
-                    >
+                    <p className="mt-4 text-[15px] leading-[1.8] text-slate-200 sm:text-base">
                       {item.description}
                     </p>
                   </div>
@@ -1121,24 +1151,26 @@ export default function WhyIndiaPage() {
                   borderColor: "rgba(94,234,212,0.22)",
                 }}
               >
+                {/* Background Image */}
                 <img
                   src={IMAGES.cta}
                   alt="Druto India global export port logistics"
-                  className="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-1000 ease-out group-hover:scale-105"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-1000 ease-out group-hover:scale-105"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220]/95 via-[#0B1220]/82 to-[#0B1220]/55" />
+                {/* Deep Editorial Gradient Overlay */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B1220]/95 via-[#0B1220]/82 to-[#0B1220]/55" />
 
+                {/* Subtle Teal Ambient Glow */}
                 <div
                   className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full opacity-20 blur-3xl"
                   style={{ backgroundColor: THEME.accent }}
                 />
 
+                {/* Content Row */}
                 <div className="relative z-10 flex w-full flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-                  <div
-                    className="max-w-md"
-                    style={{ transform: "translateZ(18px)" }}
-                  >
+                  {/* Left: Concise Editorial Copy */}
+                  <div className="max-w-md">
                     <div className="flex items-center gap-2.5">
                       <span className="h-px w-6 bg-teal-400/80" />
                       <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-300">
@@ -1154,10 +1186,9 @@ export default function WhyIndiaPage() {
                     </p>
                   </div>
 
-                  <div
-                    className="w-full max-w-md"
-                    style={{ transform: "translateZ(24px)" }}
-                  >
+                  {/* Right: Stacked Functional Button Group */}
+                  <div className="relative z-20 w-full max-w-md pointer-events-auto">
+                    {/* 1. Book a 20-minute call */}
                     <Link
                       to="/contact?tab=call"
                       className="flex w-full items-center justify-center gap-2.5 rounded-md bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-100 active:scale-[0.99]"
@@ -1175,17 +1206,16 @@ export default function WhyIndiaPage() {
                           d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                         />
                       </svg>
-                      Book a 20-minute call
+                      Schedule a 20-minute call
                     </Link>
 
+                    {/* 2–4. WhatsApp | Email | Call */}
                     <div className="mt-2.5 grid grid-cols-3 gap-2.5">
-                      <motion.a
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                        href="https://wa.me/919220475166"
+                      <a
+                        href="https://wa.me/919220475166?text=Hi%20Druto%20India%2C%20I%20would%20like%20to%20discuss%20sourcing%20from%20India."
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/15 sm:text-sm"
+                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/15 active:scale-[0.98] sm:text-sm"
                       >
                         <svg
                           className="h-4 w-4 shrink-0 text-slate-200"
@@ -1201,13 +1231,11 @@ export default function WhyIndiaPage() {
                           />
                         </svg>
                         WhatsApp
-                      </motion.a>
+                      </a>
 
-                      <motion.a
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                        href="mailto:info@drutoindia.com"
-                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/15 sm:text-sm"
+                      <a
+                        href="mailto:info@drutoindia.com?subject=Sourcing%20Inquiry%20-%20Druto%20India"
+                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/15 active:scale-[0.98] sm:text-sm"
                       >
                         <svg
                           className="h-4 w-4 shrink-0 text-slate-200"
@@ -1223,13 +1251,11 @@ export default function WhyIndiaPage() {
                           />
                         </svg>
                         Email
-                      </motion.a>
+                      </a>
 
-                      <motion.a
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.98 }}
+                      <a
                         href="tel:+919220475166"
-                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/15 sm:text-sm"
+                        className="flex items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/[0.06] px-3 py-2.5 text-xs font-medium text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/15 active:scale-[0.98] sm:text-sm"
                       >
                         <svg
                           className="h-4 w-4 shrink-0 text-slate-200"
@@ -1245,7 +1271,7 @@ export default function WhyIndiaPage() {
                           />
                         </svg>
                         Call
-                      </motion.a>
+                      </a>
                     </div>
                   </div>
                 </div>

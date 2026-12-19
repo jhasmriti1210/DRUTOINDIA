@@ -25,7 +25,7 @@ const IMAGES = {
   heritageTextiles:
     "https://www.cms.adityabirla.com/uploads/championing_indias_handloom_artisans_tn_832e23a8b4.webp",
   heritageSustainable:
-    "https://images.unsplash.com/photo-1511497584788-876760111969?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Khejarli 1730 — ancient, moody forest / sacred grove conservation
+    "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?fm=jpg&q=80&w=2200&auto=format&fit=crop",
   heritageJewellery:
     "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Surat & Jaipur — antique heirloom gold & gemstone craftsmanship
   heritageHandicrafts:
@@ -206,27 +206,6 @@ const HERITAGE_MILESTONES = [
 ];
 
 /**
- * STAGE 2: Our Vision -> Bridging heritage into structured global trade
- */
-const VISION_PILLARS = [
-  {
-    step: "Past",
-    title: "Capability was never missing",
-    text: "India has always had skilled makers, raw materials, and competitive production depth.",
-  },
-  {
-    step: "Gap",
-    title: "Global buyers needed trust",
-    text: "Fragmented vendors, inconsistent QC, and export paperwork kept great factories hidden.",
-  },
-  {
-    step: "Druto India",
-    title: "One accountable bridge",
-    text: "We connect India’s industrial heritage to modern buyers with managed, transparent execution.",
-  },
-];
-
-/**
  * STAGE 3: Druto India Execution Today
  */
 const MODERN_CAPABILITIES = [
@@ -237,52 +216,95 @@ const MODERN_CAPABILITIES = [
 ];
 
 const SCALE_METRICS = [
-  { value: "8+", label: "Core verticals" },
-  { value: "5-Step", label: "Managed pipeline" },
-  { value: "NDA + QC", label: "Risk controls" },
-  { value: "Udyam", label: "Startup India recognized" },
+  { value: "$582B+", label: "Annual manufacturing output (FY26)" },
+  { value: "$441B+", label: "Merchandise exports shipped globally" },
+  { value: "27M+", label: "Skilled manufacturing workforce" },
+  { value: "24", label: "Core industrial sub-sectors" },
 ];
 
 const CLUSTERS = [
+  // Batch 1 — First 8 (1 per sector)
   {
-    city: "Delhi NCR",
-    state: "Delhi / UP / Haryana",
-    focus: "Packaging, apparel, handicrafts & light engineering",
+    city: "Tiruppur",
+    state: "Tamil Nadu · Apparel SEZ",
+    focus: "Knitted garments, cotton t-shirts & activewear",
   },
   {
-    city: "Ahmedabad & Surat",
-    state: "Gujarat",
-    focus: "Textiles, packaging, chemicals & engineering goods",
+    city: "Mundra SEZ",
+    state: "Gujarat · Multi-Product SEZ",
+    focus: "Compostable bagasse tableware, kraft & corrugated boxes",
   },
   {
-    city: "Mumbai & Pune",
-    state: "Maharashtra",
-    focus: "Auto parts, precision engineering & JNPT port gateway",
+    city: "SEEPZ, Mumbai",
+    state: "Maharashtra · Gems & Jewellery SEZ",
+    focus: "Diamond-studded gold, silver & fashion jewellery",
   },
   {
-    city: "Chennai & Tiruppur",
-    state: "Tamil Nadu",
-    focus: "Apparel, leather, industrial goods & southern ports",
+    city: "Moradabad SEZ",
+    state: "Uttar Pradesh · Handicrafts SEZ",
+    focus: "Brassware, metal home décor, lanterns & tabletop items",
   },
   {
-    city: "Jaipur & Jodhpur",
-    state: "Rajasthan",
-    focus: "Handicrafts, home décor, textiles & jewellery",
+    city: "CSEZ, Kochi",
+    state: "Kerala · Spices & Food SEZ",
+    focus: "Black pepper, cardamom, spice extracts & oleoresins",
   },
   {
-    city: "Bengaluru",
-    state: "Karnataka",
-    focus: "Apparel, precision components & wellness products",
+    city: "Ranipet / Chennai",
+    state: "Tamil Nadu · Leather SEZ",
+    focus: "Finished leather, shoes, bags & accessories",
   },
   {
-    city: "Ludhiana & Jalandhar",
-    state: "Punjab",
-    focus: "Knitwear, hand tools & light engineering",
+    city: "Baddi / Haridwar",
+    state: "HP & Uttarakhand · Herbal Belt",
+    focus: "Ayurvedic formulations, herbal oils, skincare & supplements",
   },
   {
-    city: "Kolkata",
-    state: "West Bengal",
-    focus: "Jute, leather goods, tea & eastern export corridor",
+    city: "Sri City SEZ",
+    state: "Andhra Pradesh · Engineering / Auto",
+    focus: "Precision auto components, machined metal parts & assemblies",
+  },
+
+  // Batch 2 — Next 8 (2nd per sector)
+  {
+    city: "Surat",
+    state: "Gujarat · Textile Park & SEZ",
+    focus: "Polyester/synthetic fabrics, sarees & home textiles",
+  },
+  {
+    city: "Noida SEZ",
+    state: "Uttar Pradesh · Multi-Product / Paper",
+    focus: "Paper bags, molded fiber & eco-friendly food cartons",
+  },
+  {
+    city: "Sitapura, Jaipur",
+    state: "Rajasthan · Gems & Jewellery SEZ",
+    focus: "Colored gemstones, semi-precious & imitation jewellery",
+  },
+  {
+    city: "Jodhpur",
+    state: "Rajasthan · Handicrafts & Woodcraft",
+    focus: "Solid wood furniture, carved décor & iron-wood accents",
+  },
+  {
+    city: "VSEZ, Visakhapatnam",
+    state: "Andhra Pradesh · Agri / Food SEZ",
+    focus: "Turmeric, chilli powder, dehydrated botanicals & superfoods",
+  },
+  {
+    city: "Kanpur–Unnao / Agra",
+    state: "Uttar Pradesh · Leather Zone",
+    focus: "Saddlery, safety boots, belts & finished leather goods",
+  },
+  {
+    city: "Pithampur, Indore",
+    state: "Madhya Pradesh · Pharma / Herbal SEZ",
+    focus: "Herbal extracts, personal care liquids & natural cosmetics",
+  },
+  {
+    city: "Chakan / Pune",
+    state: "Maharashtra · Auto & Engineering",
+    focus: "Castings, forgings, fasteners & industrial auto parts",
   },
 ];
 
@@ -480,179 +502,6 @@ export default function WhyIndiaPage() {
         </div>
       </section>
 
-      {/* 3. THE BRIDGE: Connecting History -> Vision -> Druto India */}
-      <section
-        className="relative overflow-hidden border-b py-24 md:py-28"
-        style={{ backgroundColor: THEME.bgSurface, borderColor: THEME.border }}
-      >
-        <div className="mx-auto max-w-6xl px-6">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeUp}
-            className="max-w-3xl"
-          >
-            <div className="flex items-center gap-3">
-              <span
-                className="h-px w-8"
-                style={{ backgroundColor: THEME.accent }}
-              />
-              <p
-                className="text-[20px] font-extrabold uppercase tracking-[0.24em]"
-                style={{ color: THEME.accent }}
-              >
-                02 · Our Vision
-              </p>
-            </div>
-            <h2
-              className="mt-4 font-serif text-3xl font-bold tracking-[-0.02em] sm:text-4xl md:text-[2.75rem] md:leading-[1.12]"
-              style={{ color: THEME.textPrimary }}
-            >
-              From heritage to modern execution
-            </h2>
-            <p
-              className="mt-4 max-w-2xl text-[15px] leading-[1.75] sm:text-base"
-              style={{ color: THEME.textSecondary }}
-            >
-              Our vision is simple: make sourcing from India as predictable and
-              transparent as ordering domestically—honoring the skill of Indian
-              makers while meeting modern global supply standards.
-            </p>
-          </motion.div>
-
-          <div className="relative mt-16">
-            <div
-              className="pointer-events-none absolute left-10 right-10 top-10 hidden h-px md:block"
-              style={{
-                background: `linear-gradient(90deg, ${THEME.border}, ${THEME.accent}, ${THEME.bgDark})`,
-              }}
-            />
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
-              variants={stagger}
-              className="relative grid gap-6 md:grid-cols-3 md:items-stretch"
-            >
-              {VISION_PILLARS.map((pillar, i) => {
-                const isDruto = i === 2;
-
-                return (
-                  <motion.div
-                    key={pillar.step}
-                    variants={fadeUp}
-                    className="h-full"
-                  >
-                    <TiltCard maxTilt={5} className="group h-full">
-                      <article
-                        className="relative flex h-full flex-col overflow-hidden rounded-3xl border p-8 transition-shadow duration-300 sm:p-9"
-                        style={{
-                          backgroundColor: isDruto
-                            ? THEME.bgDark
-                            : THEME.bgPrimary,
-                          borderColor: isDruto
-                            ? "rgba(94,234,212,0.22)"
-                            : THEME.border,
-                          color: isDruto ? "#FFFFFF" : THEME.textPrimary,
-                          boxShadow: isDruto
-                            ? "0 24px 60px -18px rgba(15,23,42,0.45)"
-                            : "0 14px 34px -14px rgba(15,23,42,0.1)",
-                        }}
-                      >
-                        {isDruto && (
-                          <div
-                            className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-25 blur-3xl"
-                            style={{ backgroundColor: THEME.accent }}
-                          />
-                        )}
-
-                        <div
-                          className="relative flex items-center justify-between"
-                          style={{ transform: "translateZ(18px)" }}
-                        >
-                          <div className="flex items-center gap-3">
-                            <span
-                              className="flex h-8 w-8 items-center justify-center rounded-full font-mono text-xs font-semibold tabular-nums"
-                              style={{
-                                backgroundColor: isDruto
-                                  ? "rgba(20,184,166,0.18)"
-                                  : THEME.bgSurface,
-                                color: isDruto ? "#5EEAD4" : THEME.accent,
-                                border: `1px solid ${
-                                  isDruto
-                                    ? "rgba(94,234,212,0.35)"
-                                    : THEME.border
-                                }`,
-                              }}
-                            >
-                              0{i + 1}
-                            </span>
-                            <span
-                              className="text-[11px] font-bold uppercase tracking-[0.22em]"
-                              style={{
-                                color: isDruto ? "#5EEAD4" : THEME.accent,
-                              }}
-                            >
-                              {pillar.step}
-                            </span>
-                          </div>
-
-                          {!isDruto && (
-                            <span
-                              className="hidden text-sm opacity-45 md:inline"
-                              style={{ color: THEME.textSecondary }}
-                            >
-                              →
-                            </span>
-                          )}
-                        </div>
-
-                        <div
-                          className="my-6 h-px w-full"
-                          style={{
-                            backgroundColor: isDruto
-                              ? "rgba(255,255,255,0.1)"
-                              : THEME.border,
-                          }}
-                        />
-
-                        <div
-                          className="relative flex flex-1 flex-col"
-                          style={{ transform: "translateZ(22px)" }}
-                        >
-                          <h3 className="font-serif text-2xl font-medium tracking-[-0.015em] leading-[1.2]">
-                            {pillar.title}
-                          </h3>
-                          <p
-                            className="mt-4 text-[15px] leading-[1.75]"
-                            style={{
-                              color: isDruto ? "#CBD5E1" : THEME.textSecondary,
-                            }}
-                          >
-                            {pillar.text}
-                          </p>
-
-                          {isDruto && (
-                            <div className="mt-auto pt-7">
-                              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
-                                <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
-                                Managed End-to-End
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      </article>
-                    </TiltCard>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
       {/* 4. DRUTO INDIA TODAY: Execution on the ground */}
       <section
         className="relative overflow-hidden border-b py-24 md:py-28"
@@ -673,7 +522,7 @@ export default function WhyIndiaPage() {
                   style={{ backgroundColor: THEME.accent }}
                 />
                 <p
-                  className="text-[11px] font-semibold uppercase tracking-[0.24em]"
+                  className="text-[20px] font-extrabold uppercase tracking-[0.24em]"
                   style={{ color: THEME.accent }}
                 >
                   03 · India Today
@@ -756,7 +605,7 @@ export default function WhyIndiaPage() {
         </div>
       </section>
 
-      {/* 5. Operating Framework (Rich Dark 3D Contrast Band) */}
+      {/* 5. India at Scale (Rich Dark 3D Contrast Band) */}
       <section
         className="relative overflow-hidden border-b py-24 md:py-28"
         style={{
@@ -789,13 +638,13 @@ export default function WhyIndiaPage() {
           >
             <div className="flex items-center justify-center gap-3">
               <span className="h-px w-8 bg-teal-400/70" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-teal-300">
-                Operating Framework
+              <p className="text-[20px] font-extrabold uppercase tracking-[0.24em] text-teal-300">
+                03 · India at Scale
               </p>
               <span className="h-px w-8 bg-teal-400/70" />
             </div>
             <h2 className="mt-4 font-serif text-3xl font-medium tracking-[-0.02em] text-white sm:text-4xl">
-              Built on clear standards from day one
+              What India makes at global scale
             </h2>
           </motion.div>
 
@@ -844,7 +693,7 @@ export default function WhyIndiaPage() {
         </div>
       </section>
 
-      {/* 6. Manufacturing Clusters (Top Export States We Source From) */}
+      {/* 6. Manufacturing Clusters (16 SEZs & Export Hubs — First 8 then 8) */}
       <section
         className="border-b py-24 md:py-28"
         style={{ backgroundColor: THEME.bgPrimary, borderColor: THEME.border }}
@@ -864,7 +713,7 @@ export default function WhyIndiaPage() {
                   style={{ backgroundColor: THEME.accent }}
                 />
                 <p
-                  className="text-[11px] font-semibold uppercase tracking-[0.24em]"
+                  className="text-[20px] font-extrabold uppercase tracking-[0.24em]"
                   style={{ color: THEME.accent }}
                 >
                   04 · Export Footprint
@@ -880,9 +729,9 @@ export default function WhyIndiaPage() {
                 className="mt-4 max-w-xl text-[15px] leading-[1.75] sm:text-base"
                 style={{ color: THEME.textSecondary }}
               >
-                We source directly from India’s leading export-producing states,
-                where specialized clusters, raw materials, and port connectivity
-                already exist.
+                We source directly from India’s leading SEZs and
+                export-producing clusters, where specialized skills, raw
+                materials, and port connectivity already exist.
               </p>
             </div>
 
@@ -898,83 +747,189 @@ export default function WhyIndiaPage() {
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: THEME.accent }}
               />
-              8 Key Export Hubs
+              16 Key SEZs &amp; Export Hubs
             </div>
           </motion.div>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={stagger}
-            className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {CLUSTERS.map((cluster, idx) => (
-              <motion.div
-                key={cluster.city}
-                variants={fadeUp}
-                className="h-full"
+          {/* Batch 1: First 8 Zones */}
+          <div className="mt-14">
+            <div className="mb-6 flex items-center gap-3">
+              <span
+                className="text-[11px] font-bold uppercase tracking-[0.22em]"
+                style={{ color: THEME.accent }}
               >
-                <TiltCard maxTilt={7} className="group h-full">
-                  <article
-                    className="flex h-full flex-col rounded-2xl border p-6 shadow-[0_12px_30px_-14px_rgba(15,23,42,0.12)] transition-all duration-300 group-hover:border-teal-600/45 group-hover:shadow-[0_22px_44px_-14px_rgba(15,118,110,0.22)]"
-                    style={{
-                      backgroundColor: THEME.bgSurface,
-                      borderColor: THEME.border,
-                    }}
-                  >
-                    <div
-                      className="flex items-center justify-between"
-                      style={{ transform: "translateZ(14px)" }}
-                    >
-                      <span
-                        className="font-mono text-[11px] font-medium tabular-nums"
-                        style={{ color: THEME.accent }}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <span
-                        className="h-1.5 w-1.5 rounded-full opacity-50 transition-opacity group-hover:opacity-100"
-                        style={{ backgroundColor: THEME.accent }}
-                      />
-                    </div>
+                Primary Hubs · 01–08
+              </span>
+              <span
+                className="h-px flex-1"
+                style={{ backgroundColor: THEME.border }}
+              />
+            </div>
 
-                    <div
-                      className="mt-4"
-                      style={{ transform: "translateZ(20px)" }}
-                    >
-                      <h3
-                        className="font-serif text-xl font-medium tracking-[-0.01em]"
-                        style={{ color: THEME.textPrimary }}
-                      >
-                        {cluster.city}
-                      </h3>
-                      <p
-                        className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.16em]"
-                        style={{ color: THEME.accent }}
-                      >
-                        {cluster.state}
-                      </p>
-                    </div>
-
-                    <div
-                      className="my-4 h-px w-full"
-                      style={{ backgroundColor: THEME.border }}
-                    />
-                    <p
-                      className="text-xs leading-relaxed"
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              variants={stagger}
+              className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {CLUSTERS.slice(0, 8).map((cluster, idx) => (
+                <motion.div
+                  key={cluster.city}
+                  variants={fadeUp}
+                  className="h-full"
+                >
+                  <TiltCard maxTilt={7} className="group h-full">
+                    <article
+                      className="flex h-full flex-col rounded-2xl border p-6 shadow-[0_12px_30px_-14px_rgba(15,23,42,0.12)] transition-all duration-300 group-hover:border-teal-600/45 group-hover:shadow-[0_22px_44px_-14px_rgba(15,118,110,0.22)]"
                       style={{
-                        color: THEME.textSecondary,
-                        transform: "translateZ(12px)",
+                        backgroundColor: THEME.bgSurface,
+                        borderColor: THEME.border,
                       }}
                     >
-                      {cluster.focus}
-                    </p>
-                  </article>
-                </TiltCard>
-              </motion.div>
-            ))}
-          </motion.div>
+                      <div
+                        className="flex items-center justify-between"
+                        style={{ transform: "translateZ(14px)" }}
+                      >
+                        <span
+                          className="font-mono text-[11px] font-medium tabular-nums"
+                          style={{ color: THEME.accent }}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span
+                          className="h-1.5 w-1.5 rounded-full opacity-50 transition-opacity group-hover:opacity-100"
+                          style={{ backgroundColor: THEME.accent }}
+                        />
+                      </div>
+
+                      <div
+                        className="mt-4"
+                        style={{ transform: "translateZ(20px)" }}
+                      >
+                        <h3
+                          className="font-serif text-xl font-medium tracking-[-0.01em]"
+                          style={{ color: THEME.textPrimary }}
+                        >
+                          {cluster.city}
+                        </h3>
+                        <p
+                          className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.16em]"
+                          style={{ color: THEME.accent }}
+                        >
+                          {cluster.state}
+                        </p>
+                      </div>
+
+                      <div
+                        className="my-4 h-px w-full"
+                        style={{ backgroundColor: THEME.border }}
+                      />
+                      <p
+                        className="text-xs leading-relaxed"
+                        style={{
+                          color: THEME.textSecondary,
+                          transform: "translateZ(12px)",
+                        }}
+                      >
+                        {cluster.focus}
+                      </p>
+                    </article>
+                  </TiltCard>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Batch 2: Next 8 Zones */}
+          <div className="mt-14">
+            <div className="mb-6 flex items-center gap-3">
+              <span
+                className="text-[11px] font-bold uppercase tracking-[0.22em]"
+                style={{ color: THEME.accent }}
+              >
+                Secondary Hubs · 09–16
+              </span>
+              <span
+                className="h-px flex-1"
+                style={{ backgroundColor: THEME.border }}
+              />
+            </div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              variants={stagger}
+              className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {CLUSTERS.slice(8, 16).map((cluster, idx) => (
+                <motion.div
+                  key={cluster.city}
+                  variants={fadeUp}
+                  className="h-full"
+                >
+                  <TiltCard maxTilt={7} className="group h-full">
+                    <article
+                      className="flex h-full flex-col rounded-2xl border p-6 shadow-[0_12px_30px_-14px_rgba(15,23,42,0.12)] transition-all duration-300 group-hover:border-teal-600/45 group-hover:shadow-[0_22px_44px_-14px_rgba(15,118,110,0.22)]"
+                      style={{
+                        backgroundColor: THEME.bgSurface,
+                        borderColor: THEME.border,
+                      }}
+                    >
+                      <div
+                        className="flex items-center justify-between"
+                        style={{ transform: "translateZ(14px)" }}
+                      >
+                        <span
+                          className="font-mono text-[11px] font-medium tabular-nums"
+                          style={{ color: THEME.accent }}
+                        >
+                          {String(idx + 9).padStart(2, "0")}
+                        </span>
+                        <span
+                          className="h-1.5 w-1.5 rounded-full opacity-50 transition-opacity group-hover:opacity-100"
+                          style={{ backgroundColor: THEME.accent }}
+                        />
+                      </div>
+
+                      <div
+                        className="mt-4"
+                        style={{ transform: "translateZ(20px)" }}
+                      >
+                        <h3
+                          className="font-serif text-xl font-medium tracking-[-0.01em]"
+                          style={{ color: THEME.textPrimary }}
+                        >
+                          {cluster.city}
+                        </h3>
+                        <p
+                          className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.16em]"
+                          style={{ color: THEME.accent }}
+                        >
+                          {cluster.state}
+                        </p>
+                      </div>
+
+                      <div
+                        className="my-4 h-px w-full"
+                        style={{ backgroundColor: THEME.border }}
+                      />
+                      <p
+                        className="text-xs leading-relaxed"
+                        style={{
+                          color: THEME.textSecondary,
+                          transform: "translateZ(12px)",
+                        }}
+                      >
+                        {cluster.focus}
+                      </p>
+                    </article>
+                  </TiltCard>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -998,7 +953,7 @@ export default function WhyIndiaPage() {
                   style={{ backgroundColor: THEME.accent }}
                 />
                 <p
-                  className="text-[11px] font-semibold uppercase tracking-[0.24em]"
+                  className="text-[20px] font-extrabold uppercase tracking-[0.24em]"
                   style={{ color: THEME.accent }}
                 >
                   05 · Local Presence
@@ -1014,31 +969,10 @@ export default function WhyIndiaPage() {
                 className="mt-5 max-w-xl text-[15px] leading-[1.8] sm:text-base"
                 style={{ color: THEME.textSecondary }}
               >
-                Great Indian manufacturers rarely get seen by global buyers.
-                Operating from our New Delhi headquarters, we work on the ground
-                to benchmark verified suppliers, audit quality, and move
-                shipments cleanly from factory gate to port.
+                Druto verifies factories against our clearly defined,
+                country-specific parameters—helping procurement teams source
+                with complete transparency.
               </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {[
-                  "On-Ground Sourcing",
-                  "Verified Factories",
-                  "Export Desk",
-                ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border px-4 py-1.5 text-xs font-medium"
-                    style={{
-                      backgroundColor: THEME.bgPrimary,
-                      borderColor: THEME.border,
-                      color: THEME.textSecondary,
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
             </div>
 
             <div className="md:col-span-5">

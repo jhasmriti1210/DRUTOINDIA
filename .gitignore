@@ -8,10 +8,10 @@ node_modules
 cd ~/DRUTOINDIA
 git pull origin main
 
-# If you changed backend code:
+
 cd backend && npm install && pm2 restart druto-backend
 
-# If you changed frontend code:
+
 cd ../frontend && npm install && npm run build
 
 

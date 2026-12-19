@@ -31,6 +31,7 @@ import Blog from "./components/userPages/blog";
 import Unsubscribe from "./components/userPages/Unsubscribe";
 import Chatbot from "./components/chatbot/ChatBot";
 import India from "./components/userPages/india";
+import PlatformComingSoon from "./components/userPages/platform";
 
 const PAGE_TITLES = {
   "/": "Druto India · Export Management & Managed Sourcing",
@@ -57,6 +58,7 @@ const PAGE_TITLES = {
     "Sustainable Packaging · Druto India",
   "/admin/news/add": "Add News · Druto India Admin",
   "/admin/news/manage": "Manage News · Druto India Admin",
+  "/platform": "Platform · Coming Soon · Druto India",
 };
 
 function PageTitleUpdater() {
@@ -103,6 +105,8 @@ function App() {
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/aiconsole" element={<Aiconsole />} />
+
+        <Route path="/platform" element={<PlatformComingSoon />} />
         <Route
           path="/products/Textiles-handloom-Apparel"
           element={<TextileProducts />}

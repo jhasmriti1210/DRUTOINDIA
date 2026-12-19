@@ -765,7 +765,7 @@ export default function WhyIndiaPage() {
                 className="mt-4 font-serif text-3xl font-medium tracking-[-0.02em] sm:text-4xl md:text-[2.75rem] md:leading-[1.12]"
                 style={{ color: THEME.textPrimary }}
               >
-                Where the craft lives now
+                Where India Manufactures Today
               </h2>
               <p
                 className="mt-4 max-w-xl text-[15px] leading-[1.75] sm:text-base"

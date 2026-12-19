@@ -225,7 +225,7 @@ const Navbar = () => {
                 </NavLink>
               </li>
 
-              <li>
+              {/* <li>
                 <NavLink
                   to="/blog"
                   className={({ isActive }) =>
@@ -237,6 +237,22 @@ const Navbar = () => {
                   }
                 >
                   Blog
+                  <span className="absolute left-0 -bottom-2 h-[2px] w-0 bg-[#0F766E] transition-all duration-300 group-hover:w-full" />
+                </NavLink>
+              </li> */}
+
+              <li>
+                <NavLink
+                  to="/platform"
+                  className={({ isActive }) =>
+                    `relative group text-[15px] font-semibold tracking-wide transition ${
+                      isActive
+                        ? "text-[#0F766E]"
+                        : "text-[#1F2937] hover:text-[#0F766E]"
+                    }`
+                  }
+                >
+                  Platform
                   <span className="absolute left-0 -bottom-2 h-[2px] w-0 bg-[#0F766E] transition-all duration-300 group-hover:w-full" />
                 </NavLink>
               </li>

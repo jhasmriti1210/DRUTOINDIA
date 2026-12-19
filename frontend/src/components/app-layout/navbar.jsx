@@ -304,38 +304,6 @@ const Navbar = () => {
 
             <li>
               <button
-                onClick={() => setServicesOpen(!servicesOpen)}
-                className="w-full flex items-center justify-between font-semibold text-[#1F2937]"
-              >
-                Services
-                <FaChevronDown
-                  size={12}
-                  className={`transition ${servicesOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-
-              <div
-                className={`overflow-hidden transition-all duration-300 ${
-                  servicesOpen ? "max-h-40 mt-4" : "max-h-0"
-                }`}
-              >
-                <div className="space-y-3 pl-4 border-l-2 border-[#0F766E]/30">
-                  {serviceItems.map((item) => (
-                    <NavLink
-                      key={item.name}
-                      to={item.path}
-                      onClick={closeMobileMenu}
-                      className="block text-sm font-semibold text-[#4B5563]"
-                    >
-                      {item.name}
-                    </NavLink>
-                  ))}
-                </div>
-              </div>
-            </li>
-
-            <li>
-              <button
                 onClick={() => setProductsOpen(!productsOpen)}
                 className="w-full flex items-center justify-between font-semibold text-[#1F2937]"
               >
@@ -364,6 +332,16 @@ const Navbar = () => {
                   ))}
                 </div>
               </div>
+            </li>
+
+            <li>
+              <NavLink
+                to="/why-india"
+                onClick={closeMobileMenu}
+                className="block font-semibold text-[#1F2937]"
+              >
+                India
+              </NavLink>
             </li>
 
             <li>

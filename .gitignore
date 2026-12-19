@@ -3,3 +3,37 @@ node_modules
 .env
 
 /admin/add-news
+
+
+cd ~/DRUTOINDIA
+git pull origin main
+
+# If you changed backend code:
+cd backend && npm install && pm2 restart druto-backend
+
+# If you changed frontend code:
+cd ../frontend && npm install && npm run build
+
+
+
+
+
+To open the AWS EC2 browser terminal again anytime you want to update your site or check logs:
+
+Open your browser and log in to the AWS Management Console (console.aws.amazon.com).
+
+Make sure the region in the top-right corner is set to Asia Pacific (Sydney) ap-southeast-2 (where your server is located).
+
+Search for EC2 in the top search bar and click EC2.
+
+In the left sidebar under Instances, click Instances.
+
+Check the box next to your instance (i-0b01f4f23b3a1998d).
+
+Click the Connect button near the top right.
+
+Stay on the EC2 Instance Connect tab (leave User name as ubuntu).
+
+Click the orange Connect button.
+
+A new browser tab will open with the black terminal prompt (ubuntu@ip-172-31-42-2:~$), ready for your commands.

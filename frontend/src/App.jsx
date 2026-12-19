@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/app-layout/navbar";
 import Footer from "./components/app-layout/footer";
 import Home from "./components/userPages/home";
@@ -31,10 +32,62 @@ import Unsubscribe from "./components/userPages/Unsubscribe";
 import Chatbot from "./components/chatbot/ChatBot";
 import India from "./components/userPages/india";
 
+const PAGE_TITLES = {
+  "/": "Druto India · Export Management & Managed Sourcing",
+  "/about": "About Druto · Druto India",
+  "/contact-abhishek": "Contact Abhishek · Druto India",
+  "/why-india": "Why India · Druto India",
+  "/msme-buyers": "MSME Buyers · Druto India",
+  "/overseas-buyers": "Overseas Buyers · Druto India",
+  "/contact": "Contact Us · Druto India",
+  "/terms-and-conditions": "Terms & Conditions · Druto India",
+  "/privacy-policy": "Privacy Policy · Druto India",
+  "/blog": "Blog · Druto India",
+  "/aiconsole": "Atlas AI Console · Druto India",
+  "/products/Textiles-handloom-Apparel": "Textiles & Apparel · Druto India",
+  "/products/Ayush-beauty&personalcare": "Ayush & Personal Care · Druto India",
+  "/products/Handcraft&homedecor": "Handicrafts & Home Décor · Druto India",
+  "/products/Engineeringgoods&autoparts":
+    "Engineering & Auto Parts · Druto India",
+  "/products/leather&lightengineering":
+    "Leather & Light Engineering · Druto India",
+  "/products/semiprecious&limitationjewellery": "Jewellery · Druto India",
+  "/products/Spices-Superfood&Wellness": "Spices & Superfoods · Druto India",
+  "/products/SustainablePackaging&Alternative":
+    "Sustainable Packaging · Druto India",
+  "/admin/news/add": "Add News · Druto India Admin",
+  "/admin/news/manage": "Manage News · Druto India Admin",
+};
+
+function PageTitleUpdater() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    let title = PAGE_TITLES[pathname];
+
+    if (!title) {
+      if (pathname.startsWith("/news/details/")) {
+        title = "News · Druto India";
+      } else if (pathname.startsWith("/admin/news/edit/")) {
+        title = "Edit News · Druto India Admin";
+      } else if (pathname.startsWith("/unsubscribe/")) {
+        title = "Unsubscribe · Druto India";
+      } else {
+        title = "Druto India · Export Management";
+      }
+    }
+
+    document.title = title;
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <>
       <ScrollToTop />
+      <PageTitleUpdater />
       <Navbar />
 
       <Routes>

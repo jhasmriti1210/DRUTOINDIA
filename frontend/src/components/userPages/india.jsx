@@ -25,19 +25,19 @@ const IMAGES = {
   heritageTextiles:
     "https://www.cms.adityabirla.com/uploads/championing_indias_handloom_artisans_tn_832e23a8b4.webp",
   heritageSustainable:
-    "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1511497584788-876760111969?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Khejarli 1730 — ancient, moody forest / sacred grove conservation
   heritageJewellery:
-    "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Surat & Jaipur — antique heirloom gold & gemstone craftsmanship
   heritageHandicrafts:
     "https://images.unsplash.com/photo-1599661046289-e31897846e41?fm=jpg&q=80&w=2200&auto=format&fit=crop",
   heritageSpices:
-    "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Malabar Coast — rustic wooden bowls & historic spice-route assortment
   heritageLeather:
-    "https://images.unsplash.com/photo-1473188588951-666fce8e7c68?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1564507592333-c60657eea523?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Agra — historic Mughal-era architectural scene
   heritageAyush:
-    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?fm=jpg&q=80&w=2200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Ancient wellness & traditional practice scene
   heritageEngineering:
-    "https://cdn.shopify.com/s/files/1/0503/5442/1920/files/4-min_480x480.png?v=1706601458",
+    "https://images.unsplash.com/photo-1587474260584-136574528ed5?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Old Delhi / Mehrauli — historic stone & iron heritage scene
   capFactory: "https://www.mmindia.co.in/files/2022/julyaugust/Blog_01.jpg",
   capQC:
     "https://goaudits.com/wp-content/uploads/2025/04/Quality-Control-Inspection-Report.jpg",
@@ -302,7 +302,7 @@ export default function WhyIndiaPage() {
     >
       {/* 1. HERO: Opening the Historical -> Modern Arc */}
       <section
-        className="relative overflow-hidden"
+        className="relative flex min-h-screen w-full items-center justify-center overflow-hidden"
         style={{ backgroundColor: THEME.bgDark }}
       >
         <motion.img
@@ -326,89 +326,55 @@ export default function WhyIndiaPage() {
           className="pointer-events-none absolute -left-24 bottom-10 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl"
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:py-32">
-          {/* Left Side — 50% */}
-          <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.p
-              variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-teal-300 backdrop-blur-md"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
-              Why India · Druto India
-            </motion.p>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={stagger}
+            className="flex flex-col items-center text-center"
+          >
             <motion.h1
               variants={fadeUp}
-              className="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl md:leading-[1.08]"
+              className="text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl lg:whitespace-nowrap lg:text-6xl"
             >
               Made in India, long before the modern factory.
             </motion.h1>
+
+            {/* Increased gap between heading and paragraph */}
             <motion.p
               variants={fadeUp}
-              className="mt-5 max-w-xl text-lg text-slate-300"
+              className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-slate-300"
             >
               India has shaped materials and supplied global trade for
-              centuries. Druto India turns that legacy into reliable,
-              factory-to-port execution for today’s buyers.
+              centuries. Druto India bridges cultural nuances and aligns values
+              across borders with technology, simplifying every step of sourcing
+              from India.
             </motion.p>
-            <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
+
+            {/* Shifted buttons lower + made slightly broader */}
+            <motion.div
+              variants={fadeUp}
+              className="mt-14 flex flex-wrap items-center justify-center gap-5"
+            >
               <Link
-                to="/contact?tab=buyer"
-                className="rounded-xl px-7 py-3.5 text-sm font-medium text-white transition hover:-translate-y-0.5 active:scale-[0.98]"
+                to="/contact?tab=call"
+                className="min-w-[230px] rounded-xl px-9 py-4 text-center text-sm font-medium text-white transition hover:-translate-y-0.5 active:scale-[0.98]"
                 style={{ backgroundColor: THEME.accent }}
               >
-                Request a Quote
+                Schedule a 20-minute call
               </Link>
               <Link
-                to="/msme-buyers"
-                className="rounded-xl border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-medium text-white shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/15 active:scale-[0.98]"
+                to="/overseas-buyers"
+                className="min-w-[230px] rounded-xl border border-white/20 bg-white/10 px-9 py-4 text-center text-sm font-medium text-white shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/15 active:scale-[0.98]"
               >
                 Explore Our Vision
               </Link>
             </motion.div>
           </motion.div>
-
-          {/* Right Side — 50% (Floating 3D Showcase Stack) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="hidden md:block"
-          >
-            <TiltCard maxTilt={10} className="group">
-              <div className="relative rounded-3xl border border-white/15 bg-white/10 p-5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.6)] backdrop-blur-xl">
-                <div
-                  className="overflow-hidden rounded-2xl border border-white/10"
-                  style={{ transform: "translateZ(20px)" }}
-                >
-                  <img
-                    src={IMAGES.capFactory}
-                    alt="Indian manufacturing floor"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-                <div
-                  className="mt-4 flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-white"
-                  style={{ transform: "translateZ(35px)" }}
-                >
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-teal-300">
-                      Heritage → Execution
-                    </p>
-                    <p className="text-sm font-semibold">
-                      Built for Global Trade
-                    </p>
-                  </div>
-                  <div className="rounded-full bg-teal-500/20 px-3 py-1 text-xs font-semibold text-teal-200">
-                    QC Verified
-                  </div>
-                </div>
-              </div>
-            </TiltCard>
-          </motion.div>
         </div>
       </section>
 
-      {/* 2. HISTORY: Full-Width Background Image Bands with Text Overlay */}
+      {/* 2. HISTORY: Full-Screen Background Image Bands with Text Overlay */}
       <section
         className="border-b"
         style={{ backgroundColor: THEME.bgPrimary, borderColor: THEME.border }}
@@ -448,7 +414,7 @@ export default function WhyIndiaPage() {
           </div>
         </div>
 
-        {/* Full-Width Stacked Image + Text Overlay Rows */}
+        {/* Full-Width, Full-Screen Stacked Image + Text Overlay Rows */}
         <div className="w-full divide-y divide-white/10">
           {HERITAGE_MILESTONES.map((item, idx) => {
             const alignRight = idx % 2 !== 0;
@@ -458,11 +424,11 @@ export default function WhyIndiaPage() {
                 key={item.title}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.25 }}
                 variants={fadeUp}
-                className="group relative flex min-h-[420px] w-full items-center overflow-hidden bg-[#0B1220] md:min-h-[500px]"
+                className="group relative flex min-h-screen w-full items-center overflow-hidden bg-[#0B1220]"
               >
-                {/* Full-Width Background Image */}
+                {/* Full-Screen Background Image */}
                 <img
                   src={item.image}
                   alt={item.title}
@@ -473,13 +439,13 @@ export default function WhyIndiaPage() {
                 <div
                   className={`absolute inset-0 ${
                     alignRight
-                      ? "bg-gradient-to-l from-[#0B1220]/90 via-[#0B1220]/65 to-[#0B1220]/25"
-                      : "bg-gradient-to-r from-[#0B1220]/90 via-[#0B1220]/65 to-[#0B1220]/25"
+                      ? "bg-gradient-to-l from-[#0B1220]/90 via-[#0B1220]/60 to-[#0B1220]/20"
+                      : "bg-gradient-to-r from-[#0B1220]/90 via-[#0B1220]/60 to-[#0B1220]/20"
                   }`}
                 />
 
                 {/* Text Content Directly Over Image */}
-                <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+                <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-24">
                   <div
                     className={`max-w-xl ${
                       alignRight ? "md:ml-auto md:text-right" : ""
@@ -499,11 +465,11 @@ export default function WhyIndiaPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-serif text-3xl font-medium tracking-[-0.02em] text-white sm:text-4xl md:text-[2.6rem] md:leading-[1.12]">
+                    <h3 className="mt-4 font-serif text-4xl font-medium tracking-[-0.02em] text-white sm:text-5xl md:text-[3.25rem] md:leading-[1.1]">
                       {item.title}
                     </h3>
 
-                    <p className="mt-4 text-[15px] leading-[1.8] text-slate-200 sm:text-base">
+                    <p className="mt-5 text-base leading-[1.8] text-slate-200 sm:text-lg">
                       {item.description}
                     </p>
                   </div>
@@ -710,7 +676,7 @@ export default function WhyIndiaPage() {
                   className="text-[11px] font-semibold uppercase tracking-[0.24em]"
                   style={{ color: THEME.accent }}
                 >
-                  03 · Druto India Today
+                  03 · India Today
                 </p>
               </div>
               <h2

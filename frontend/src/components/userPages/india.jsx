@@ -38,13 +38,14 @@ const IMAGES = {
     "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Ancient wellness & traditional practice scene
   heritageEngineering:
     "https://images.unsplash.com/photo-1587474260584-136574528ed5?fm=jpg&q=80&w=2200&auto=format&fit=crop", // Old Delhi / Mehrauli — historic stone & iron heritage scene
-  capFactory: "https://www.mmindia.co.in/files/2022/julyaugust/Blog_01.jpg",
+  capFactory:
+    "https://images.unsplash.com/photo-1605600659908-0ef719419d41?fm=jpg&q=80&w=1600&auto=format&fit=crop", // Sustainable Packaging
   capQC:
-    "https://goaudits.com/wp-content/uploads/2025/04/Quality-Control-Inspection-Report.jpg",
-  capAtlas:
-    "https://www.dgcrane.com/wp-content/uploads/2024/05/1Port-Crane-navigation-chart-scaled.jpg?w=1000",
+    "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?fm=jpg&q=80&w=1600&auto=format&fit=crop", // Precision Engineering & Auto Parts
   capFreight:
-    "https://etimg.etb2bimg.com/thumb/msid-132511326,imgsize-112392,width-1200,height=627,overlay-etsupplychain,resizemode-75/news/logistics-and-transport/indias-container-ports-accelerate-as-major-hubs-surge-ahead-coal-declines-and-iron-ore-rebounds.jpg",
+    "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?fm=jpg&q=80&w=1600&auto=format&fit=crop", // Modern Textiles & Apparel
+  capAtlas:
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?fm=jpg&q=80&w=1600&auto=format&fit=crop", // Ayush & Clean-Label Wellness
   advantage:
     "https://goaudits.com/wp-content/uploads/2025/04/Quality-Control-Inspection-Report.jpg",
 };
@@ -208,20 +209,54 @@ const HERITAGE_MILESTONES = [
 /**
  * STAGE 3: Druto India Execution Today
  */
+/**
+- STAGE 2: India Today — 4 fastest-growing Druto India sectors right now
+ */
 const MODERN_CAPABILITIES = [
-  { label: "Sourcing", title: "Vetted Factories", image: IMAGES.capFactory },
-  { label: "Quality", title: "On-Ground QC", image: IMAGES.capQC },
-  { label: "Logistics", title: "CHA & Freight", image: IMAGES.capFreight },
-  { label: "Tracking", title: "Atlas Milestones", image: IMAGES.capAtlas },
+  {
+    label: "Packaging",
+    title: "Compostable & Fiber Packaging",
+    image: IMAGES.capFactory,
+  },
+  {
+    label: "Engineering",
+    title: "Precision & EV Components",
+    image: IMAGES.capQC,
+  },
+  {
+    label: "Textiles",
+    title: "Sustainable Apparel & Fabrics",
+    image: IMAGES.capFreight,
+  },
+  {
+    label: "Ayush",
+    title: "Clean-Label Herbal Wellness",
+    image: IMAGES.capAtlas,
+  },
 ];
 
 const SCALE_METRICS = [
-  { value: "$582B+", label: "Annual manufacturing output (FY26)" },
-  { value: "$441B+", label: "Merchandise exports shipped globally" },
-  { value: "27M+", label: "Skilled manufacturing workforce" },
-  { value: "24", label: "Core industrial sub-sectors" },
+  {
+    value: "$582B+",
+    label: "Annual manufacturing output (FY26)",
+    source: "Source: MoSPI / National Accounts",
+  },
+  {
+    value: "$441B+",
+    label: "Merchandise exports shipped globally",
+    source: "Source: Ministry of Commerce & Industry",
+  },
+  {
+    value: "27M+",
+    label: "Skilled manufacturing workforce",
+    source: "Source: PIB India",
+  },
+  {
+    value: "24",
+    label: "Core industrial sub-sectors",
+    source: "Source: DPIIT / Make in India",
+  },
 ];
-
 const CLUSTERS = [
   // Batch 1 — First 8 (1 per sector)
   {
@@ -311,8 +346,8 @@ const CLUSTERS = [
 const LOCAL_OFFICES = [
   {
     city: "New Delhi",
-    region: "Okhla Phase III · Headquarters",
-    role: "Sourcing desk, buyer coordination & export documentation",
+    region: "Okhla Phase III ",
+    role: "Sourcing desk & Export Management",
   },
 ];
 
@@ -502,7 +537,7 @@ export default function WhyIndiaPage() {
         </div>
       </section>
 
-      {/* 4. DRUTO INDIA TODAY: Execution on the ground */}
+      {/* 2. INDIA TODAY: Four Sectors Leading India's Export Wave */}
       <section
         className="relative overflow-hidden border-b py-24 md:py-28"
         style={{ backgroundColor: THEME.bgPrimary, borderColor: THEME.border }}
@@ -525,21 +560,22 @@ export default function WhyIndiaPage() {
                   className="text-[20px] font-extrabold uppercase tracking-[0.24em]"
                   style={{ color: THEME.accent }}
                 >
-                  03 · India Today
+                  02 · India Today
                 </p>
               </div>
               <h2
                 className="mt-4 font-serif text-3xl font-medium tracking-[-0.02em] sm:text-4xl md:text-[2.75rem] md:leading-[1.12]"
                 style={{ color: THEME.textPrimary }}
               >
-                How we carry this forward
+                Four sectors leading India’s export wave
               </h2>
               <p
                 className="mt-4 max-w-xl text-[15px] leading-[1.75] sm:text-base"
                 style={{ color: THEME.textSecondary }}
               >
-                Four operational pillars that turn India’s manufacturing
-                capacity into predictable, export-ready delivery.
+                From tree-free packaging to precision engineering, these four
+                Druto verticals capture where global buyers are actively
+                shifting volume today.
               </p>
             </div>
 
@@ -547,7 +583,7 @@ export default function WhyIndiaPage() {
               className="hidden text-xs font-semibold uppercase tracking-[0.2em] md:block"
               style={{ color: THEME.textSecondary }}
             >
-              Factory Gate → Destination Port
+              Global Demand → Indian Supply
             </p>
           </motion.div>
 
@@ -685,6 +721,12 @@ export default function WhyIndiaPage() {
                     >
                       {m.label}
                     </p>
+                    <span
+                      className="mt-4 border-t border-white/10 pt-3 text-[11px] font-medium tracking-wide text-teal-200/75"
+                      style={{ transform: "translateZ(12px)" }}
+                    >
+                      {m.source}
+                    </span>
                   </div>
                 </TiltCard>
               </motion.div>
@@ -989,19 +1031,6 @@ export default function WhyIndiaPage() {
                       className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-25 blur-3xl"
                       style={{ backgroundColor: THEME.accent }}
                     />
-
-                    <div
-                      className="relative flex items-center justify-between"
-                      style={{ transform: "translateZ(16px)" }}
-                    >
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-300">
-                        Headquarters
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/30 bg-teal-500/10 px-3 py-1 text-[11px] font-medium text-teal-200">
-                        <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
-                        India
-                      </span>
-                    </div>
 
                     <div
                       className="relative mt-6"

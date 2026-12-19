@@ -368,11 +368,11 @@ const Navbar = () => {
 
             <li>
               <NavLink
-                to="/blog"
+                to="/platform"
                 onClick={closeMobileMenu}
                 className="block font-semibold text-[#1F2937]"
               >
-                Blog
+                Platform
               </NavLink>
             </li>
 
